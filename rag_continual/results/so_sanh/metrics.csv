@@ -1,0 +1,201 @@
+﻿Model,Metric (%),Nhóm,Số lượt,KHÔNG ÁP DỤNG,RAG phẳng,CÓ ÁP DỤNG (đưa sẵn đúng ghi chú),Tự tìm: tài liệu top-1,Tự tìm: code tương tự top-1,Tự tìm: code tương tự top-3,Tự tìm: viết nháp rồi sửa,Chênh lệch có − không,CI95 dưới,CI95 trên
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),tất cả,1013,30.1,74.4,82.1,48.7,51.8,61.5,41.6,52.0,46.7,57.0
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),numpy,180,38.9,88.3,83.3,48.3,57.2,68.3,40.0,44.4,34.4,54.4
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas,833,28.2,71.4,81.9,48.7,50.7,60.0,41.9,53.7,47.6,59.5
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),cần API mới,864,31.4,83.7,81.0,50.2,53.6,63.2,43.5,49.7,43.9,55.2
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),cần API cũ,149,22.8,20.8,88.6,39.6,41.6,51.7,30.2,65.8,51.8,77.9
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),bỏ 3 cặp → loc,862,31.0,70.0,79.0,47.0,52.4,63.2,42.5,48.0,42.5,53.4
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),numpy.alltrue → numpy.all,60,20.0,83.3,85.0,36.7,50.0,55.0,20.0,65.0,48.3,81.7
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),numpy.cumproduct → numpy.cumprod,60,43.3,96.7,81.7,48.3,43.3,65.0,46.7,38.3,20.0,55.0
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),numpy.product → numpy.prod,60,53.3,85.0,83.3,60.0,78.3,85.0,53.3,30.0,15.0,48.3
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.applymap → pandas.DataFrame.map,180,12.2,29.4,71.1,27.8,32.8,36.7,18.3,58.9,46.1,71.1
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.first → pandas.DataFrame.loc,48,41.7,100.0,100.0,58.3,70.8,70.8,54.2,58.3,37.5,79.2
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.iteritems → pandas.DataFrame.items,90,45.6,83.3,75.6,58.9,63.3,70.0,71.1,30.0,12.2,50.0
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.last → pandas.DataFrame.loc,38,21.1,100.0,100.0,52.6,36.8,42.1,36.8,78.9,57.9,94.7
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.pad → pandas.DataFrame.ffill,84,21.4,75.0,72.6,40.5,67.9,72.6,26.2,51.2,31.0,71.5
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.select → pandas.DataFrame.loc,65,15.4,100.0,100.0,61.5,38.5,43.1,23.1,84.6,61.5,100.0
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.swapaxes → pandas.DataFrame.transpose,58,13.8,56.9,55.2,6.9,20.7,46.6,13.8,41.4,22.4,62.1
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.Series.iteritems → pandas.Series.items,90,65.6,96.7,93.3,64.4,84.4,88.9,88.9,27.8,13.3,44.4
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.Series.pad → pandas.Series.ffill,64,37.5,93.8,95.3,76.6,85.9,76.6,37.5,57.8,32.8,79.7
+DeepSeek-Coder-1.3B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.io.formats.style.Styler.render → pandas.io.formats.style.Styler.to_html,116,21.6,62.9,83.6,60.3,28.4,65.5,54.3,62.1,47.4,75.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),tất cả,1013,16.1,4.1,4.8,9.3,8.1,7.0,4.0,-11.3,-15.0,-7.6
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),numpy,180,1.1,0.0,0.0,0.0,1.1,0.0,0.0,-1.1,-3.3,0.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas,833,19.3,5.0,5.9,11.3,9.6,8.5,4.9,-13.4,-17.6,-9.3
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),cần API mới,864,18.9,4.9,5.7,10.9,9.5,8.2,4.7,-13.2,-17.6,-9.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),cần API cũ,149,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),bỏ 3 cặp → loc,862,16.9,4.9,5.7,10.9,9.0,7.4,4.8,-11.3,-15.2,-7.5
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),numpy.alltrue → numpy.all,60,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),numpy.cumproduct → numpy.cumprod,60,3.3,0.0,0.0,0.0,3.3,0.0,0.0,-3.3,-10.0,0.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),numpy.product → numpy.prod,60,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.applymap → pandas.DataFrame.map,180,5.6,8.3,6.1,2.8,3.3,5.6,3.9,0.6,-3.3,4.4
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.first → pandas.DataFrame.loc,48,12.5,0.0,0.0,0.0,4.2,8.3,0.0,-12.5,-29.2,0.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.iteritems → pandas.DataFrame.items,90,38.9,13.3,18.9,31.1,20.0,20.0,13.3,-20.0,-38.9,-4.4
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.last → pandas.DataFrame.loc,38,15.8,0.0,0.0,0.0,5.3,7.9,0.0,-15.8,-31.6,0.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.pad → pandas.DataFrame.ffill,84,9.5,0.0,0.0,0.0,0.0,0.0,0.0,-9.5,-23.8,0.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.select → pandas.DataFrame.loc,65,7.7,0.0,0.0,0.0,0.0,0.0,0.0,-7.7,-23.1,0.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.swapaxes → pandas.DataFrame.transpose,58,17.2,12.1,13.8,13.8,17.2,13.8,13.8,-3.4,-10.3,0.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.Series.iteritems → pandas.Series.items,90,31.1,3.3,6.7,32.2,14.4,11.1,7.8,-24.4,-40.0,-10.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.Series.pad → pandas.Series.ffill,64,6.2,0.0,0.0,0.0,0.0,0.0,0.0,-6.2,-18.8,0.0
+DeepSeek-Coder-1.3B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.io.formats.style.Styler.render → pandas.io.formats.style.Styler.to_html,116,42.2,4.3,6.0,20.7,25.0,15.5,6.0,-36.2,-49.1,-23.3
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),tất cả,1013,1.1,6.8,0.0,0.2,0.3,0.2,0.0,-1.1,-2.4,-0.1
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),numpy,180,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas,833,1.3,8.3,0.0,0.2,0.4,0.2,0.0,-1.3,-2.9,-0.1
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),cần API mới,864,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),cần API cũ,149,7.4,46.3,0.0,1.3,2.0,1.3,0.0,-7.4,-15.8,-1.3
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),bỏ 3 cặp → loc,862,1.3,8.0,0.0,0.2,0.3,0.2,0.0,-1.3,-2.8,-0.1
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),numpy.alltrue → numpy.all,60,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),numpy.cumproduct → numpy.cumprod,60,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),numpy.product → numpy.prod,60,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.applymap → pandas.DataFrame.map,180,4.4,24.4,0.0,0.0,0.0,0.0,0.0,-4.4,-11.1,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.first → pandas.DataFrame.loc,48,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.iteritems → pandas.DataFrame.items,90,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.last → pandas.DataFrame.loc,38,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.pad → pandas.DataFrame.ffill,84,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.select → pandas.DataFrame.loc,65,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.swapaxes → pandas.DataFrame.transpose,58,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.Series.iteritems → pandas.Series.items,90,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.Series.pad → pandas.Series.ffill,64,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.io.formats.style.Styler.render → pandas.io.formats.style.Styler.to_html,116,2.6,21.6,0.0,1.7,2.6,1.7,0.0,-2.6,-6.0,0.0
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),tất cả,1013,52.3,12.2,11.1,40.7,38.1,30.1,53.5,-41.3,-46.9,-35.8
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),numpy,180,60.0,10.6,15.0,51.7,40.0,31.1,60.0,-45.0,-55.0,-35.0
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas,833,50.7,12.6,10.2,38.3,37.7,29.9,52.1,-40.5,-46.8,-34.0
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),cần API mới,864,49.5,8.9,11.0,37.5,35.0,27.3,50.9,-38.5,-44.5,-33.0
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),cần API cũ,149,68.5,31.5,11.4,59.1,56.4,46.3,68.5,-57.0,-70.4,-42.1
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),bỏ 3 cặp → loc,862,50.3,14.4,13.0,40.5,36.2,27.7,51.7,-37.4,-43.4,-31.4
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),numpy.alltrue → numpy.all,60,80.0,16.7,15.0,63.3,50.0,43.3,80.0,-65.0,-81.7,-48.3
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),numpy.cumproduct → numpy.cumprod,60,53.3,3.3,18.3,51.7,53.3,35.0,53.3,-35.0,-53.3,-16.7
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),numpy.product → numpy.prod,60,46.7,11.7,11.7,40.0,16.7,15.0,46.7,-35.0,-53.3,-20.0
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.applymap → pandas.DataFrame.map,180,76.7,36.7,22.8,69.4,63.9,57.2,76.7,-53.9,-68.9,-38.9
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.first → pandas.DataFrame.loc,48,45.8,0.0,0.0,41.7,25.0,20.8,45.8,-45.8,-66.7,-25.0
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.iteritems → pandas.DataFrame.items,90,15.6,3.3,5.6,10.0,16.7,10.0,15.6,-10.0,-21.1,-1.1
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.last → pandas.DataFrame.loc,38,63.2,0.0,0.0,47.4,57.9,50.0,63.2,-63.2,-84.2,-42.1
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.pad → pandas.DataFrame.ffill,84,66.7,14.3,16.7,50.0,21.4,17.9,71.4,-50.0,-73.8,-26.2
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.select → pandas.DataFrame.loc,65,76.9,0.0,0.0,38.5,61.5,56.9,76.9,-76.9,-100.0,-53.8
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.swapaxes → pandas.DataFrame.transpose,58,69.0,24.1,25.9,75.9,62.1,36.2,69.0,-43.1,-63.8,-24.1
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.Series.iteritems → pandas.Series.items,90,3.3,0.0,0.0,3.3,1.1,0.0,3.3,-3.3,-10.0,0.0
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.Series.pad → pandas.Series.ffill,64,56.2,0.0,1.6,20.3,10.9,23.4,62.5,-54.7,-79.7,-28.1
+DeepSeek-Coder-1.3B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.io.formats.style.Styler.render → pandas.io.formats.style.Styler.to_html,116,33.6,8.6,7.8,17.2,41.4,17.2,37.1,-25.9,-43.1,-8.6
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),tất cả,1013,69.4,85.4,93.3,,,,,23.9,19.3,28.5
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),numpy,180,98.9,100.0,100.0,,,,,1.1,0.0,3.3
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas,833,63.0,82.2,91.8,,,,,28.8,23.4,34.1
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),cần API mới,864,69.0,93.3,92.1,,,,,23.1,18.1,28.4
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),cần API cũ,149,71.8,39.6,100.0,,,,,28.2,14.6,42.2
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),bỏ 3 cặp → loc,862,69.7,82.8,92.1,,,,,22.4,17.7,27.1
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),numpy.alltrue → numpy.all,60,100.0,100.0,100.0,,,,,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),numpy.cumproduct → numpy.cumprod,60,96.7,100.0,100.0,,,,,3.3,0.0,10.0
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),numpy.product → numpy.prod,60,100.0,100.0,100.0,,,,,0.0,0.0,0.0
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.applymap → pandas.DataFrame.map,180,55.6,49.4,87.8,,,,,32.2,22.8,42.2
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.first → pandas.DataFrame.loc,48,70.8,100.0,100.0,,,,,29.2,12.5,50.0
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.iteritems → pandas.DataFrame.items,90,48.9,90.0,80.0,,,,,31.1,13.3,52.2
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.last → pandas.DataFrame.loc,38,73.7,100.0,100.0,,,,,26.3,10.5,47.4
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.pad → pandas.DataFrame.ffill,84,90.5,100.0,100.0,,,,,9.5,0.0,23.8
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.select → pandas.DataFrame.loc,65,61.5,100.0,100.0,,,,,38.5,15.4,61.7
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.swapaxes → pandas.DataFrame.transpose,58,79.3,86.2,86.2,,,,,6.9,0.0,17.2
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.Series.iteritems → pandas.Series.items,90,70.0,96.7,93.3,,,,,23.3,10.0,40.0
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.Series.pad → pandas.Series.ffill,64,93.8,100.0,100.0,,,,,6.2,0.0,18.8
+DeepSeek-Coder-1.3B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.io.formats.style.Styler.render → pandas.io.formats.style.Styler.to_html,116,29.3,68.1,87.9,,,,,58.6,47.4,68.1
+DeepSeek-Coder-1.3B,M6 Sửa được ca vốn sai (cao hơn tốt hơn),tất cả,174,,70.1,71.8,46.6,35.6,40.2,69.5,,,
+DeepSeek-Coder-1.3B,M7 Làm hỏng ca vốn đúng (thấp hơn tốt hơn),tất cả,309,,5.5,2.3,20.7,13.3,9.1,0.0,,,
+DeepSeek-Coder-1.3B,M8 ACC trung bình cuối (cao hơn tốt hơn),tất cả,1013,69.6,77.8,95.6,,,,,,,
+DeepSeek-Coder-1.3B,M9 BWT (âm = quên),tất cả,1013,0.0,-11.0,0.0,,,,,,,
+DeepSeek-Coder-1.3B,M10 Đổi dòng không liên quan (thấp hơn tốt hơn),tất cả,295,0.0,,,,77.6,95.3,1.0,,,
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),tất cả,1013,17.2,44.0,51.4,30.2,35.5,37.2,21.7,34.3,28.8,40.0
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),numpy,180,12.8,37.8,37.8,18.3,26.1,26.1,13.3,25.0,16.7,33.9
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas,833,18.1,45.4,54.4,32.8,37.6,39.6,23.5,36.3,29.8,42.9
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),cần API mới,864,16.8,48.8,48.3,30.7,35.0,36.3,21.6,31.5,25.4,37.5
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),cần API cũ,149,19.5,16.1,69.8,27.5,38.9,42.3,22.1,50.3,33.6,65.8
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),bỏ 3 cặp → loc,862,17.3,41.1,51.0,29.0,34.3,38.6,22.4,33.8,27.9,39.5
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),numpy.alltrue → numpy.all,60,0.0,10.0,10.0,6.7,6.7,3.3,0.0,10.0,0.0,20.1
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),numpy.cumproduct → numpy.cumprod,60,3.3,21.7,33.3,6.7,11.7,8.3,5.0,30.0,15.0,45.0
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),numpy.product → numpy.prod,60,35.0,81.7,70.0,41.7,60.0,66.7,35.0,35.0,20.0,51.7
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.applymap → pandas.DataFrame.map,180,15.6,18.3,55.6,19.4,34.4,35.6,16.7,40.0,25.6,54.5
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.first → pandas.DataFrame.loc,48,20.8,81.2,66.7,45.8,58.3,47.9,25.0,45.8,25.0,66.7
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.iteritems → pandas.DataFrame.items,90,21.1,20.0,30.0,15.6,26.7,42.2,27.8,8.9,-7.8,26.7
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.last → pandas.DataFrame.loc,38,5.3,34.2,23.7,10.5,21.1,10.5,5.3,18.4,5.2,36.8
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.pad → pandas.DataFrame.ffill,84,14.3,67.9,57.1,46.4,45.2,35.7,21.4,42.9,23.8,61.9
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.select → pandas.DataFrame.loc,65,20.0,61.5,61.5,46.2,43.1,26.2,20.0,41.5,9.2,69.2
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.DataFrame.swapaxes → pandas.DataFrame.transpose,58,17.2,86.2,91.4,39.7,43.1,50.0,27.6,74.1,56.9,89.7
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.Series.iteritems → pandas.Series.items,90,24.4,36.7,61.1,56.7,46.7,76.7,42.2,36.7,14.4,57.8
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.Series.pad → pandas.Series.ffill,64,18.8,68.8,48.4,31.2,48.4,37.5,18.8,29.7,12.5,50.0
+Qwen2.5-Coder-1.5B,M1 Đúng API + tham số (cao hơn tốt hơn),pandas.io.formats.style.Styler.render → pandas.io.formats.style.Styler.to_html,116,19.8,44.0,50.0,30.2,23.3,27.6,25.9,30.2,14.7,45.7
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),tất cả,1013,13.9,8.3,6.5,7.1,8.4,7.1,6.9,-7.4,-10.7,-4.5
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),numpy,180,1.1,1.1,0.0,0.0,0.0,0.0,0.0,-1.1,-3.3,0.0
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas,833,16.7,9.8,7.9,8.6,10.2,8.6,8.4,-8.8,-12.5,-5.3
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),cần API mới,864,16.3,9.7,7.6,8.3,9.8,8.3,8.1,-8.7,-12.4,-5.4
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),cần API cũ,149,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),bỏ 3 cặp → loc,862,13.5,7.5,5.2,5.8,7.3,5.3,5.7,-8.2,-12.0,-4.8
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),numpy.alltrue → numpy.all,60,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),numpy.cumproduct → numpy.cumprod,60,3.3,3.3,0.0,0.0,0.0,0.0,0.0,-3.3,-10.0,0.0
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),numpy.product → numpy.prod,60,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.applymap → pandas.DataFrame.map,180,7.8,7.8,7.2,3.3,6.1,4.4,5.0,-0.6,-5.0,3.9
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.first → pandas.DataFrame.loc,48,31.2,18.8,22.9,25.0,25.0,33.3,22.9,-8.3,-18.8,0.0
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.iteritems → pandas.DataFrame.items,90,34.4,16.7,15.6,23.3,18.9,21.1,10.0,-18.9,-37.8,-2.2
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.last → pandas.DataFrame.loc,38,21.1,21.1,21.1,21.1,21.1,21.1,21.1,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.pad → pandas.DataFrame.ffill,84,9.5,4.8,2.4,2.4,7.1,6.0,2.4,-7.1,-19.0,0.0
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.select → pandas.DataFrame.loc,65,3.1,3.1,3.1,3.1,3.1,3.1,3.1,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.DataFrame.swapaxes → pandas.DataFrame.transpose,58,13.8,0.0,0.0,0.0,3.4,6.9,0.0,-13.8,-27.6,-3.4
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.Series.iteritems → pandas.Series.items,90,51.1,33.3,14.4,16.7,22.2,10.0,30.0,-36.7,-54.4,-17.8
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.Series.pad → pandas.Series.ffill,64,6.2,0.0,4.7,4.7,4.7,0.0,3.1,-1.6,-4.7,0.0
+Qwen2.5-Coder-1.5B,M2 Gọi API lỗi thời (thấp hơn tốt hơn),pandas.io.formats.style.Styler.render → pandas.io.formats.style.Styler.to_html,116,2.6,0.0,0.0,2.6,3.4,0.9,0.0,-2.6,-7.8,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),tất cả,1013,0.6,4.0,0.2,0.2,1.3,0.2,0.2,-0.4,-0.8,-0.1
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),numpy,180,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas,833,0.7,4.9,0.2,0.2,1.6,0.2,0.2,-0.5,-1.0,-0.1
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),cần API mới,864,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),cần API cũ,149,4.0,27.5,1.3,1.3,8.7,1.3,1.3,-2.7,-5.9,-0.6
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),bỏ 3 cặp → loc,862,0.7,4.8,0.2,0.2,1.5,0.2,0.2,-0.5,-1.0,-0.1
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),numpy.alltrue → numpy.all,60,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),numpy.cumproduct → numpy.cumprod,60,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),numpy.product → numpy.prod,60,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.applymap → pandas.DataFrame.map,180,0.0,13.9,0.0,0.0,4.4,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.first → pandas.DataFrame.loc,48,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.iteritems → pandas.DataFrame.items,90,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.last → pandas.DataFrame.loc,38,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.pad → pandas.DataFrame.ffill,84,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.select → pandas.DataFrame.loc,65,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.DataFrame.swapaxes → pandas.DataFrame.transpose,58,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.Series.iteritems → pandas.Series.items,90,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.Series.pad → pandas.Series.ffill,64,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M3 Gọi API chưa tồn tại (thấp hơn tốt hơn),pandas.io.formats.style.Styler.render → pandas.io.formats.style.Styler.to_html,116,5.2,13.8,1.7,1.7,4.3,1.7,1.7,-3.4,-6.9,-0.9
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),tất cả,1013,68.3,41.5,33.9,58.3,52.2,52.7,70.8,-34.5,-40.3,-28.4
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),numpy,180,86.1,58.9,48.9,77.2,67.8,72.2,86.7,-37.2,-47.8,-27.8
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas,833,64.5,37.7,30.6,54.3,48.9,48.5,67.3,-33.9,-40.5,-26.7
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),cần API mới,864,66.9,39.4,37.0,56.8,52.4,52.4,69.8,-29.9,-36.0,-23.6
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),cần API cũ,149,76.5,53.7,15.4,67.1,51.0,54.4,76.5,-61.1,-74.1,-47.1
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),bỏ 3 cặp → loc,862,68.6,44.4,34.5,60.4,53.8,52.9,71.2,-34.1,-40.5,-27.7
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),numpy.alltrue → numpy.all,60,100.0,90.0,86.7,93.3,93.3,96.7,100.0,-13.3,-26.7,-3.3
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),numpy.cumproduct → numpy.cumprod,60,93.3,73.3,51.7,86.7,85.0,91.7,95.0,-41.7,-60.0,-23.3
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),numpy.product → numpy.prod,60,65.0,13.3,8.3,51.7,25.0,28.3,65.0,-56.7,-73.3,-40.0
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.applymap → pandas.DataFrame.map,180,76.7,55.6,23.9,72.8,52.8,57.2,77.2,-52.8,-67.8,-37.8
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.first → pandas.DataFrame.loc,48,47.9,0.0,10.4,29.2,16.7,18.8,52.1,-37.5,-58.3,-16.7
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.iteritems → pandas.DataFrame.items,90,44.4,63.3,54.4,61.1,54.4,36.7,62.2,10.0,-11.1,32.2
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.last → pandas.DataFrame.loc,38,73.7,44.7,55.3,68.4,57.9,68.4,73.7,-18.4,-36.8,-5.2
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.pad → pandas.DataFrame.ffill,84,76.2,25.0,38.1,51.2,44.0,52.4,76.2,-38.1,-57.1,-19.0
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.select → pandas.DataFrame.loc,65,76.9,30.8,30.8,46.2,53.8,66.2,76.9,-46.2,-69.4,-23.1
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.DataFrame.swapaxes → pandas.DataFrame.transpose,58,69.0,10.3,5.2,56.9,53.4,39.7,69.0,-63.8,-81.0,-44.8
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.Series.iteritems → pandas.Series.items,90,24.4,30.0,23.3,25.6,31.1,12.2,27.8,-1.1,-23.3,20.0
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.Series.pad → pandas.Series.ffill,64,75.0,31.2,37.5,57.8,43.8,56.2,78.1,-37.5,-62.5,-14.1
+Qwen2.5-Coder-1.5B,M4 Không gọi API đích (thấp hơn tốt hơn),pandas.io.formats.style.Styler.render → pandas.io.formats.style.Styler.to_html,116,72.4,39.7,31.9,51.7,63.8,65.5,72.4,-40.5,-56.9,-25.0
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),tất cả,1013,65.4,74.4,81.5,,,,,16.1,12.6,19.8
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),numpy,180,98.9,98.9,100.0,,,,,1.1,0.0,3.3
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas,833,58.2,69.1,77.6,,,,,19.3,15.0,24.1
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),cần API mới,864,60.9,76.0,78.5,,,,,17.6,13.6,22.0
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),cần API cũ,149,91.9,65.1,99.3,,,,,7.4,2.2,14.8
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),bỏ 3 cặp → loc,862,63.2,70.0,78.3,,,,,15.1,11.4,19.0
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),numpy.alltrue → numpy.all,60,100.0,100.0,100.0,,,,,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),numpy.cumproduct → numpy.cumprod,60,96.7,96.7,100.0,,,,,3.3,0.0,10.0
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),numpy.product → numpy.prod,60,100.0,100.0,100.0,,,,,0.0,0.0,0.0
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.applymap → pandas.DataFrame.map,180,65.6,58.9,74.4,,,,,8.9,3.3,15.6
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.first → pandas.DataFrame.loc,48,83.3,100.0,100.0,,,,,16.7,4.2,33.3
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.iteritems → pandas.DataFrame.items,90,13.3,23.3,34.4,,,,,21.1,5.6,37.8
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.last → pandas.DataFrame.loc,38,73.7,100.0,100.0,,,,,26.3,10.5,47.4
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.pad → pandas.DataFrame.ffill,84,92.9,100.0,100.0,,,,,7.1,0.0,19.0
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.select → pandas.DataFrame.loc,65,76.9,100.0,100.0,,,,,23.1,0.0,46.2
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.DataFrame.swapaxes → pandas.DataFrame.transpose,58,79.3,100.0,100.0,,,,,20.7,6.9,34.5
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.Series.iteritems → pandas.Series.items,90,6.7,16.7,25.6,,,,,18.9,6.7,32.2
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.Series.pad → pandas.Series.ffill,64,93.8,100.0,100.0,,,,,6.2,0.0,18.8
+Qwen2.5-Coder-1.5B,M5 Xác suất nghiêng về API đúng (cao hơn tốt hơn),pandas.io.formats.style.Styler.render → pandas.io.formats.style.Styler.to_html,116,40.5,66.4,87.1,,,,,46.6,35.3,56.9
+Qwen2.5-Coder-1.5B,M6 Sửa được ca vốn sai (cao hơn tốt hơn),tất cả,147,,27.2,40.8,29.3,26.5,43.5,34.0,,,
+Qwen2.5-Coder-1.5B,M7 Làm hỏng ca vốn đúng (thấp hơn tốt hơn),tất cả,174,,13.2,8.0,23.0,16.7,12.6,0.0,,,
+Qwen2.5-Coder-1.5B,M8 ACC trung bình cuối (cao hơn tốt hơn),tất cả,1013,73.0,75.5,87.1,,,,,,,
+Qwen2.5-Coder-1.5B,M9 BWT (âm = quên),tất cả,1013,0.0,-9.5,0.0,,,,,,,
+Qwen2.5-Coder-1.5B,M10 Đổi dòng không liên quan (thấp hơn tốt hơn),tất cả,295,0.0,,,,89.8,96.6,2.0,,,

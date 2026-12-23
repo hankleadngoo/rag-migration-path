@@ -1,0 +1,9 @@
+* text=auto
+*.ps1 text eol=crlf
+*.docx binary
+*.zip binary
+# dữ liệu không tính vào thống kê ngôn ngữ của GitHub
+dataset/** linguist-vendored
+migration_path/** linguist-vendored
+rag_continual/results/** linguist-generated
+rag_continual/thu_nghiem/** linguist-generated

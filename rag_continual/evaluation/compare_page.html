@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So sánh code sinh ra: __TITLE__</title>
+<style>
+body { font: 15px/1.5 "Segoe UI", system-ui, sans-serif; margin: 0; color: #1d2430; background: #f5f6f8; }
+header { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: 1px solid #d5d9e0; padding: 12px 20px; }
+h1 { font-size: 18px; margin: 0 0 8px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
+label { font-size: 13px; color: #4b5565; display: flex; flex-direction: column; gap: 2px; }
+select, input, button { font: inherit; font-size: 14px; padding: 4px 8px; border: 1px solid #b9c0cc; border-radius: 4px; background: #fff; max-width: 330px; }
+#count { margin: 8px 0 0; font-size: 14px; }
+main { padding: 16px 20px; max-width: 1500px; margin: auto; }
+article { background: #fff; border: 1px solid #d5d9e0; border-radius: 6px; padding: 12px 16px; margin-bottom: 14px; }
+.meta { margin-bottom: 8px; }
+.meta small { color: #5d6778; }
+pre { font: 13px/1.5 Consolas, monospace; margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.context { color: #5d6778; background: #f5f6f8; padding: 8px 10px; border-radius: 4px; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.side { border: 1px solid #d5d9e0; border-radius: 4px; padding: 8px 10px; min-width: 0; }
+.note { color: #2a5db0; }
+.ok { color: #17703a; font-weight: 600; }
+.bad { color: #b3261e; font-weight: 600; }
+.mid { color: #8a5a00; font-weight: 600; }
+nav { display: flex; gap: 10px; align-items: center; }
+@media (max-width: 800px) { .sides { grid-template-columns: 1fr; } header { position: static; } }
+</style>
+</head>
+<body>
+<header>
+<h1>So sánh code sinh ra: __TITLE__</h1>
+<div class="filters">
+<label>Cách lấy ghi chú khi có áp dụng<select id="way"></select></label>
+<label>Thay đổi<select id="change"></select></label>
+<label>Cặp API<select id="pair"></select></label>
+<label>Phiên bản<select id="version"></select></label>
+<label>Phạm vi<select id="scope"><option value="1">Các lượt tính vào metric</option><option value="">Tất cả</option></select></label>
+<label>Tìm trong code<input id="q" type="search"></label>
+</div>
+<p id="count"></p>
+</header>
+<main>
+<div id="list"></div>
+<nav><button id="prev">Trang trước</button><span id="page"></span><button id="next">Trang sau</button></nav>
+</main>
+<script>
+const D = __DATA__, SIZE = 25, $ = id => document.getElementById(id);
+let page = 0;
+const fill = (id, items, all) => { if (all) $(id).add(new Option(all, "")); items.forEach(([v, t]) => $(id).add(new Option(t, v))); };
+const uniq = xs => [...new Set(xs)].map(x => [x, x]);
+fill("way", Object.entries(D.ways));
+fill("change", ["chưa đúng → đúng", "đúng → chưa đúng", "đúng cả hai", "chưa đúng cả hai"].map(x => [x, x]), "Tất cả");
+fill("pair", uniq(D.rows.map(r => r.pair)), "Tất cả");
+fill("version", uniq(D.rows.map(r => r.lib + " " + r.version)), "Tất cả");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const tone = v => v === "đúng API + tham số" ? "ok" : v.startsWith("sai") ? "bad" : "mid";
+function side(title, verdict, note, code) {
+  const s = el("div", "side"), h = el("div", "", title + ": ");
+  h.append(el("span", tone(verdict), verdict)); s.append(h);
+  if (note) s.append(el("pre", "note", note));
+  s.append(el("pre", "", code)); return s;
+}
+function card(r) {
+  const a = r.after[$("way").value], s = D.samples[r.id], c = el("article"), m = el("div", "meta");
+  m.append(el("strong", "", r.lib + " " + r.version), " · " + r.pair + " · cần dùng: ", el("strong", "", r.need), " ", el("small", "", "(" + r.id + ")"));
+  c.append(m);
+  if (s.context) c.append(el("pre", "context", s.context));
+  const g = el("div", "sides");
+  g.append(side("Không áp dụng", r.before_ok, "", r.before), side("Có áp dụng", a.ok, a.note || "# (không có ghi chú nào được đưa vào)", a.code));
+  c.append(g, el("pre", "context", "Dòng gốc trong repo: " + s.original.trim()));
+  return c;
+}
+function draw() {
+  const w = $("way").value, q = $("q").value.toLowerCase();
+  const base = D.rows.filter(r => (!$("scope").value || r.counted) && (!$("pair").value || r.pair === $("pair").value)
+    && (!$("version").value || r.lib + " " + r.version === $("version").value)
+    && (!q || (r.before + "\n" + r.after[w].code + "\n" + D.samples[r.id].context).toLowerCase().includes(q)));
+  const rows = base.filter(r => !$("change").value || r.after[w].change === $("change").value);
+  const pct = f => base.length ? (100 * base.filter(f).length / base.length).toFixed(1) + "%" : "–";
+  const pages = Math.max(1, Math.ceil(rows.length / SIZE));
+  page = Math.min(Math.max(page, 0), pages - 1);
+  $("count").textContent = `Đang xem ${rows.length} lượt. Trong ${base.length} lượt của bộ lọc (chưa tính ô "Thay đổi"), đúng API + tham số: `
+    + `không áp dụng ${pct(r => r.before_ok === "đúng API + tham số")}, có áp dụng ${pct(r => r.after[w].ok === "đúng API + tham số")}.`;
+  $("list").replaceChildren(...rows.slice(page * SIZE, (page + 1) * SIZE).map(card));
+  $("page").textContent = `Trang ${page + 1}/${pages}`;
+  $("prev").disabled = page === 0; $("next").disabled = page === pages - 1;
+}
+for (const id of ["way", "change", "pair", "version", "scope", "q"]) $(id).addEventListener("input", () => { page = 0; draw(); });
+$("prev").onclick = () => { page--; draw(); scrollTo(0, 0); };
+$("next").onclick = () => { page++; draw(); scrollTo(0, 0); };
+draw();
+</script>
+</body>
+</html>

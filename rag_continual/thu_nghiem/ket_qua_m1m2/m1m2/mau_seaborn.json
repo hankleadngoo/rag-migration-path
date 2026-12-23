@@ -1,0 +1,437 @@
+{
+ "seaborn/O/336": {
+  "context": "    g1 = sns.distplot([degrees[key_max]], hist=False, kde=False, rug=True, color='r', ax=axes)\n    axes.annotate('%s: %d' % (key_max, degrees[key_max]), xy=(degrees[key_max], 0),\n                  xytext=(degrees[key_max], axes.dataLim.y1 / 2), arrowprops=dict(arrowstyle=\"->\"))\n\n    g1 = sns.distplot([np.median(degree_values)], hist=False, kde=False, rug=True, color='r', ax=axes)\n    axes.annotate('median %f' % np.median(degree_values), xy=(np.median(degree_values), 0),\n                  xytext=(np.median(degree_values), axes.dataLim.y1 / 2), arrowprops=dict(arrowstyle=\"->\"))\n",
+  "lead": "    sns.",
+  "original": "    sns.despine(ax=axes, top=True, bottom=False, right=True, left=True)"
+ },
+ "seaborn/O/691": {
+  "context": "            color=\"k\",\n            s=150,\n            zorder=10,\n            label=\"Initial Point\" if i == 0 else None,\n        )\n        colors = matplotlib.cm.magma_r(np.linspace(0.1, 0.6, tt.shape[0]))\n        ax.scatter(tt[:, 0], tt[:, 1], color=colors, s=5, zorder=9)\n",
+  "lead": "    sns.",
+  "original": "    sns.despine()"
+ },
+ "seaborn/O/345": {
+  "context": "    plt.xticks(ticks=[0., 0.01**0.5, 0.05**0.5, 0.1**0.5, 0.2**0.5, 0.5**0.5],\n               labels=['0.00', '0.01', '0.05', '0.10', '0.20', '0.50'])\n    \n    plt.ylabel('Number of Samples')\n    plt.ylim(0, 25)\n    plt.xlim(0, 1)\n    plt.yticks(ticks=[0, 5, 10, 15, 20, 25])\n    ",
+  "lead": "    sns.",
+  "original": "    sns.despine(offset=5, trim=True)"
+ },
+ "seaborn/O/686": {
+  "context": "     if title is not None: ax.set_title(title)\n     if suptitle is not None: plt.suptitle(suptitle)\n     if xlim is not None: ax.set_ylim(xlim)\n     if x_major_loc is not None: ax.xaxis.set_major_locator(MultipleLocator(x_major_loc))\n\n     if ylim is not None: ax.set_ylim(ylim)\n     if y_major_loc is not None: ax.yaxis.set_major_locator(MultipleLocator(y_major_loc))\n",
+  "lead": "     sns.",
+  "original": "     sns.despine(offset=10, trim='False')"
+ },
+ "seaborn/O/427": {
+  "context": "    \n    fc = 'red'\n    axis.plot(x,y)\n    axis.fill_between(xi, yi, facecolor=fc)\n    \n    axis.text(0, 0.05, text, horizontalalignment='center', fontsize=25)\n    axis.set_xlim([-3.5, 3.5])\n    axis.set_ylim([-0.0, 0.5])",
+  "lead": "    sns.",
+  "original": "    sns.despine(ax=axis, left=True)"
+ },
+ "seaborn/O/678": {
+  "context": "alto=11\nancho=10\nf, ax = plt.subplots(figsize=(16,8))\n\nsns.barplot(x=caracteristica, y='nombre_comuna',data=top10,palette=paleta)\n",
+  "lead": "sns.",
+  "original": "sns.despine(left=True, bottom=True)"
+ },
+ "seaborn/O/457": {
+  "context": "ax1.set_title('Noise Image category')\nax1.set_xlabel('digit')\nax1.set_ylabel('frequency')\nax1.set_xticks(list(range(10)))",
+  "lead": "sns.",
+  "original": "sns.despine(right=True, top=True)"
+ },
+ "seaborn/O/627": {
+  "context": "plot_text = textwrap.dedent(\n    \"\"\"\n    some_var_1 = 'Some label 1'\n    some_var_2 = 'Some label 2'\n\"\"\"\n)\n\ntxt = ax.text(0.90, 0.10, plot_text, transform=ax.transAxes)",
+  "lead": "sns.",
+  "original": "sns.despine()"
+ },
+ "seaborn/O/405": {
+  "context": "        # Show bar graph of median absolute error for each category\n        plt.figure(figsize=(10, 5), dpi=300)\n        sns.barplot(\n            x='category',\n            y='abs_error',\n            data=predictions,\n            estimator=np.median,\n            order=categories)",
+  "lead": "        sns.",
+  "original": "        sns.despine()"
+ },
+ "seaborn/O/949": {
+  "context": "\n    ax.tick_params(axis = 'x', which = 'major',\n                   rotation = 90, size = 12)\n\n    ax.set_xlabel('')\n    ax.set_ylabel(ylabel)\n    ax.set_xlim(-1, len(xtick)*2+1)\n",
+  "lead": "    sns.",
+  "original": "    sns.despine(trim = True)"
+ },
+ "seaborn/O/292": {
+  "context": "        ax = plt.gca()\n\n    bottom = np.arange(data.shape[0])\n    width = data[x_col]\n    # width = -np.log10(data[x_col])\n    ax.barh(bottom, width, **kwargs)\n    ax.set(yticks=bottom + 0.4, yticklabels=data[yticklabels],\n           xlabel='$-\\log_{10}(q)$', ylim=(0, bottom.max() + 1))",
+  "lead": "    sns.",
+  "original": "    sns.despine()"
+ },
+ "seaborn/O/654": {
+  "context": "def downstream_plot_performance(df):\n    print(\"Plotting...\")\n    sns.set_theme(style=\"whitegrid\")\n    f, ax = plt.subplots()",
+  "lead": "    sns.",
+  "original": "    sns.despine(bottom=True, left=True)"
+ },
+ "seaborn/O/996": {
+  "context": "        xy=(0.5, 1.1),\n        xycoords=\"axes fraction\",\n        ha=\"center\",\n        va=\"center\",\n        fontsize=12,\n        fontweight=\"bold\",\n        bbox=dict(boxstyle=\"round,pad=0.3\", fc=\"white\", ec=\"black\", lw=1),\n    )",
+  "lead": "sns.",
+  "original": "sns.despine()"
+ },
+ "seaborn/O/385": {
+  "context": "            s=1,\n            hue=\"Is Doublet\",\n            palette={True: \"red\", False: \"black\"},\n        )\n        xmin, xmax = ax.get_xlim()\n        ax.legend_.remove()\n        ax.xaxis.set_tick_params(rotation=90)\n        ax.hlines(self.threshold_, xmin, xmax, linestyle=\"--\", linewidth=1, color=\"gray\")",
+  "lead": "        sns.",
+  "original": "        sns.despine(ax=ax)"
+ },
+ "seaborn/O/422": {
+  "context": "    '''\n    Covariance for marginal posterior over amp positive\n    '''\n    plt.figure(figsize=(10, 10))\n    plt.matshow(C.clamp_max(3), fignum=1)\n    plt.colorbar(fraction=0.046, pad=0.04)\n    plt.title(r'Cov$_{q_\\phi}(z)$ for ' + label_type,\n              pad=18, fontsize=18)",
+  "lead": "    sns.",
+  "original": "    sns.despine()"
+ },
+ "seaborn/O/1371": {
+  "context": "sns.pointplot(auto_df[\"fuel_system\"],auto_df[\"horsepower\"], hue=auto_df[\"number_of_doors\"])\n\nsns.pointplot(auto_df[\"fuel_system\"],auto_df[\"horsepower\"], hue=auto_df[\"number_of_cylinders\"])\n\n\"\"\"**Drawing multi-panel categorical plots**\n\n\"\"\"\n",
+  "lead": "sns.",
+  "original": "sns.factorplot(x=\"fuel_type\", y=\"horsepower\", hue=\"number_of_doors\", col=\"engine_location\", data=auto_df, kind=\"swarm\")"
+ },
+ "seaborn/O/742": {
+  "context": "\ntitanic_df[0:10]\n\n\n# In[11]:\n\n# Visualizing the number of people in different Deck Levels\n",
+  "lead": "sns.",
+  "original": "sns.factorplot('Cabin',data=cabin_df,x_order=['A','B','C','D','E','F'],kind='count',palette='winter_d')"
+ },
+ "seaborn/O/762": {
+  "context": "def hist(data, field, filename):\n\t#sns.distplot(x)\n\n\t# Draw a count plot to show the number of planets discovered each year",
+  "lead": "\tg = sns.",
+  "original": "\tg = sns.factorplot(x=field, data=data, kind=\"count\","
+ },
+ "seaborn/O/897": {
+  "context": "    conc_names = np.vstack(dict[names])\n    df_coef = pd.DataFrame(conc_coef, columns=conc_names[0])\n    df_coef['fold'] = range(1, len(df_coef)+1)\n\n    # PIVOT Data-frame\n    df_pivot = pd.melt(df_coef, id_vars=['fold'])\n\n    # Plot",
+  "lead": "    ax = sns.",
+  "original": "    ax = sns.factorplot(x=\"variable\", y=\"value\", hue='fold', data=df_pivot)"
+ },
+ "seaborn/O/831": {
+  "context": "titanic_train.shape\ntitanic_train.info()\n\n#explore bivariate relationships: categorical vs categorical \npd.crosstab(index=titanic_train['Survived'], columns=titanic_train['Sex'])\npd.crosstab(index=titanic_train['Survived'], columns=titanic_train['Pclass'], margins=True)\n",
+  "lead": "sns.",
+  "original": "sns.factorplot(x=\"Survived\", hue=\"Sex\", data=titanic_train, kind=\"count\", size=6)"
+ },
+ "seaborn/O/1109": {
+  "context": "#sns.kdeplot(data.age,hue=\"OutcomeType\")\n\n#g = sns.FacetGrid(data, hue=\"OutcomeType\",size=4,aspect=3)\n#g.map(sns.kdeplot,'age',shade= True)\n#plt.show()\n\nsns.corrplot(data)\nsns.countplot(x=\"OutcomeType\",data=data)",
+  "lead": "sns.",
+  "original": "sns.factorplot(x=\"OutcomeType\", y=\"age\", hue=\"AnimalType\", kind='bar',data=data)"
+ },
+ "seaborn/O/1550": {
+  "context": "df = df[['description', 'sentiment']]\n\ndf_dogs = pd.read_csv('../data/csv/sentiment_status_csv.csv')\ndf_dogs = df_dogs.reindex(np.random.permutation(df_dogs.index))\ndf_dogs = df_dogs[['description', 'sentiment']]\n\n# EDA\n# TODO print this!!",
+  "lead": "sns.",
+  "original": "sns.factorplot(x=\"sentiment\", data=df, kind=\"count\", size=6, aspect=1.5, palette=\"PuBuGn_d\")"
+ },
+ "seaborn/O/1274": {
+  "context": "    latent_diff = latent_diff.melt(id_vars=['Latent dimension'], value_vars=['Monocytes', 'Neutrophils',\n                                                                             'HSPCs', 'Erythrocytes', 'Thrombocytes'],\n                                   var_name='Cell type', value_name='Percentage')\n    print (latent_diff)\n    sns.set(font_scale=2.5)\n    flatui = [\"#9b59b6\", \"#2ecc71\", \"#95a5a6\", \"#e74c3c\", \"#3498db\", \"#34495e\", ]\n    sns.set_palette(sns.color_palette(flatui))\n    sns.set_style('darkgrid')",
+  "lead": "    g = sns.",
+  "original": "    g = sns.factorplot(x='Cell type', y='Percentage', col='Latent dimension', data=latent_diff, saturation=.5,"
+ },
+ "seaborn/O/816": {
+  "context": "con.close()\n\nstats = pd.merge(stats, info, on = 'participant')\n\n\nfh, axes = plt.subplots(1,3,figsize = (7.5,2.5))\nfor i, col in enumerate(['xrange','yrange','correlation']):\n\tax = axes[i]",
+  "lead": "\tsns.",
+  "original": "\tsns.factorplot(x = 'condition', y = col, data= stats, ax = ax, kind = 'box',"
+ },
+ "seaborn/O/1517": {
+  "context": "def plot_rt(dataframe, x='run_num', hue=None, hue_order=None, x_title= \" \", legend_title = \" \", fig_title = \" \", save_title= \"\"):\n  ",
+  "lead": "    rt_plot= sns.",
+  "original": "    rt_plot= sns.factorplot(x=x,y='rt', hue=hue, hue_order=hue_order, data=dataframe.query('corr_resp==True'), legend=True)"
+ },
+ "seaborn/O/1113": {
+  "context": "sns.countplot('Survivor', data=titanic_df, palette='Set1')\n\n\n# It seems from the above figure that maximum passsengers not survived.\n\n# In[ ]:\n\n",
+  "lead": "sns.",
+  "original": "sns.factorplot('Pclass','Survived',data=titanic_df)"
+ },
+ "seaborn/O/1205": {
+  "context": "sns.jointplot(x=\"NR_PARTIDO\", y=\"VR_BEM_CANDIDATO\", data=dfMergedFilteredBensSum, kind = 'reg',fit_reg= True, size = 7)\nplt.show()\n\n\n# In[147] drawing and saving plot:\n\n\nwith sns.axes_style(style='ticks'):",
+  "lead": "    g = sns.",
+  "original": "    g = sns.factorplot(\"CD_COR_RACA\", \"VR_BEM_CANDIDATO\", \"DS_GENERO\", data=dfMergedFilteredBensSum, size=10, kind=\"box\")"
+ },
+ "seaborn/O/1134": {
+  "context": "  accuracy = model.score(x_test,y_test)\n  print ('Accuracy : %s' % '{0:.3%}'.format(accuracy), name)\n  newarray = x_test[['month']].values\n  newarray2 = newarray.ravel()\n  newarray3 = x_test[['year']].values\n  newarray4 = newarray3.ravel()\n  newarray5 = predictions.ravel()\n  newdf = pd.DataFrame({'revenue':newarray5, 'month':newarray2, 'year':newarray4})",
+  "lead": "  sns.",
+  "original": "  sns.factorplot(x=\"month\", y=\"revenue\", hue=\"year\", data=newdf)"
+ },
+ "seaborn/O/1323": {
+  "context": "\nfor col in basement_cols:\n    if 'FinSF'not in col:\n        houses[col] = houses[col].fillna('None')\n\n\n\n",
+  "lead": "sns.",
+  "original": "sns.factorplot(\"Fireplaces\",\"SalePrice\",data=houses,hue=\"FireplaceQu\")"
+ },
+ "seaborn/O/1094": {
+  "context": "df_sp = pd.DataFrame(df_sp, columns = [' ','worst'])\ndf_sp = pd.melt(df_sp, id_vars = ' ', var_name = 'Preference', value_name = 'Weight')\ncolors = ['navy', 'darkorange']\nsns.set_palette(colors)",
+  "lead": "sns.",
+  "original": "sns.factorplot(x = ' ', y = 'Weight', hue='Preference', data = df_moodys, kind='bar', ax=axes[0, 0])"
+ },
+ "seaborn/O/1692": {
+  "context": "humanoid_expert_reward = np.tile(humanoid_expert_reward,(seed_BC_end-seed_BC_start,1))\n\nplt.figure()\n# Plot error bars for different seed\nseed_BC = [i for i in range(seed_BC_start, seed_BC_end)] \nplt.errorbar(seed_BC, np.mean(rewards,axis=1),  yerr=np.std(rewards,axis=1), fmt='o', markersize=8, capsize=20)\n# Plot Expert",
+  "lead": "sns.",
+  "original": "sns.tsplot(time=seed_BC, data=np.transpose(humanoid_expert_reward), color='k', linestyle='-.')"
+ },
+ "seaborn/O/15": {
+  "context": "\n\n\nreorder = [1,2,0]\nall_data = [all_data[i] for i in reorder] #SImple hack to reorder labels in the order desired\n\nfor data in all_data:\n",
+  "lead": "\tax = sns.",
+  "original": "\tax = sns.tsplot(data.y, time = data.x, ci=95, color = data.color, linestyle=data.linestyle, condition=data.label)"
+ },
+ "seaborn/O/1672": {
+  "context": "            fig.canvas.set_window_title('relabeling')\n            ax.tick_params(labelsize=plot_params['style']['ticksize'])\n\n            xlabel = 'examples corrected in batches of size 64' if experiment == 'deep' else 'examples corrected'\n            plt.ylabel('accuracy on test set', fontsize=plot_params['style']['fontsize'])\n            plt.xlabel(xlabel, fontsize=plot_params['style']['fontsize'])\n            with warnings.catch_warnings():\n                warnings.simplefilter('ignore', UserWarning)",
+  "lead": "                sns.",
+  "original": "                sns.tsplot(rv, condition=rk, legend=legend, color=color_palette, ci=ci)"
+ },
+ "seaborn/O/1604": {
+  "context": "            value='HIV'\n        ),\n        dict(\n            ylabel='Number on ART',\n            value='ART'\n        )\n    )\n    for sum_plot in sum_plots:",
+  "lead": "        sns.",
+  "original": "        sns.tsplot(df_sum, value=sum_plot['value'], unit='NodeID', time='Year', interpolate=True, color='blue')"
+ },
+ "seaborn/O/1664": {
+  "context": "                       sns.set(color_codes=True)\nx = np.linspace(0, 15, 31)\ndata = np.sin(x) + np.random.rand(10, 31) + np.random.randn(10, 1)",
+  "lead": "ax = sns.",
+  "original": "ax = sns.tsplot(data=data)"
+ },
+ "seaborn/O/2014": {
+  "context": "        stacked_values.append(ten_minute_mean_values)\n        week_values[timestamp.weekday()].append(ten_minute_mean_values)\n\n    print 'Plotting all data...'\n\n    fig = plt.figure(figsize=SIZE)\n    fig.set_dpi(300)\n",
+  "lead": "    ax = seaborn.",
+  "original": "    ax = seaborn.tsplot(stacked_values,"
+ },
+ "seaborn/O/1621": {
+  "context": "    print(np.shape(np.transpose(DA_rewards[0])))\n    exit()\n\n\n# Plot error bars\nplt.figure()\niter = [i for i in range(1,np.shape(humanoid_DA_reward)[1]+1)] \n# Plot Expert",
+  "lead": "sns.",
+  "original": "sns.tsplot(time=iter, data=np.transpose(humanoid_expert_reward), color='k', linestyle='-.')"
+ },
+ "seaborn/O/57": {
+  "context": "h = 10\nd = 100\nplt.figure(figsize=(w, h), dpi=d)\n\n\n# plt.ticklabel_format(style='plain', axis='x',useOffset=False)\nsns.set(style=\"darkgrid\", font_scale=1.5)",
+  "lead": "ax = sns.",
+  "original": "ax = sns.tsplot(data=guardRewards, time=ckpts, color='green', ci='sd', linewidth=4)"
+ },
+ "seaborn/O/2010": {
+  "context": "                                   sYLabel=None,\n                                   aXTicks=None,\n                                   lConfidenceInterval=95,\n                                   bInterpolate=True,\n                                   aYLim=None):\n    \"\"\"plot the mean values and the confidence interval over the unit column for each category (mostly hashes)\"\"\"\n    plt.clf()\n    # sb.set_style(\"whitegrid\")",
+  "lead": "    oSeabornPlot = sb.",
+  "original": "    oSeabornPlot = sb.tsplot(time=sXColumnName, value=sYColumnName, unit=sUnitColumnName, condition=sCategoryColumnName, ci=lConfidenceInterval, interpolate=bInterpolate,"
+ },
+ "seaborn/O/31": {
+  "context": "axes[1].vlines(band, [-10]*2, [10]*2, alpha=0.8)\naxes[1].set_ylim(0, 3)\n#plt.show()\n\nfor n in df.loc[df['block_name'].isin(['Left', 'Legs']), 'block_number'].unique():\n    df.loc[df['block_number'] == n, 'alpha_env'] = 1000000*np.abs(hilbert(fft_filter(df.loc[df['block_number'] == n, 'alpha'], fs, band)))\n\n",
+  "lead": "sns.",
+  "original": "sns.tsplot(df[df['block_name'].isin(['Left', 'Legs'])], 'times', 'block_number', 'block_name', 'alpha_env', ax=axes[4], ci='sd')"
+ },
+ "seaborn/O/1637": {
+  "context": "    with open(file, \"rb\") as f:\n        data = pickle.load(f)\n\n    x1 = data\n    x1 = np.asarray(data).reshape(-1,10).T\n    time = np.asarray(range(x1.shape[1])) * 10\n\n    sns.set(style=\"darkgrid\", font_scale=1.0)",
+  "lead": "    sns.",
+  "original": "    sns.tsplot(time=time, data=x1, color=\"r\", condition=\"pendulum reward\")"
+ },
+ "seaborn/O/1741": {
+  "context": "def sns_plot(all_cr_files,name_list,title,plot_out,minimum=None,min_max_time=None):\n    dfs = [timeseries_dataframe(crf,name,minimum,min_max_time) for crf,name in zip(all_cr_files,name_list)]\n    df = pd.concat(dfs,ignore_index=True)",
+  "lead": "    sns_plot = sns.",
+  "original": "    sns_plot = sns.tsplot(data=df, time=TIME_NAME, condition=CONDITION_NAME, unit='Run', value=REWARD_NAME)"
+ },
+ "seaborn/O/1700": {
+  "context": "data_NoDBC=np.array(data_NoDBC)\ndata_NoDBC=data_NoDBC.transpose()\n\n#The diagram shows the population averaged total inhibitory input current received by pyramidal cells in MC0 in both architectures between 2500ms and 4500ms\nplt.figure(1)\nplt.figure(figsize=(12,10))",
+  "lead": "sns.",
+  "original": "sns.tsplot(data=data,time=range(2500,4500,10), ci=\"sd\",interpolate=False,condition=\"New cortical model\",ms=7,color='darkmagenta',legend='WTA with DBCs')"
+ },
+ "seaborn/O/1026": {
+  "context": "                )\n                df_temp = df_grouped\n                for hyp_idx, hyp_val in enumerate(hyp_vals):\n                    df_temp = df_temp[df_temp[rem_hyp_keys[hyp_idx]] == hyp_val]\n                if len(df_temp[hyp_key].unique()) < 3:\n                    continue\n                print('Plotting %s: %s' % (exp, hyp_key))\n                try:",
+  "lead": "                    ax = seaborn.",
+  "original": "                    ax = seaborn.tsplot(time=hyp_key, value=expMap[exp],"
+ },
+ "seaborn/O/132": {
+  "context": "def plot_log(result_file):\n    fig = plt.figure()\n    df = pd.read_csv(result_file)",
+  "lead": "    sns.",
+  "original": "    sns.tsplot(time=df['step'], data=df['ADV'], color='r', condition='ADV')"
+ },
+ "seaborn/U/730": {
+  "context": "    def test_despine_moved_ticks(self):\n\n        f, ax = plt.subplots()\n        for t in ax.yaxis.majorTicks:\n            t.tick1line.set_visible(True)",
+  "lead": "        utils.",
+  "original": "        utils.despine(ax=ax, left=True, right=False)"
+ },
+ "seaborn/U/1538": {
+  "context": "        self.palette = self._get_palette(data, hue, hue_order, palette)\n        self._legend_data = {}\n\n        # Make the plot look nice\n        self._tight_layout_rect = [.01, .01, .99, .99]\n        self._tight_layout_pad = layout_pad\n        self._despine = despine\n        if despine:",
+  "lead": "            utils.",
+  "original": "            utils.despine(fig=fig)"
+ },
+ "seaborn/U/1517": {
+  "context": "    def test_despine_moved_tickes(self):\n\n        f, ax = plt.subplots()\n        for t in ax.yaxis.majorTicks:\n            t.tick1On = True",
+  "lead": "        utils.",
+  "original": "        utils.despine(ax=ax, left=True, right=False)"
+ },
+ "seaborn/U/1464": {
+  "context": "        plt.setp(ax_heatmap.yaxis.get_majorticklines(), visible=False)\n        plt.setp(ax_heatmap.get_yticklabels(), visible=False)\n\n        plt.setp(ax_plot.get_xticklabels(), visible=False)\n        plt.setp(ax_plot.xaxis.get_majorticklines(), visible=False)\n        plt.setp(ax_plot.xaxis.get_minorticklines(), visible=False)\n\n        # Make the grid look nice",
+  "lead": "        sns.utils.",
+  "original": "        sns.utils.despine(f)"
+ },
+ "seaborn/U/1495": {
+  "context": "    def test_despine(self):\n        f, ax = plt.subplots()\n        for side in self.sides:\n            assert ax.spines[side].get_visible()\n",
+  "lead": "        utils.",
+  "original": "        utils.despine()"
+ },
+ "seaborn/U/1545": {
+  "context": "figsize = ncol * 3 * 1, nrow * 3\nfig, axes = plt.subplots(nrow, ncol, figsize=figsize, squeeze=False, sharex\n    =True, sharey=True, subplot_kw={}, gridspec_kw={})\n_legend_data = {}\nfig.tight_layout()\n\n# FacetGrid.despine(FacetGrid_ret)",
+  "lead": "utils.",
+  "original": "utils.despine(fig)"
+ },
+ "seaborn/U/1498": {
+  "context": "    plt.setp(ax_marg_y.get_xticklabels(), visible=False)\n    ax_marg_x.yaxis.grid(False)\n    ax_marg_y.xaxis.grid(False)\n\n    # Make the grid look nice\n    from seaborn import utils\n\n    # utils.despine(fig)",
+  "lead": "    utils.",
+  "original": "    utils.despine(ax=ax_marg_x, left=True)"
+ },
+ "seaborn/U/724": {
+  "context": "    def test_despine_side_specific_offset(self):\n\n        f, ax = plt.subplots()",
+  "lead": "        utils.",
+  "original": "        utils.despine(ax=ax, offset=dict(left=self.offset))"
+ },
+ "seaborn/U/1506": {
+  "context": "    def test_despine_with_offset_specific_axes(self):\n        f, (ax1, ax2) = plt.subplots(2, 1)\n",
+  "lead": "        utils.",
+  "original": "        utils.despine(offset=self.offset, ax=ax2)"
+ },
+ "seaborn/U/1523": {
+  "context": "                        if not plt.rcParams.get(\"ytick.left\", True):\n                            for tick in ax.yaxis.majorTicks:\n                                tick.tick1line.set_visible(False)\n\n                        # Remove main y axis from density axes in a corner plot\n                        if self._corner:\n                            ax.yaxis.set_visible(False)\n                            if self._despine:",
+  "lead": "                                utils.",
+  "original": "                                utils.despine(ax=ax, left=True)"
+ },
+ "seaborn/U/1469": {
+  "context": "                evrS = str(round(np.sum(pca.explained_variance_ratio_[: i + 1]), 2))\n                g.axes[i, j].annotate(\n                    \"EVR:  \" + evr, (0.6, 0.9), xycoords=\"axes fraction\"\n                )\n                g.axes[i, j].annotate(\n                    \"CEVR: \" + evrS, (0.6, 0.8), xycoords=\"axes fraction\"\n                )\n                g.diag_axes[i].set_axis_on()",
+  "lead": "                sns.utils.",
+  "original": "                sns.utils.despine(ax=g.diag_axes[i], left=True, right=False)"
+ },
+ "seaborn/U/729": {
+  "context": "    def test_despine_trim_categorical(self):\n\n        f, ax = plt.subplots()\n        ax.plot([\"a\", \"b\", \"c\"], [1, 2, 3])\n",
+  "lead": "        utils.",
+  "original": "        utils.despine(trim=True)"
+ },
+ "seaborn/U/1136": {
+  "context": "def plot_occ_balabit_results_barplot():\n    df = pd.read_csv(\"C:/Anaconda projects/Software_mod/evaluationResults/occ_balabit_barplot.csv\")\n",
+  "lead": "    sns.",
+  "original": "    sns.catplot(x=\"model\", y=\"value\", hue='metric', data=df, kind=\"bar\", legend=False, linewidth=2.5,"
+ },
+ "seaborn/U/1216": {
+  "context": "# plt.savefig('heatmap')\n\n\n'''\n    Violin Plots\n'''\n\ndata = pd.read_csv('BABD-13.csv')",
+  "lead": "ax = sns.",
+  "original": "ax = sns.catplot(x=\"label\", y=\"S2-3\", data=data,  # PAIa21-1 PDIa1-2 PTIa41-2 CI3a32-2 S2-2 S2-3"
+ },
+ "seaborn/U/1170": {
+  "context": "    \n    ## for all cells(no clear information)\n    fig, ax = plt.subplots(figsize=(40, 10))\n    ax = sns.boxplot(x=\"bins_loc\", y=\"prob\", hue=\"CNV_states\", data=data_used1, palette=\"Set3\", fliersize=1,\n                     linewidth=1)\n    ax.set_title('Box plot of beta binomial prob for different CNV states')\n    \n    ## for each celltype",
+  "lead": "    sns.",
+  "original": "    sns.catplot(x=\"bins_loc\", y=\"prob\", hue=\"CNV_states\", data=data_used1, palette=\"Set3\", fliersize=1,"
+ },
+ "seaborn/U/899": {
+  "context": "                cpath[-1] = '{}'.format(clust)\n                cpath = '/'.join(cpath)\n                lista.append(cpath[-8:])\n                self.readSRIQ(csvpath, cpath, columnname)\n                self.calcPcaModel(demo = cpath[-8:])\n                self.Umap(3,demo = cpath[-8:])\n                \n        #plots the information from the fetched info",
+  "lead": "        g = sns.",
+  "original": "        g = sns.catplot(x= 'num', y='per_var',kind='bar', data = self.sDf, col='cutoff',col_wrap= 2, sharey = False, sharex = False, **kwargs)"
+ },
+ "seaborn/U/1238": {
+  "context": "    sns.set_theme(style=\"whitegrid\")\n    if experiment_type == \"suppression\":\n        title = \"Suppressing knowledge neurons\"\n    elif experiment_type == \"enhancement\":\n        title = \"Enhancing knowledge neurons\"\n    else:\n        raise ValueError\n    # Draw a nested barplot by species and sex",
+  "lead": "    g = sns.",
+  "original": "    g = sns.catplot("
+ },
+ "seaborn/U/828": {
+  "context": "for_graph[\"F1.Mean\"] = for_graph[\"F1.Mean\"].astype(float)\nfor_graph[\"Prec.Mean\"] = for_graph[\"Prec.Mean\"].astype(float)\nfor_graph[\"Recall.Mean\"] = for_graph[\"Recall.Mean\"].astype(float)\n\nfor_graph = for_graph.sort_values(\"Catalog/Entity\")\n\n# F1 Graph",
+  "lead": "g = sns.",
+  "original": "g = sns.catplot("
+ },
+ "seaborn/U/1201": {
+  "context": "\ntidy = df\nwith pd.option_context('display.max_rows', None, 'display.max_columns', None):  # more options can be specified also\n    print(df)\n\n#%%\n\nset_style()",
+  "lead": "g = sns.",
+  "original": "g = sns.catplot("
+ },
+ "seaborn/U/958": {
+  "context": "sns.set_theme(style=\"white\")\npath = os.path.join(os.getcwd(), \"results\")\nraw_data = pd.read_csv(os.path.join(path, \"04_grouped_similarity_www_paper.csv\"))\n",
+  "lead": "g = sns.",
+  "original": "g = sns.catplot( height=3,"
+ },
+ "seaborn/U/851": {
+  "context": "\n    meta = pd.DataFrame(metadatas)\n\n    for healthy_or_diseased in ['healthy', 'diseased']:\n        # bar plot of standard deviation of avg histogram, one subplot per\n        # channel, each containing many models\n        df = get_consistency_scores(fps, meta).xs(healthy_or_diseased)\n        df['std_as_pct'] = df.groupby(['channel', 'lesion_name'])['std'].transform(lambda x: x/x.max())",
+  "lead": "        fig = sns.",
+  "original": "        fig = sns.catplot(x='lesion_name', y='std', hue='method_name', col='channel', data=df.reset_index(), kind='bar')"
+ },
+ "seaborn/U/1061": {
+  "context": "\n    del speedup['nnz']\n    del speedup['cols']\n    del speedup['rows']\n    del speedup['nnzpr']\n    del speedup['std_deviation']\n    del speedup['GPU Hybrid (TODO)']\n    del speedup['CPU CSR']",
+  "lead": "    sns.",
+  "original": "    sns.catplot(data=speedup, kind='box')"
+ },
+ "seaborn/U/984": {
+  "context": "    df1 = df1.rename(columns={col1:\"Normalized value\"})#change column name to 'normalized value'\n    df2 = pd.DataFrame(df[col2]) #dataframe of another category\n    df2 = df2.rename(columns={col2:\"Normalized value\"})#change column name to 'normalized value'\n    df4 = pd.concat([df1, df2], axis=0, ignore_index=False)#connect two dataframes\n    df4['Legends'] = (len(df1)*(col1,) + len(df2)*(col2,))#add column 'legends'\n    df4[ylabel] = df4.index\n    df4.reset_index(inplace=True)\n",
+  "lead": "    plot = sns.",
+  "original": "    plot = sns.catplot(x='Normalized value', y=ylabel, hue='Legends',"
+ },
+ "seaborn/U/1208": {
+  "context": "survey_data = pd.read_csv('young-people-survey-responses.csv')\nsurvey_data['Age Category'] = np.where(survey_data['Age']<21, 'Less than 21', '21+')\n\n# Create count plot of internet usage",
+  "lead": "sns.",
+  "original": "sns.catplot(x=\"Internet usage\", data=survey_data,"
+ },
+ "seaborn/U/1237": {
+  "context": "            d[\"SNVs\"].append(df.loc[i,\"nSNVs\"])\n            d[\"CNAs\"].append(int(df.loc[i,\"nCNAs\"]))\n            d[\"seed\"].append(df.loc[i,\"seed\"])\n            d[\"method\"].append(df.loc[i,\"method\"])\n            d[\"metric\"].append(metric)\n            d[\"similarity\"].append(df.loc[i,metric])\ndf = pd.DataFrame(d)\nsns.set(font=\"Helvetica\",font_scale=2.0)",
+  "lead": "g = sns.",
+  "original": "g = sns.catplot(x=\"CNAs\", y=\"similarity\",hue=\"method\", col=\"SNVs\",row=\"metric\",\\"
+ },
+ "seaborn/U/740": {
+  "context": "    )\n\n\n# %%\n\ndata = pd.DataFrame(raw_data)\nsns.set_theme(context=\"paper\", style=\"ticks\", rc={\"lines.linewidth\": 1})\n",
+  "lead": "sns.",
+  "original": "sns.catplot("
+ },
+ "seaborn/U/972": {
+  "context": "  \"\"\"Show that hparams affect some explanation methods more.\"\"\"\n  range_accuracy = '0.0_1.0'\n  kernel_type = 'rbf'\n  filtered = treatment_effect_tracker.where(\n      (treatment_effect_tracker['range_accuracy'] == range_accuracy) &\n      (treatment_effect_tracker['kernel_type'] == kernel_type)\n  ).dropna()\n  for target_type in ['y_pred', 'explan']:",
+  "lead": "    g = sns.",
+  "original": "    g = sns.catplot("
+ },
+ "seaborn/U/358": {
+  "context": "def plot_core_micro(fname):\n    \"\"\"\n    A very simple visualization of the results..\n    \"\"\"",
+  "lead": "    p1 = sns.",
+  "original": "    p1 = sns.lineplot('percent_train', 'micro_F', hue='setting', data=fname)"
+ },
+ "seaborn/U/283": {
+  "context": "                count += 1\n                row = divmod(count, 4)[0]\n                col = divmod(count, 4)[1]\n\n                if p.startswith(\"cf_conc\"):\n                    \n                    name = p+ \"_0\"\n                    ",
+  "lead": "                    sns.",
+  "original": "                    sns.lineplot(data = data_params, x = \"num_iter\", y = name, hue=\"tree\", palette = sns.color_palette(\"tab10\", len(sel_trees)), ax=ax[row, col])"
+ },
+ "seaborn/U/211": {
+  "context": "    frames = [df_val, df_train]\n    df = pd.concat(frames)\n    df = df.reset_index()\n\n    # Plot the training curves\n    plt.figure(figsize=(16, 6))\n    plt.suptitle('Training curves', fontsize=16)\n    plt.subplot(1, 2, 1)",
+  "lead": "    sns.",
+  "original": "    sns.lineplot(data=df, x=\"step\", y=\"epoch_accuracy\", hue=\"run\").set_title(\"accuracy\")"
+ },
+ "seaborn/U/1355": {
+  "context": "\n\n\n\tdf=pd.DataFrame()\n\tdf[\"date\"]=str_dates_all\n\tdf[\"Number of employees\"]=emp_cnt_all\n\t\n\t",
+  "lead": "\tsns.",
+  "original": "\tsns.lineplot(data=df,x='date',y='Number of employees')"
+ },
+ "seaborn/U/102": {
+  "context": "  print(yellow(\"Generating plot ...\"))\n\n  # Set plot style and extract only HDL line coverage\n  sns.set_theme(context=\"notebook\", style=\"darkgrid\")\n  hdl_cov_df = cov_df[cov_df[COVERAGE_TYPE_LABEL] == HW_LINE_COVERAGE_LABEL]\n\n  # create figure and plot the data\n  fig, ax = plt.subplots(1, 1, figsize=(4, 2))",
+  "lead": "  sns.",
+  "original": "  sns.lineplot(data=hdl_cov_df,"
+ },
+ "seaborn/U/520": {
+  "context": "def plot_pos_decoding_err_vs_num_grad_steps_by_place_cell_rf(\n        runs_augmented_histories_df: pd.DataFrame,\n        plot_dir: str, ):\n    plt.close()",
+  "lead": "    sns.",
+  "original": "    sns.lineplot(y=\"pos_decoding_err\","
+ },
+ "seaborn/U/330": {
+  "context": "def _plot_individual(df, language):\n  \"\"\"Plots individual language.\"\"\"",
+  "lead": "  ax = sns.",
+  "original": "  ax = sns.lineplot(x=\"order\", y=\"entropy\","
+ },
+ "seaborn/U/493": {
+  "context": "            kurt[idx] = 3.0*sps.kv(nu+4.0, arg)*sps.kv(nu, arg)/np.square(sps.kv(nu+2, arg)) - 3.0\n        return kurt\n\n    for key, params in params_dict.items():\n        qs.append(pd.Series(kurtosys(params=params), index=kappa2s, name=key))\n\n    ss_pdf = pd.concat(qs, axis=1)\n",
+  "lead": "    sns.",
+  "original": "    sns.lineplot(data=ss_pdf, dashes=False, ax=ax)"
+ },
+ "seaborn/U/581": {
+  "context": "\tax, tool_order, col_list = prepare_for_simul()\n\t#plt.gca().xaxis.grid(True)\n\t#plt.gca().yaxis.grid(True)\n\t\n\tkw = dict(edgecolor=\"none\")\n\t\n\t#ax = sns.lineplot(x=\"Recall\", y=\"Precision\", hue=\"SL\", style=\"Sample\", markers=['*', 'D', 'o'], dashes=False, data=df)#, legend_out = True)\n\t#ax = sns.lineplot(x=\"Recall\", y=\"Precision\", hue=\"Sample\", style=\"Sample\", markers=['.', '.', '.'], dashes=False, data=df, alpha=0.7, lw=0.6, legend=False)",
+  "lead": "\tax = sns.",
+  "original": "\tax = sns.lineplot(x=\"Recall\", y=\"Precision\", color=\"k\", style=\"Sample\", markers=[',', ',', ','], dashes=False, data=df, alpha=1.0, lw=0.6, legend=False)"
+ },
+ "seaborn/U/229": {
+  "context": "# Let's inspect this partition effect by plotting the performance of all models\n# in each fold, and calculating the correlation between models across folds:\n\n# create df of model scores ordered by performance\nmodel_scores = results_df.filter(regex=r\"split\\d*_test_score\")\n\n# plot 30 examples of dependency between cv fold and AUC scores\nfig, ax = plt.subplots()",
+  "lead": "sns.",
+  "original": "sns.lineplot("
+ },
+ "seaborn/U/1364": {
+  "context": "            y=-np.array(y)\n        return x,y\n        \n    x,y=payoff_calculator()\n    y0=np.zeros_like(x)\n    \n    def plotter(x,y):\n        plt.figure(figsize=(10,6))",
+  "lead": "        sns.",
+  "original": "        sns.lineplot(x=x, y=y)"
+ },
+ "seaborn/U/606": {
+  "context": "            variant_data=linear_data[(linear_data.variant == variant) & (linear_data.pretrain_data == pretrain_data)]\n            # hack to \"clean up\" other analyses \n            variant_data = variant_data[(linear_data.basetrain == 'MoCo Random Init') | (linear_data.basetrain == 'HPT') | (linear_data.basetrain ==  'supervised imagenet init') | (linear_data.basetrain == 'HPT-BN')]\n            # fig, ax = setup_plot(500)\n            # print(variant_data)\n            fig, ax = setup_plot(600)\n\n            # variant_data.groupby(\"basetrain\").plot(x=\"pretrain_iters\", y=\"result\", marker=\"o\", ax=ax)",
+  "lead": "            sns.",
+  "original": "            sns.lineplot(x='pct_train', y='result', hue='basetrain', data=variant_data, marker='o', mew=0, ms=5)"
+ },
+ "seaborn/U/431": {
+  "context": "def plot_portfolio_reserves(ax, mean_df, std_df):\n    # Plot the balances",
+  "lead": "    sns.",
+  "original": "    sns.lineplot(x=mean_df.index, y='portfolio_reserves_x', data=mean_df, label='Portfolio Reserves X', ax=ax, linewidth=2, alpha=0.5, legend=False, color='blue')"
+ },
+ "seaborn/U/715": {
+  "context": "        c for c in range(1, len(result.data[0]))\n        if all([isinstance(col[c], (int, float)) or col[c] is None for col in result.data])\n    ]\n    if len(numeric_columns) < 1:\n        return None\n    labels = [row[0] for row in result.data]\n    fig, ax = plt.subplots(figsize=(10, 3.8))\n    for col_num in numeric_columns:",
+  "lead": "        sns.",
+  "original": "        sns.lineplot(ax=ax,"
+ },
+ "seaborn/U/213": {
+  "context": "            z = np.ones(len(x))\n            smoothed_x = np.convolve(x,y,'same') / np.convolve(z,y,'same')\n            datum[value] = smoothed_x\n\n    if isinstance(data, list):\n        data = pd.concat(data, ignore_index=True)\n    sns.set(style=\"darkgrid\", font_scale=2.0)\n    #sns.tsplot(data=data, time=xaxis, value=value, unit=\"Unit\", condition=condition, ci='sd', legend=legend, **kwargs)",
+  "lead": "    sns.",
+  "original": "    sns.lineplot(data=data, x=xaxis, y=value, ci='sd', hue=condition, style=condition, dashes=False, markers=[\"p\",\"h\",\"v\",\"s\",\"o\",\"D\",\"X\",\"P\",\"*\"], ms=8, markevery=20, markeredgewidth=0.0, legend=legend, **kwargs)"
+ }
+}

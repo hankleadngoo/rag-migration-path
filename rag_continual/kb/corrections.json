@@ -1,0 +1,8 @@
+[
+  {"mapping_id": 6, "api": "pandas.DataFrame.items", "before": "0.21.0", "status": "active",
+   "signatures": ["pandas.DataFrame.items(self)"],
+   "reason": "Trên Python 3, pandas/core/frame.py có `if compat.PY3: items = iteritems` (đã đọc tag v0.18.1 dòng 723-724 và v0.20.3 dòng 765-766). Dữ liệu gốc ghi absent, chỉ đúng với Python 2. Chưa kiểm chứng các bản trước 0.18.1; thí nghiệm không dùng môi trường nào cũ hơn."},
+  {"mapping_id": 11, "api": "pandas.Series.items", "before": "0.21.0", "status": "active",
+   "signatures": ["pandas.Series.items(self)"],
+   "reason": "Như trên, pandas/core/series.py v0.18.1 dòng 1076-1077 và v0.20.3 dòng 1063-1064."}
+]

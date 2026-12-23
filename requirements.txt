@@ -1,0 +1,10 @@
+# Cài PyTorch có CUDA trước, theo https://pytorch.org (máy tham chiếu: torch 2.7.1+cu118; Kaggle: bản có sẵn của Kaggle).
+torch>=2.1
+# Ghim đúng phiên bản để sinh ra cùng kết quả.
+transformers==4.57.1
+tokenizers==0.22.1
+huggingface_hub==0.34.3
+sentence-transformers==5.2.3
+accelerate
+scikit-learn>=1.3
+numpy>=1.26

@@ -1,0 +1,52 @@
+deepseek-1.3b  pin                          n=151 {'correct': 32.5, 'outdated': 17.2, 'premature': 0.7, 'none': 49.7}
+[deepseek-1.3b] 151 prompt, sinh mới 19
+You're using a LlamaTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  19/19  4.3 mẫu/s
+deepseek-1.3b  flat | full | đầu file       n=151 {'correct': 44.4, 'outdated': 27.8, 'premature': 0.0, 'none': 27.8}
+[deepseek-1.3b] 151 prompt, sinh mới 19
+  19/19  4.2 mẫu/s
+deepseek-1.3b  flat | full | sát dòng       n=151 {'correct': 70.9, 'outdated': 21.2, 'premature': 2.0, 'none': 6.0}
+[deepseek-1.3b] 151 prompt, sinh mới 19
+  19/19  4.9 mẫu/s
+deepseek-1.3b  flat | use | đầu file        n=151 {'correct': 63.6, 'outdated': 8.6, 'premature': 1.3, 'none': 26.5}
+[deepseek-1.3b] 151 prompt, sinh mới 19
+  19/19  4.2 mẫu/s
+deepseek-1.3b  flat | use | sát dòng        n=151 {'correct': 79.5, 'outdated': 7.9, 'premature': 3.3, 'none': 9.3}
+[deepseek-1.3b] 151 prompt, sinh mới 19
+  19/19  4.9 mẫu/s
+deepseek-1.3b  path | full | đầu file       n=151 {'correct': 47.0, 'outdated': 26.5, 'premature': 0.0, 'none': 26.5}
+[deepseek-1.3b] 151 prompt, sinh mới 19
+  19/19  4.1 mẫu/s
+deepseek-1.3b  path | full | sát dòng       n=151 {'correct': 75.5, 'outdated': 19.2, 'premature': 0.0, 'none': 5.3}
+[deepseek-1.3b] 151 prompt, sinh mới 19
+  19/19  5.4 mẫu/s
+deepseek-1.3b  path | use | đầu file        n=151 {'correct': 66.2, 'outdated': 7.3, 'premature': 0.0, 'none': 26.5}
+[deepseek-1.3b] 151 prompt, sinh mới 19
+  19/19  4.3 mẫu/s
+deepseek-1.3b  path | use | sát dòng        n=151 {'correct': 84.8, 'outdated': 7.3, 'premature': 0.0, 'none': 7.9}
+qwen-1.5b      pin                          n=151 {'correct': 29.1, 'outdated': 12.6, 'premature': 0.0, 'none': 58.3}
+[qwen-1.5b] 151 prompt, sinh mới 19
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  19/19  4.9 mẫu/s
+qwen-1.5b      flat | full | đầu file       n=151 {'correct': 30.5, 'outdated': 15.2, 'premature': 0.0, 'none': 54.3}
+[qwen-1.5b] 151 prompt, sinh mới 19
+  19/19  4.1 mẫu/s
+qwen-1.5b      flat | full | sát dòng       n=151 {'correct': 46.4, 'outdated': 11.9, 'premature': 0.0, 'none': 41.7}
+[qwen-1.5b] 151 prompt, sinh mới 19
+  19/19  5.3 mẫu/s
+qwen-1.5b      flat | use | đầu file        n=151 {'correct': 41.7, 'outdated': 2.6, 'premature': 0.0, 'none': 55.6}
+[qwen-1.5b] 151 prompt, sinh mới 19
+  19/19  3.1 mẫu/s
+qwen-1.5b      flat | use | sát dòng        n=151 {'correct': 49.0, 'outdated': 6.0, 'premature': 0.7, 'none': 44.4}
+[qwen-1.5b] 151 prompt, sinh mới 19
+  19/19  5.9 mẫu/s
+qwen-1.5b      path | full | đầu file       n=151 {'correct': 28.5, 'outdated': 17.9, 'premature': 0.0, 'none': 53.6}
+[qwen-1.5b] 151 prompt, sinh mới 19
+  19/19  5.8 mẫu/s
+qwen-1.5b      path | full | sát dòng       n=151 {'correct': 52.3, 'outdated': 11.3, 'premature': 0.0, 'none': 36.4}
+[qwen-1.5b] 151 prompt, sinh mới 19
+  19/19  4.1 mẫu/s
+qwen-1.5b      path | use | đầu file        n=151 {'correct': 40.4, 'outdated': 2.6, 'premature': 0.0, 'none': 57.0}
+[qwen-1.5b] 151 prompt, sinh mới 19
+  19/19  3.5 mẫu/s
+qwen-1.5b      path | use | sát dòng        n=151 {'correct': 61.6, 'outdated': 4.6, 'premature': 0.0, 'none': 33.8}

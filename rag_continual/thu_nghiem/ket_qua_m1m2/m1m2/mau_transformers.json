@@ -1,0 +1,212 @@
+{
+ "transformers/O/72": {
+  "context": "    def check_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = HubertForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_extractor()"
+ },
+ "transformers/O/71": {
+  "context": "    def check_ctc_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = HubertForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_extractor()"
+ },
+ "transformers/O/22": {
+  "context": "    def check_ctc_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = SEWDForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_extractor()"
+ },
+ "transformers/O/59": {
+  "context": "    def check_ctc_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = SEWForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_extractor()"
+ },
+ "transformers/O/15": {
+  "context": "    def check_training(self, config, input_values, *args):\n        model = TFHubertForCTC(config)\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_extractor()"
+ },
+ "transformers/O/27": {
+  "context": "    def check_training(self, config, input_values, *args):\n        model = TFWav2Vec2ForCTC(config)\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_extractor()"
+ },
+ "transformers/O/80": {
+  "context": "    def check_ctc_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = UniSpeechForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_extractor()"
+ },
+ "transformers/O/87": {
+  "context": "    def check_ctc_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = UniSpeechSatForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_extractor()"
+ },
+ "transformers/O/43": {
+  "context": "'''model.config.vocab_size = vocab_size\nmodel.config.pad_token_id = processor.tokenizer.pad_token_id\nmodel.lm_head = Linear(in_features=1024, out_features=vocab_size, bias=True)'''\n\ndevice = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\nmodel.to(device)\n\nif hasattr(model, \"freeze_feature_extractor\"):",
+  "lead": "  model.",
+  "original": "  model.freeze_feature_extractor()"
+ },
+ "transformers/O/38": {
+  "context": "    def check_ctc_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = Wav2Vec2ForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_extractor()"
+ },
+ "transformers/O/41": {
+  "context": "    def check_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = Wav2Vec2ForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_extractor()"
+ },
+ "transformers/O/45": {
+  "context": "        feat_proj_dropout=args[\"feat_proj_dropout\"],\n        mask_time_prob=args[\"mask_time_prob\"],\n        layerdrop=args[\"layerdrop\"],\n        # gradient_checkpointing=args[\"gradient_checkpointing\"],\n        ctc_loss_reduction=args[\"ctc_loss_reduction\"],\n        pad_token_id=processor.tokenizer.pad_token_id,\n        vocab_size=len(processor.tokenizer),\n    )",
+  "lead": "    model.",
+  "original": "    model.freeze_feature_extractor()"
+ },
+ "transformers/O/40": {
+  "context": "    feat_proj_dropout=0.0,\n    mask_time_prob=0.05,\n    layerdrop=0.1,\n    gradient_checkpointing=True,\n    ctc_loss_reduction=\"mean\",\n    pad_token_id=processor.tokenizer.pad_token_id,\n    vocab_size=len(processor.tokenizer)\n)",
+  "lead": "model.",
+  "original": "model.freeze_feature_extractor()"
+ },
+ "transformers/O/39": {
+  "context": "        if self.args.audio_auto_config and self.use_audio_modal:\n            config = AutoConfig.from_pretrained(self.args.audio_auto_config)\n            self.audio_hidden_size = config.hidden_size\n            config.mask_feature_prob = args.mask_feature_prob\n\n            self.wav2vec2 = Wav2Vec2ForCTC(config)\n\n            if self.args.freeze_feature_extractor:",
+  "lead": "                self.wav2vec2.",
+  "original": "                self.wav2vec2.freeze_feature_extractor()"
+ },
+ "transformers/O/44": {
+  "context": "    gradient_checkpointing=True,\n    ctc_loss_reduction=\"mean\",\n    pad_token_id=processor.tokenizer.pad_token_id,\n    vocab_size=len(processor.tokenizer)\n)\n\nfor param in model.parameters():\n    param.requires_grad = False",
+  "lead": "model.",
+  "original": "model.freeze_feature_extractor()"
+ },
+ "transformers/O/42": {
+  "context": "model =  Wav2Vec2ForCTC.from_pretrained(model_checkpoint) #vocab_size=len(processor.tokenizer)\n\nif hasattr(model, \"freeze_feature_extractor\"):",
+  "lead": "  model.",
+  "original": "  model.freeze_feature_extractor()"
+ },
+ "transformers/O/73": {
+  "context": "        model = WavLMForCTC.from_pretrained(\n            args.model_name_or_path,\n            ctc_loss_reduction=args.ctc_loss_reduction,\n            pad_token_id=processor.tokenizer.pad_token_id,\n            vocab_size=len(processor.tokenizer),\n        )\n\n    if args.freeze_feature_extractor:",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_extractor()"
+ },
+ "transformers/U/43": {
+  "context": "    def check_ctc_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = HubertForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_encoder()"
+ },
+ "transformers/U/11": {
+  "context": "    def check_ctc_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = SEWDForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_encoder()"
+ },
+ "transformers/U/34": {
+  "context": "    def check_ctc_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = SEWForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_encoder()"
+ },
+ "transformers/U/6": {
+  "context": "    def check_training(self, config, input_values, *args):\n        model = TFHubertForCTC(config)\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_encoder()"
+ },
+ "transformers/U/16": {
+  "context": "    def check_training(self, config, input_values, *args):\n        model = TFWav2Vec2ForCTC(config)\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_encoder()"
+ },
+ "transformers/U/17": {
+  "context": "    def __init__(self, output_dim, **kwargs):\n        super().__init__(**kwargs)\n\n        pretrained_name = \"facebook/wav2vec2-base-960h\"\n        self.model = TFWav2Vec2ForCTC.from_pretrained(pretrained_name, vocab_size=output_dim, ignore_mismatched_sizes=True)",
+  "lead": "        self.model.",
+  "original": "        self.model.freeze_feature_encoder()"
+ },
+ "transformers/U/50": {
+  "context": "    def check_ctc_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = UniSpeechForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_encoder()"
+ },
+ "transformers/U/54": {
+  "context": "    def check_ctc_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = UniSpeechSatForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_encoder()"
+ },
+ "transformers/U/90": {
+  "context": "def test_processor_defaults_are_the_references():\n    transformers = pytest.importorskip(\"transformers\")\n    pytest.importorskip(\"PIL\")",
+  "lead": "    processor = transformers.",
+  "original": "    processor = transformers.ViTImageProcessor()"
+ },
+ "transformers/U/247": {
+  "context": "    def __init__(self, checkpoint=\"facebook/wav2vec2-lv-60-espeak-cv-ft\"):\n        super().__init__()\n        self.sr = 16000\n        self.model = Wav2Vec2ForCTC.from_pretrained(checkpoint)\n",
+  "lead": "        self.model.",
+  "original": "        self.model.freeze_feature_encoder()"
+ },
+ "transformers/U/237": {
+  "context": "    use_fairness=True,\n    device=\"cpu\",\n):\n    model = Wav2Vec2ForCTC.from_pretrained(\"facebook/wav2vec2-base-960h\")\n    model.load_state_dict(init_state)\n    model.to(device)\n    model.train()\n",
+  "lead": "    model.",
+  "original": "    model.freeze_feature_encoder()"
+ },
+ "transformers/U/246": {
+  "context": "    model     = Wav2Vec2ForCTC.from_pretrained(\n        BASE_MODEL,\n        ctc_loss_reduction=\"mean\",\n        pad_token_id=processor.tokenizer.pad_token_id,\n    )\n\n    # 1. Feature Extractor 동결 (메모리 절약)\n    if hasattr(model, \"freeze_feature_encoder\"):",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_encoder()"
+ },
+ "transformers/U/250": {
+  "context": "\n    model_config.update(config['w2v2']['model'])\n\n    model = hft.Wav2Vec2ForCTC.from_pretrained(\n        config['w2v2']['model']['pretrained_model_name_or_path'],\n        config=model_config\n    )\n",
+  "lead": "    model.",
+  "original": "    model.freeze_feature_encoder()"
+ },
+ "transformers/U/101": {
+  "context": "        )\n\n    else:\n        model = Wav2Vec2ForCTC.from_pretrained(\n            pretrained_model_name_or_path=args.repo_path_or_name,\n            **model_kwargs\n        )\n",
+  "lead": "    model.",
+  "original": "    model.freeze_feature_encoder()"
+ },
+ "transformers/U/26": {
+  "context": "    def check_ctc_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = Wav2Vec2ForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_encoder()"
+ },
+ "transformers/U/103": {
+  "context": "        pretrained_model_name,\n        ctc_loss_reduction=\"mean\",\n        pad_token_id=processor.tokenizer.pad_token_id,\n    )\n\n    data_collator = DataCollatorCTCWithPadding(processor, padding=True)\n\n    if freeze_feature_encoder:",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_encoder()"
+ },
+ "transformers/U/239": {
+  "context": "    BASE_MODEL,\n    vocab_size=len(processor.tokenizer),\n    ctc_loss_reduction=\"mean\",\n    pad_token_id=processor.tokenizer.pad_token_id,\n    ignore_mismatched_sizes=True,\n)\n\n# === Optimización de memoria",
+  "lead": "model.",
+  "original": "model.freeze_feature_encoder()"
+ },
+ "transformers/U/252": {
+  "context": "model = Wav2Vec2ForCTC.from_pretrained(\n    \"facebook/wav2vec2-base\", \n    ctc_loss_reduction=\"mean\", \n    pad_token_id=processor.tokenizer.pad_token_id,\n)\n# model.freeze_feature_extractor()",
+  "lead": "model.",
+  "original": "model.freeze_feature_encoder()"
+ },
+ "transformers/U/231": {
+  "context": "def build_model(cfg: Config, processor: Wav2Vec2Processor) -> Wav2Vec2ForCTC:\n    model = Wav2Vec2ForCTC.from_pretrained(\n        cfg.MODEL_ID, vocab_size=len(processor.tokenizer), pad_token_id=processor.tokenizer.pad_token_id,\n        bos_token_id=None, eos_token_id=None, ctc_loss_reduction=\"mean\",\n        ignore_mismatched_sizes=True,  # checkpoint ships an 87-token CTC head; ours is rebuilt at our vocab size\n    )",
+  "lead": "    model.",
+  "original": "    model.freeze_feature_encoder()"
+ },
+ "transformers/U/225": {
+  "context": "    ignore_data_skip=True,\n)\n\n# * Load model\nprocessor = Wav2Vec2Processor.from_pretrained(\"facebook/wav2vec2-base\")\nmodel = Wav2Vec2ForCTC.from_pretrained(\"trained_models/non-ee_4layer/checkpoint-17578\", config=model_config)\n\n# * Train",
+  "lead": "model.",
+  "original": "model.freeze_feature_encoder()"
+ },
+ "transformers/U/249": {
+  "context": "                                                   activation_dropout=hparams.activation_dropout,\n                                                   mask_time_prob=hparams.mask_time_prob,\n                                                   vocab_size=hparams.asr_vocab_size,\n                                                   attn_implementation=\"flash_attention_2\" if hparams.asr_use_flash_attn else None,\n                                                   )\n    else:\n        raise NotImplementedError('asr_model_type {} is not implemented'.format(hparams.asr_model_type))\n    # asr_model.to_bettertransformer()",
+  "lead": "    asr_model.",
+  "original": "    asr_model.freeze_feature_encoder()"
+ },
+ "transformers/U/261": {
+  "context": "def init_model(device='cuda', processor = None):\n    if not processor:\n        processor = init_processor()\n    model = Wav2Vec2ForCTC.from_pretrained(\n        \"nguyenvulebinh/wav2vec2-base-vietnamese-250h\",\n        ctc_loss_reduction=\"mean\", \n        pad_token_id=processor.tokenizer.pad_token_id,\n    )",
+  "lead": "    model.",
+  "original": "    model.freeze_feature_encoder()"
+ },
+ "transformers/U/222": {
+  "context": "model = Wav2Vec2ForCTC.from_pretrained(\"model_checkpoint\", ctc_loss_reduction=\"mean\", \n    pad_token_id=processor.tokenizer.pad_token_id)",
+  "lead": "model.",
+  "original": "model.freeze_feature_encoder()"
+ },
+ "transformers/U/221": {
+  "context": "    model = Wav2Vec2ForCTC.from_pretrained(config.model,\n        ctc_loss_reduction=\"mean\",\n        ignore_mismatched_sizes=True,\n        pad_token_id=processor.tokenizer.pad_token_id,\n        vocab_size=len(processor.tokenizer)\n    )\n    model.config.ctc_zero_infinity = True\n    model.to(device)",
+  "lead": "    model.",
+  "original": "    model.freeze_feature_encoder()"
+ },
+ "transformers/U/44": {
+  "context": "    def check_ctc_training(self, config, input_values, *args):\n        config.ctc_zero_infinity = True\n        model = WavLMForCTC(config=config)\n        model.to(torch_device)\n        model.train()\n\n        # freeze feature encoder",
+  "lead": "        model.",
+  "original": "        model.freeze_feature_encoder()"
+ }
+}

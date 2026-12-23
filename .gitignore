@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+# model, cache Hugging Face, file tạm (vài GB)
+rag_continual/.cache/
+# zip cho Kaggle: tạo lại bằng rag_continual/kaggle/make_bundle.py
+rag_continual/kaggle/*.zip
+# kết quả của các lần chạy lại (run_all.ps1 mặc định ghi vào results_chay_lai/)
+rag_continual/results_*/

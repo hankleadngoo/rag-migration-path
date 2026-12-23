@@ -1,0 +1,207 @@
+{
+ "scikit-learn/O/233": {
+  "context": "def mnist(random_state=42):\n    \"\"\"\n    x is in [0, 1] with shape (b, 1, 28, 28) and dtype floatX\n    y is an int32 vector in range(10)\n    \"\"\"",
+  "lead": "    raw = sklearn.datasets.",
+  "original": "    raw = sklearn.datasets.fetch_mldata('MNIST original')"
+ },
+ "scikit-learn/O/224": {
+  "context": "fX = theano.config.floatX\n\n# ############################### prepare data ###############################\n",
+  "lead": "mnist = sklearn.datasets.",
+  "original": "mnist = sklearn.datasets.fetch_mldata('MNIST original')"
+ },
+ "scikit-learn/O/231": {
+  "context": "fX = theano.config.floatX\n\nLATENT_SIZE = 2\n\n\n# ############################### prepare data ###############################\n",
+  "lead": "mnist = sklearn.datasets.",
+  "original": "mnist = sklearn.datasets.fetch_mldata('MNIST original')"
+ },
+ "scikit-learn/O/266": {
+  "context": "    6. restecg\n    7. thalach\n    8. exang\n    9. oldpeak\n    10. slope\n    11. ca\n    12. thal\n    '''",
+  "lead": "    dataset = sklearn.datasets.",
+  "original": "    dataset = sklearn.datasets.fetch_mldata('heart')"
+ },
+ "scikit-learn/O/1533": {
+  "context": "\t\t\ta1.append(1)\n\t\telse:\n\t\t\ta1.append(0)\n\t\tif item in context2:\n\t\t\ta2.append(1)\n\t\telse:\n\t\t\ta2.append(0)\n\t#print sklearn.metrics.jaccard_similarity_score(a1,a2)",
+  "lead": "\treturn sklearn.metrics.",
+  "original": "\treturn sklearn.metrics.jaccard_similarity_score(a1,a2)"
+ },
+ "scikit-learn/O/349": {
+  "context": "def accuracy(Y_true, Y_predict):\n    jaccard_sum = 0\n    for inst in range(Y_true.shape[0]):",
+  "lead": "        jaccard_sum += sklearn.metrics.",
+  "original": "        jaccard_sum += sklearn.metrics.jaccard_similarity_score(Y_true[inst,:], Y_predict[inst, :])"
+ },
+ "scikit-learn/O/343": {
+  "context": "                        horizontalalignment='center',\n                        verticalalignment='center', fontsize = 15)\n        plt.tight_layout(pad = 1)\n        plt.savefig(out_dir + label + '_' + str(sampleIndex) + '_vis' + '.' + out_format, format=out_format)\n        classNames = ['background', 'interior', 'boundary']\n        f = open(out_dir + '/' + label + '_' + str(sampleIndex) + '.txt', 'w')\n        f.write(sklearn.metrics.classification_report(pred.flatten(), true.flatten(), target_names=classNames) + '\\n')\n        f.write('Jaccard: ' +",
+  "lead": "                str(sklearn.metrics.",
+  "original": "                str(sklearn.metrics.jaccard_similarity_score(y_pred = pred.flatten(), y_true = true.flatten())) +"
+ },
+ "scikit-learn/O/243": {
+  "context": "    def test_jaccard_similarity_score(self):\n        result = self.df.metrics.jaccard_similarity_score()",
+  "lead": "        expected = metrics.",
+  "original": "        expected = metrics.jaccard_similarity_score(self.target, self.pred)"
+ },
+ "scikit-learn/O/664": {
+  "context": "        locations[x][1] = point.longitude\n    \n    lowest_bic = np.infty\n    bic = []\n    n_components_range = range(1, 5)\n    cv_types = ['spherical', 'tied', 'diag', 'full']\n    for n_components in n_components_range:\n        # Fit a mixture of Gaussians with EM",
+  "lead": "        gmm = mixture.",
+  "original": "        gmm = mixture.GMM(n_components=n_components, covariance_type='spherical')"
+ },
+ "scikit-learn/O/1253": {
+  "context": "    from sklearn import mixture\n\n    for line in fileinput.input(\"../data/stationary.txt\"):\n        st, ft, gx, gy = int(line.strip().split(\" \")[3]), int(line.strip().split(\" \")[4]), int(line.strip().split(\" \")[5]), int(line.strip().split(\" \")[6])\n        data.append([st,ft,gx,gy])\n    fileinput.close()\n\n    likelihood, param = 0, {}",
+  "lead": "    gmm_temporal = mixture.",
+  "original": "    gmm_temporal = mixture.GMM(covariance_type=\"full\",n_components=K)"
+ },
+ "scikit-learn/O/6": {
+  "context": "def test_n_parameters():\n    n_samples, n_dim, n_components = 7, 5, 2\n    X = rng.randn(n_samples, n_dim)\n    n_params = {'spherical': 13, 'diag': 21, 'tied': 26, 'full': 41}\n    for cv_type in ['full', 'tied', 'diag', 'spherical']:\n        with ignore_warnings(category=DeprecationWarning):",
+  "lead": "            g = mixture.",
+  "original": "            g = mixture.GMM(n_components=n_components, covariance_type=cv_type,"
+ },
+ "scikit-learn/O/1380": {
+  "context": "\t\n\tj = 0\n\tlowest_bic = np.infty\n\tbic = []\n\tn_components_range = range (1, upper_bound+1)\n\tcv_types = ['spherical', 'tied', 'diag', 'full']\n\tfor cv_type in cv_types:\n\t\tfor n in n_components_range\t:",
+  "lead": "\t\t\tgmm = mix.",
+  "original": "\t\t\tgmm = mix.GMM(n_components = n, covariance_type = cv_type)"
+ },
+ "scikit-learn/O/724": {
+  "context": "\t\t\t\t\t# see course ML : nonlinearRegression.pdf\n\t\t\t\t\tSigmaOut = SigmaOut + beta[i] * self.SigmaOutTmp[i] - (beta[\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t   i] * MuOutTmp) ** 2\n\n\t\t\t\telse:\n\t\t\t\t\tSigmaOut = SigmaOut + beta[i] * self.SigmaOutTmp[i]\n\n\t\t\t\t# create a new gmm from this slice",
+  "lead": "\t\tout_gmm = mixture.",
+  "original": "\t\tout_gmm = mixture.GMM(n_components=self.gmm.n_components, covariance_type='full')"
+ },
+ "scikit-learn/O/1101": {
+  "context": "\n# ### normalize  train data\n# \n# fulfill the Na with median, then standardized the data, output type ndarray\n\n# In[10]:\n\n",
+  "lead": "clean_pipeline = Pipeline([('imputer', preprocessing.",
+  "original": "clean_pipeline = Pipeline([('imputer', preprocessing.Imputer(missing_values='NaN',strategy=\"median\")),"
+ },
+ "scikit-learn/O/1038": {
+  "context": "\n# ### normalize  train data\n# \n# fulfill the Na with median, then standardized the data, output type ndarray\n\n# In[7]:\n\n",
+  "lead": "clean_pipeline = Pipeline([('imputer', preprocessing.",
+  "original": "clean_pipeline = Pipeline([('imputer', preprocessing.Imputer(missing_values='NaN',strategy=\"median\")),"
+ },
+ "scikit-learn/O/1040": {
+  "context": "X = predictor_data[1:, :-1]\nX = np.array(X, dtype = float)\nXm = ma.masked_values(X, -99999)\nX = Xm.filled(np.nan)\n",
+  "lead": "imp = preprocessing.",
+  "original": "imp = preprocessing.Imputer(missing_values = 'NaN', strategy = 'mean', axis = 0)"
+ },
+ "scikit-learn/O/1032": {
+  "context": "def impute(file,\n           strategy='median',\n           scale=False):\n    with open(file, 'rb') as f:\n        data = pickle.load(f)\n\n    if (strategy == 'mean') or (strategy == 'median'):",
+  "lead": "        imputer = preprocessing.",
+  "original": "        imputer = preprocessing.Imputer(strategy=strategy)"
+ },
+ "scikit-learn/O/1016": {
+  "context": "titanic_train['Sex'] = titanic_train['Sex'].astype('category', categories=[\"male\",\"female\"], ordered=False)\ntitanic_train['Pclass'] = titanic_train['Pclass'].astype('category', categories=[1, 2, 3], ordered=False)\ntitanic_train['Embarked'] = titanic_train['Embarked'].astype('category', categories=[\"C\",\"Q\",\"S\"], ordered=False)\n\n\n#impute missing values for continuous features\nimputable_cont_features = ['Age','Fare']",
+  "lead": "cont_imputer = preprocessing.",
+  "original": "cont_imputer = preprocessing.Imputer()"
+ },
+ "scikit-learn/O/1015": {
+  "context": "\n#explore missing data\ntitanic_train.apply(lambda x : sum(x.isnull()))\n\n#pre-process Embarked\ntitanic_train.Embarked[titanic_train['Embarked'].isnull()] = 'S'\n\n#pre-process Age",
+  "lead": "imputer = preprocessing.",
+  "original": "imputer = preprocessing.Imputer()"
+ },
+ "scikit-learn/O/994": {
+  "context": "\n#explore missing data\ntitanic_all.apply(lambda x : sum(x.isnull()))\n\n#pre-process Embarked\ntitanic_all.Embarked[titanic_all['Embarked'].isnull()] = 'S'\n\n#pre-process Age",
+  "lead": "age_imputer = preprocessing.",
+  "original": "age_imputer = preprocessing.Imputer()"
+ },
+ "scikit-learn/U/1530": {
+  "context": "\n    sklearn.datasets.fetch_california_housing()\n    sklearn.datasets.load_digits()\n    sklearn.datasets.load_iris()\n    sklearn.datasets.fetch_20newsgroups()\n    sklearn.datasets.load_diabetes()\n    sklearn.datasets.fetch_covtype()\n    sklearn.datasets.load_diabetes()",
+  "lead": "    sklearn.datasets.",
+  "original": "    sklearn.datasets.fetch_openml(name=\"house_prices\", as_frame=True)"
+ },
+ "scikit-learn/U/1587": {
+  "context": "def _main(args):\n    sklearn_home = args.datadir\n\n    logging.info('Downloading MNIST data')",
+  "lead": "    mnist = sklearn.datasets.",
+  "original": "    mnist = sklearn.datasets.fetch_openml('mnist_784', data_home=sklearn_home, cache=True)"
+ },
+ "scikit-learn/U/1597": {
+  "context": "def main():\n    random = np.random.RandomState(0)\n    torch.manual_seed(random.randint(1e10))\n\n    # Load MNIST",
+  "lead": "    mnist = sklearn.datasets.",
+  "original": "    mnist = sklearn.datasets.fetch_openml(\"mnist_784\")"
+ },
+ "scikit-learn/U/1581": {
+  "context": "    X_test: sp.sparse.csr_matrix\n    y_test: np.ndarray\n\n    print(f\"Name | OpenML ID | Classes | Features | Instances | Score\")\n    for d, ds in enumerate(dataset):\n        output_dir = f\"{config.ROOT_DIR}/output/{args.timestamp}/{ds.name}/{args.regressor}\"\n        os.makedirs(output_dir, exist_ok=True)\n",
+  "lead": "        bunch = sklearn.datasets.",
+  "original": "        bunch = sklearn.datasets.fetch_openml(data_id=ds.openml_id)  # type: ignore"
+ },
+ "scikit-learn/U/1392": {
+  "context": "def test_tabular_classification(openml_id, resampling_strategy, backend, resampling_strategy_args, n_samples):\n\n    # Get the data and check that contents of data-manager make sense",
+  "lead": "    X, y = sklearn.datasets.",
+  "original": "    X, y = sklearn.datasets.fetch_openml("
+ },
+ "scikit-learn/U/1609": {
+  "context": "mnist = sklearn.datasets.fetch_openml(\"mnist_784\")\nmnist_data = np.ascontiguousarray(mnist.data, dtype=np.uint8)\nmnist_target = mnist.target.astype(np.uint8)\nmnist_medoids = target_medoids(mnist_data, mnist_target)\n",
+  "lead": "fmnist = sklearn.datasets.",
+  "original": "fmnist = sklearn.datasets.fetch_openml(\"Fashion-MNIST\")"
+ },
+ "scikit-learn/U/1571": {
+  "context": "\n    for ds in dataset:\n        print(f\"Plotting {ds.name}...\")\n\n        input_dir = f\"{config.ROOT_DIR}/output/{args.timestamp}/{ds.name}/{args.regressor}\"\n        output_dir = f\"{input_dir}/fig/{args.data}\"\n        os.makedirs(output_dir, exist_ok=True)\n",
+  "lead": "        bunch = sklearn.datasets.",
+  "original": "        bunch = sklearn.datasets.fetch_openml(data_id=ds.openml_id)  # type: ignore"
+ },
+ "scikit-learn/U/1436": {
+  "context": "        _y_true, _y_pred = _y_true.flatten(), _y_pred.flatten()\n        srnp = get_srnp(_y_true, _y_pred)\n        specificity.append(srnp['specificity'])\n        recall.append(srnp['recall'])\n        negativepv.append(srnp['negativepv'])\n        precision.append(srnp['precision'])\n\n        dicesim.append(1. - distance.dice(_y_true, _y_pred))",
+  "lead": "        jaccard.append(sklearn.metrics.",
+  "original": "        jaccard.append(sklearn.metrics.jaccard_score(_y_true, _y_pred))"
+ },
+ "scikit-learn/U/1447": {
+  "context": "    cond = cond.astype(np.bool)\n    B = y_true.shape[0]\n    score_list = []\n    for i in range(0, B):\n        labels_present = np.unique(y_true[i, ...])\n        score_vals = np.empty((3, ))\n        score_vals[:] = np.nan\n        if not cond[i]:",
+  "lead": "            score = metrics.",
+  "original": "            score = metrics.jaccard_score(y_true[i, ...].reshape(-1),"
+ },
+ "scikit-learn/U/1435": {
+  "context": "    gts = np.loadtxt(gt_file)\n    assert len(preds) == len(gts)\n\n    y_true = gts[:,1:]\n    y_pred = preds[:,1:]\n\n    f1 = metrics.f1_score(y_true, y_pred)\n    prec = metrics.average_precision_score(y_true, y_pred)",
+  "lead": "    mIoU = metrics.",
+  "original": "    mIoU = metrics.jaccard_score(y_true, y_pred, average='macro')"
+ },
+ "scikit-learn/U/1437": {
+  "context": "def compute_jaccard_score(true_targets, predictions, per_sample=False, average='macro'):\n    if per_sample:",
+  "lead": "        jaccard = metrics.",
+  "original": "        jaccard = metrics.jaccard_score(true_targets, predictions, average=None)"
+ },
+ "scikit-learn/U/1450": {
+  "context": "    np.testing.assert_equal(\n        pyrcn.metrics.jaccard_score(y_true=y_true_bin, y_pred=y_true_bin), 1)\n    np.testing.assert_equal(\n        np.less(pyrcn.metrics.jaccard_score(\n            y_true=y_true_bin, y_pred=y_pred_bin), 1), True)\n    np.testing.assert_equal(\n        pyrcn.metrics.jaccard_score(\n            y_true=y_true_bin, y_pred=y_pred_bin, sample_weight=sample_weight),",
+  "lead": "        sklearn.metrics.",
+  "original": "        sklearn.metrics.jaccard_score(y_true=np.concatenate(y_true_bin),"
+ },
+ "scikit-learn/U/1433": {
+  "context": "\n  elif(predicted[i,2] == 1):\n    predicted_score[i] = 3\n\n  else:\n    predicted_score[i] =0\n\nprint('f1.score-',sklearn.metrics.f1_score(gt_score, predicted_score, average='weighted'))",
+  "lead": "print('jaccard score-',sklearn.metrics.",
+  "original": "print('jaccard score-',sklearn.metrics.jaccard_score(gt_score, predicted_score, average='weighted'))"
+ },
+ "scikit-learn/U/1641": {
+  "context": "            output[\"precision\"] = precision\n        elif metric == \"recall\":\n            recall = sklearn_metrics.recall_score(y_true, y_pred)\n            output[\"recall\"] = recall\n        elif metric == \"cohen_kappa\":\n            cohen_kappa = sklearn_metrics.cohen_kappa_score(y_true, y_pred)\n            output[\"cohen_kappa\"] = cohen_kappa\n        elif metric == \"jaccard\":",
+  "lead": "            jaccard = sklearn_metrics.",
+  "original": "            jaccard = sklearn_metrics.jaccard_score(y_true, y_pred)"
+ },
+ "scikit-learn/U/1442": {
+  "context": "\n    # precision, recall, and f1\n    pre, rec, f1, _ = M.precision_recall_fscore_support(\n        targets, preds, average=None, zero_division=0\n    )\n    metrics_dict.update({\"precision\": pre[1], \"recall\": rec[1], \"f1\": f1[1]})\n\n    try:",
+  "lead": "        metrics_dict[\"jaccard\"] = M.",
+  "original": "        metrics_dict[\"jaccard\"] = M.jaccard_score(targets, preds, average=\"macro\")"
+ },
+ "scikit-learn/U/1451": {
+  "context": "\n    labels = labels.argmax(0).flatten().cpu().numpy()\n\n    if preds.sum() + labels.sum() == 0:\n        return 1.0\n    elif labels.sum() > 0 and preds.sum() == 0 or preds.sum() == 0 and labels.sum() > 0:\n        return 0.\n    else:",
+  "lead": "        return metrics.",
+  "original": "        return metrics.jaccard_score(preds, labels)"
+ },
+ "scikit-learn/U/1455": {
+  "context": "    f1_weighted = sklearn.metrics.f1_score(y_true, y_pred, average=\"weighted\", zero_division=0, labels=labels)\n    recall_micro = sklearn.metrics.recall_score(y_true, y_pred, average=\"micro\", zero_division=0, labels=labels)\n    recall_macro = sklearn.metrics.recall_score(y_true, y_pred, average=\"macro\", zero_division=0, labels=labels)\n    recall_weighted = sklearn.metrics.recall_score(y_true, y_pred, average=\"weighted\", zero_division=0, labels=labels)\n    precision_micro = sklearn.metrics.precision_score(y_true, y_pred, average=\"micro\", zero_division=0, labels=labels)\n    precision_macro = sklearn.metrics.precision_score(y_true, y_pred, average=\"macro\", zero_division=0, labels=labels)\n    precision_weighted = sklearn.metrics.precision_score(y_true, y_pred, average=\"weighted\", zero_division=0,\n                                                         labels=labels)",
+  "lead": "    jaccard_score_micro = sklearn.metrics.",
+  "original": "    jaccard_score_micro = sklearn.metrics.jaccard_score(y_true, y_pred, average=\"micro\", labels=labels)"
+ },
+ "scikit-learn/U/1443": {
+  "context": "def test_binary_jaccard_reference(real_cm, real_truth_binary_values, real_prediction_binary_values):\n    value = metrics.binary_jaccard(real_cm)",
+  "lead": "    reference_value = sklearn.metrics.",
+  "original": "    reference_value = sklearn.metrics.jaccard_score("
+ },
+ "scikit-learn/U/1452": {
+  "context": "        \n        # Calculate the metrics (External libraries)\n        self.accuracy = metrics.accuracy_score(self.gt_label, self.pred_frames_label)\n\n        # F1-Score\n        self.f1_macro = metrics.f1_score(self.gt_label, self.pred_frames_label, average='macro')  \n\n        # Jaccard index or iou",
+  "lead": "        self.iou = np.sum(metrics.",
+  "original": "        self.iou = np.sum(metrics.jaccard_score(self.gt_label, self.pred_frames_label, average=None)) / len(np.unique(self.gt_label))"
+ },
+ "scikit-learn/U/1439": {
+  "context": "    distances = pairwise_distances(features)\n\n    results = defaultdict(list)\n    results['homogeneity_score'].append(metrics.homogeneity_score(true_labels, predicted_labels))\n    results['completeness_score'].append(metrics.completeness_score(true_labels, predicted_labels))\n    results['v_measure_score'].append(metrics.v_measure_score(true_labels, predicted_labels))\n    results['adjusted_rand_score'].append(metrics.adjusted_rand_score(true_labels, predicted_labels))\n    results['adjusted_mutual_info_score'].append(metrics.adjusted_mutual_info_score(true_labels, predicted_labels))",
+  "lead": "    results['average_jaccard_score'].append(np.mean(metrics.",
+  "original": "    results['average_jaccard_score'].append(np.mean(metrics.jaccard_score(true_labels, predicted_labels, average=None)))"
+ },
+ "scikit-learn/U/270": {
+  "context": "    \n    captcha = Image.open(filename)\n\n    bg = numpy.full((height+padding*2, width+padding*2), padding_color, dtype='uint8')\n    fr = numpy.asarray(captcha.convert('L'))\n    bg[padding:padding+height,padding:padding+width] = fr\n    \n    black_pixel_indexes = numpy.transpose(numpy.nonzero(bg <= 150))",
+  "lead": "    gmm = sklearn.mixture.",
+  "original": "    gmm = sklearn.mixture.GaussianMixture(n_components=7, covariance_type='tied', reg_covar=1e2, tol=1e3, n_init=9)"
+ }
+}

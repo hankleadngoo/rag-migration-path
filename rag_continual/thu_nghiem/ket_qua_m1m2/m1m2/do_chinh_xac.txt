@@ -1,0 +1,1 @@
+{'deepseek-1.3b': 'float16', 'qwen-1.5b': 'float32'}

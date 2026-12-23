@@ -1,0 +1,29 @@
+[deepseek-1.3b] 9550 prompt cần so điểm, tính mới 610
+You're using a LlamaTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  610/610  20.7 mẫu/s
+[deepseek-1.3b] 9785 prompt, sinh mới 980
+  519/980  9.1 mẫu/s
+  980/980  12.0 mẫu/s
+[deepseek-1.3b] 7828 prompt, sinh mới 769
+  531/769  10.2 mẫu/s
+  769/769  11.9 mẫu/s
+[deepseek-1.3b] 295 prompt, sinh mới 41
+  41/41  7.9 mẫu/s
+[deepseek-1.3b] 295 prompt, sinh mới 67
+  67/67  8.0 mẫu/s
+xong deepseek-1.3b
+[qwen-1.5b] 9550 prompt cần so điểm, tính mới 610
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  610/610  25.0 mẫu/s
+[qwen-1.5b] 9785 prompt, sinh mới 980
+  513/980  10.7 mẫu/s
+  980/980  13.6 mẫu/s
+[qwen-1.5b] 7828 prompt, sinh mới 768
+  507/768  11.1 mẫu/s
+  768/768  13.4 mẫu/s
+[qwen-1.5b] 295 prompt, sinh mới 41
+  41/41  7.8 mẫu/s
+[qwen-1.5b] 295 prompt, sinh mới 67
+  67/67  8.4 mẫu/s
+xong qwen-1.5b
+HET

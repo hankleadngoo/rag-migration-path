@@ -1,0 +1,1902 @@
+{
+ "scipy/O/508": {
+  "context": "        freq    : (1) sampling rate of imu data\n\n    Output:\n        absolute pose (t,B,3)\n    '''\n    axy     = imu[:,:,:2] #(t,B,2)\n    w_yaw   = imu[:,:,2] #(t,B)\n    device = pre_pose.device",
+  "lead": "    vxy             = it.",
+  "original": "    vxy             = it.cumtrapz(axy, dx=1/freq, axis=0, initial=0)"
+ },
+ "scipy/O/416": {
+  "context": "def GetPlasmaDensity(rate,ngas,dt):\n\t'''Get plasma density from rate, accounting for gas depletion.\n\tThis is also provided as a method of ``Ionizer``.\n\n\t:param numpy.array rate: ionization rate with shape (Nt,Nx,Ny), any units consistent with dt.\n\t:param numpy.array ngas: gas density with shape (Nx,Ny), any units.\n\t:param double dt: time step, any units consistent with rate\n\t:returns: electron density in same units as ngas.'''",
+  "lead": "\tne_ng = scipy.integrate.",
+  "original": "\tne_ng = scipy.integrate.cumtrapz(rate[::-1],dx=dt,axis=0,initial=0.0)[::-1]"
+ },
+ "scipy/O/509": {
+  "context": "comsol_fluxMid1p25cm = com_fluxMid1p25cm[1]\n#comsol_currentMid1cm = com_currentMid1cm[1]\n\ncomsol_fluxOut = com_fluxOut[3]\ncomsol_fluxOut1cm = com_fluxOut1cm[1]\ncomsol_fluxOut1p25cm = com_fluxOut1p25cm[1]\n",
+  "lead": "flux_middle1 = sp.",
+  "original": "flux_middle1 = sp.cumtrapz(emf_middle1, time_ms1)"
+ },
+ "scipy/O/518": {
+  "context": "\t\teps = np.max(np.abs(a))*1e-6\n\t\tif xn.shape[0]>1:\n\t\t\tdx = xn[1]-xn[0]\n\t\t\tadxastar = a*np.gradient(np.conj(a),dx,axis=1)\n\t\t\tkx = np.real(0.5j*(adxastar-np.conj(adxastar)))/(eps+np.abs(a))**2\n\t\telse:\n\t\t\tdx = 1.0\n\t\t\tkx = np.zeros(a.shape)",
+  "lead": "\t\tphase = scipy.integrate.",
+  "original": "\t\tphase = scipy.integrate.cumtrapz(kx,dx=dx,axis=1,initial=0.0)"
+ },
+ "scipy/O/514": {
+  "context": "        #             y = integral sin(theta(s)) ds.\n        # You will find the scipy.integrate.cumtrapz() function useful.\n        # Try to vectorize the code using numpy functions for speed if you can.\n        # TODO YOUR CODE HERE\n        s_points = np.linspace(0.0, p[4])\n        t_points = self.thetaf(a, b, c, d, s_points)\n\n        fx = np.cos(t_points)",
+  "lead": "        x_points = scipy.integrate.",
+  "original": "        x_points = scipy.integrate.cumtrapz(fx, s_points)"
+ },
+ "scipy/O/545": {
+  "context": "    # Safety\n    if lambda_r[0]==0:\n        lambda_r[0]=lambda_r[1]*0.01;\n    # --- Finding Cylinders intensities\n    if method.lower()=='analytical':\n        if bSwirl:\n            a_prime = k/(4*lambda_r**2) # NOTE: entirely determined from Gamma! Eq.(38)\n            Ir=np.arange(len(k)-1,-1,-1)",
+  "lead": "            Ct_rot = -8*sciint.",
+  "original": "            Ct_rot = -8*sciint.cumtrapz(lambda_r[Ir]**2*a_prime[Ir]**2/vr_bar[Ir], vr_bar[Ir])# Eq.(6)"
+ },
+ "scipy/O/522": {
+  "context": "y_perim = (b - r) * np.sin(t_perim)\ndx = np.insert(np.diff(x_perim), 0, 0)\ndy = np.insert(np.diff(y_perim), 0, 0)\nds = np.sqrt(dx * dx + dy * dy)",
+  "lead": "arc_len = scipy.integrate.",
+  "original": "arc_len = scipy.integrate.cumtrapz(ds, x=t_perim, initial=0)"
+ },
+ "scipy/O/515": {
+  "context": "def run(x,jarr,aarr,rhoarr,sphstokes=-1,atol=1e-8,rtol=1e-6):\n    if sphstokes==-1:\n        method=0\n    else:\n        method=3\n    radtrans_integrate.init_radtrans_integrate_data(method,4,len(x),len(x),10.,0.1,atol,rtol,1e-2,100000)\n    Karr = (np.append(aarr,rhoarr,axis=1))",
+  "lead": "    tau = np.append(0.,scipy.integrate.",
+  "original": "    tau = np.append(0.,scipy.integrate.cumtrapz(Karr[:,0],x))"
+ },
+ "scipy/O/448": {
+  "context": "        return 1.0/x/(2.0*np.pi)**.5/Sigma*np.exp(-1.0*(np.log(x)-Mu)**2/2/Sigma**2)\n\n    PDF = []\n    for i in range(len(Sas)):\n        PDF.append(Prob(Sas[i]))\n\n    import scipy.integrate\n",
+  "lead": "    CDF = scipy.integrate.",
+  "original": "    CDF = scipy.integrate.cumtrapz(PDF, Sas, initial=0)"
+ },
+ "scipy/O/716": {
+  "context": "        zs[zs<0.001] = 0.001\n        self._setup_k_z_m_grid_functions(zs)        \n        lnmlow=np.log(10.**logmlow)\n        lnmhigh=np.log(10.**logmhigh)\n        lnmsin=self.lnms[(self.lnms>=lnmlow)&(self.lnms<=lnmhigh)]\n        nfnin=self.nfn[(self.lnms>=lnmlow)&(self.lnms<=lnmhigh),:]\n        nhalobinned=np.zeros(self.z.shape[0])\n        for j in range(0,self.z.shape[0]):",
+  "lead": "            nhalobinned[j]=integrate.",
+  "original": "            nhalobinned[j]=integrate.simps(np.exp(lnmsin)*nfnin[:,j],lnmsin)"
+ },
+ "scipy/O/785": {
+  "context": "\n        for i in range(0,len(self.obs_select_vec)):\n\n            self.log_lik_ev_eval[i] = self.get_log_lik_extreme_value(obs_max=self.obs_select_vec[i])\n\n        self.lik_ev_eval = np.exp(self.log_lik_ev_eval)\n\n        self.obs_select_max_pdf = np.gradient(self.lik_ev_eval,self.obs_select_vec)",
+  "lead": "        self.obs_select_max_mean = integrate.",
+  "original": "        self.obs_select_max_mean = integrate.simps(self.obs_select_max_pdf*self.obs_select_vec,self.obs_select_vec)"
+ },
+ "scipy/O/654": {
+  "context": "        Anything over 200 is fine, but > 1000 is ideal for one time calculations.\n        \"\"\"\n        import scipy\n        Phi = np.linspace(0, 0.5, resolution)\n        no_a = np.zeros(len(a))\n        K2 = []\n        for phase in Phi:\n            K2.append(((2 * FT.sumatphase(phase, order, no_a, b)) / FT.sumatphase(phase, order, a, b)) ** 2)",
+  "lead": "        LCA = np.sqrt(scipy.integrate.",
+  "original": "        LCA = np.sqrt(scipy.integrate.simps(K2, Phi))"
+ },
+ "scipy/O/784": {
+  "context": "            obs_max = self.catalogue.obs_select_max\n\n        if self.cnc_params[\"non_validated_clusters\"] == True:\n\n            n_obs = n_obs + self.n_obs_fd\n\n        obs_select_vec_interp = np.linspace(obs_max,self.cnc_params[\"obs_select_max\"],100)\n        n_interp = np.interp(obs_select_vec_interp,self.obs_select_vec,n_obs)",
+  "lead": "        n_theory = integrate.",
+  "original": "        n_theory = integrate.simps(n_interp,obs_select_vec_interp)"
+ },
+ "scipy/O/695": {
+  "context": "        kk = strike / fwd\n        log_k = np.log(kk)\n        J, h = 100001, 0.001   # need to take these as parameters\n        phi = (np.arange(J)[:, None] + 1) * h  # shape=(J,1)\n\n        ff = self.f_1(phi, texp) - kk * self.f_2(phi, texp)\n\n        ## Need to convert using iFFT later",
+  "lead": "        price = scint.",
+  "original": "        price = scint.simps("
+ },
+ "scipy/O/721": {
+  "context": "fig1 = plt.figure(1, figsize=(2 * 10, 10))\nfig1.set_facecolor('w')\nsp1 = fig1.add_subplot(1, 2, 1)\nsp2 = fig1.add_subplot(1, 2, 2)\n\n\nfor i_ct, ct in enumerate(cos_theta_test):",
+  "lead": "    areats = scipy.integrate.",
+  "original": "    areats = scipy.integrate.simps(extract_ene_hist['true'][:, i_ct], extract_ene_hist['emit_ene_g_hist'])"
+ },
+ "scipy/O/769": {
+  "context": "            sry = func(srx)\n\n            # Work in the efficiency\n            eff = 1.0\n            if efficiency!=None:\n                eff = efficiency(srx)\n            sry *= eff\n",
+  "lead": "            norm = integrate.",
+  "original": "            norm = integrate.simps(sry,x=srx)"
+ },
+ "scipy/O/750": {
+  "context": "\n    for i,c in enumerate(constants):\n        poly += c*np.power(x,(i+1))\n        ynorm += c*np.power(xnorm,(i+1))\n\n    if efficiency!=None:\n        ynorm *= efficiency(xnorm)\n",
+  "lead": "    normalization = integrate.",
+  "original": "    normalization = integrate.simps(ynorm,x=xnorm)"
+ },
+ "scipy/O/651": {
+  "context": "def _integrated_admin_metric(func):\n    def metric(time_grid, durations, durations_c, events, surv, index_surv, steps_surv='post'):\n        scores = func(time_grid, durations, durations_c, events, surv, index_surv, True, steps_surv)",
+  "lead": "        integral = scipy.integrate.",
+  "original": "        integral = scipy.integrate.simps(scores, time_grid)"
+ },
+ "scipy/O/653": {
+  "context": "    U2 = U*U\n    \n    # Precompute cosmo fns.\n    H, r, D, f = baofisher.background_evolution_splines(cosmo, zmax=10.)\n    zc = 0.5 * (zmin + zmax)\n    \n    # Calculate Vsurvey\n    _z = np.linspace(zmin, zmax, 500)",
+  "lead": "    Vsur = 4.*np.pi*fsky * C * scipy.integrate.",
+  "original": "    Vsur = 4.*np.pi*fsky * C * scipy.integrate.simps(r(_z)**2. / H(_z), _z)"
+ },
+ "scipy/O/633": {
+  "context": "        dN_dzdlogMdOmega : array\n            multiplicity function for the corresponding redshifts and mass proxies\n        \"\"\"\n        if method == 'grid':\n            z_sort = np.sort(z)\n            index_sort = np.argsort(z)\n            index_z = np.arange(len(z))\n            multiplicity_logm = self.dNdzdlogMdOmega_interpolation(z_sort, self.logm_grid).T",
+  "lead": "            dndproxy = scipy.integrate.",
+  "original": "            dndproxy = scipy.integrate.simps(multiplicity_logm * self.pdf[np.argsort(z)], x = self.logm_grid, axis = 1)"
+ },
+ "scipy/O/626": {
+  "context": "        \n        theta_ = np.linspace(0,theta_max,int(np.floor((theta_max+theta_step)/theta_step)))\n        denom = np.sin(theta_max)**2\n        \n        if uf.isscalar(omega):\n                abs_theta = self.absorption(omega,z,theta_)\n                #remove nans\n                abs_theta[np.isnan(abs_theta)] = 0.",
+  "lead": "                alpha = 2*integrate.",
+  "original": "                alpha = 2*integrate.simps(abs_theta*np.sin(theta_)*np.cos(theta_), theta_)/denom"
+ },
+ "scipy/O/936": {
+  "context": "        tds_series = list()\n        in_extraction = False\n        times = list()\n        weights = list()\n        resists = list()\n        if cindy_rescue:\n            scale_factor, scaled = self._try_scaling_to_beverage_weight(self.shot.elapsed, self.shot.weight, self.shot.bw)\n            self.shot.weight = scaled",
+  "lead": "            print('scaling with x%.02f, now shot weighs %.02fg' % (scale_factor, integration.",
+  "original": "            print('scaling with x%.02f, now shot weighs %.02fg' % (scale_factor, integration.trapz(scaled, self.shot.elapsed)))"
+ },
+ "scipy/O/868": {
+  "context": "    def velocity(self):\n        \"\"\"\n        Plot acceleration and velocity on x-axis.\n        Velocity calculated with trapeze method.\n        \"\"\"",
+  "lead": "        self.speedX = self.speedX + scipy.integrate.",
+  "original": "        self.speedX = self.speedX + scipy.integrate.trapz(self.accX, dx=0.02)"
+ },
+ "scipy/O/840": {
+  "context": "        inf = kwargs.pop('inf', -10.0)\n        # args have to be sorted in increasing order:\n        args = np.sort(args)\n        # remove the values of args which are <= x0:\n        badargs, args = (args[args <= x0], args[args > x0])\n\n        def exppot_int(a, b, sign=-1, fun=lambda z: 1):\n            z = np.linspace(a, b, **kwargs)",
+  "lead": "            return integrate.",
+  "original": "            return integrate.trapz(np.exp(sign*self.model.potential(z, t0)/self.model.D0)*fun(z), z)"
+ },
+ "scipy/O/886": {
+  "context": "def intergrate_curve(x, y, normalize=True):\n    y_int = []\n    for i in range(len(x) - 1):\n        x_i = x[i:i + 2]\n        y_i = y[i:i + 2]",
+  "lead": "        integral = spint.",
+  "original": "        integral = spint.trapz(y_i, x=x_i)"
+ },
+ "scipy/O/876": {
+  "context": "    C = lambda u,tau: 1.0/lambd*(i*u-1.0)*(1.0-np.exp(-lambd*tau))\n    \n    # Define a grid for the numerical integration of function theta\n\n    zGrid = np.linspace(0.0,T,2500)\n    term1 = lambda u: 0.5*sigma*sigma *i*u*(i*u-1.0)*T\n    term2 = lambda u: i*u*rho*sigma*eta/lambd*(i*u-1.0)*(T+1.0/lambd *(np.exp(-lambd*T)-1.0))\n    term3 = lambda u: eta*eta/(4.0*np.power(lambd,3.0))*np.power(i+u,2.0)*(3.0+np.exp(-2.0*lambd*T)-4.0*np.exp(-lambd*T)-2.0*lambd*T)",
+  "lead": "    term4 = lambda u:  lambd*integrate.",
+  "original": "    term4 = lambda u:  lambd*integrate.trapz(theta(T-zGrid)*C(u,zGrid), zGrid)"
+ },
+ "scipy/O/930": {
+  "context": "    for i,th in enumerate(thres):\n        posIdx = out>th\n        falsePos = (1-y)[posIdx].sum().item()        \n        truePos = y[posIdx].sum().item()\n        falsePosRate[i] = falsePos/totNeg \n        truePosRate[i] = truePos/totPos \n        \n    fprUniqueIdx = np.concatenate(([True], np.diff(falsePosRate)!=0))    ",
+  "lead": "    AUC = scipy.integrate.",
+  "original": "    AUC = scipy.integrate.trapz(y=truePosRate[fprUniqueIdx], x=falsePosRate[fprUniqueIdx])"
+ },
+ "scipy/O/854": {
+  "context": "        return 0.0\n\n    for i in range(len(Period)):\n        if Period[i] <= T2 and Period[i] >= T1:\n            PeriodTemp.append(Period[i])\n            AccTemp.append(Acc[i])\n\n    import scipy.integrate as scipyint",
+  "lead": "    SS = scipyint.",
+  "original": "    SS = scipyint.trapz(AccTemp, PeriodTemp)"
+ },
+ "scipy/O/820": {
+  "context": "    f0T = lambda t: - (np.log(P0T(t+dt))-np.log(P0T(t-dt)))/(2.0*dt)\n\n    # Initial interest rate is forward rate at time t->0\n\n    r0 = f0T(0.00001)\n    theta = HW_theta(lambd,eta,P0T)\n    zGrid = np.linspace(0.0,T,2500)\n    temp =lambda z: theta(z) * np.exp(-lambd*(T-z))",
+  "lead": "    r_mean = r0*np.exp(-lambd*T) + lambd * integrate.",
+  "original": "    r_mean = r0*np.exp(-lambd*T) + lambd * integrate.trapz(temp(zGrid),zGrid)"
+ },
+ "scipy/O/893": {
+  "context": "            nw, norbitals, nspins = dos.shape\n        except ValueError:\n            raise ValueError(\"dos must be a nw, norbital, nspins array\")\n        if w.shape != (nw,):\n            raise ValueError(\"w and dos are not consistent in shape\")\n\n        Lattice.__init__(self, beta, norbitals, nspins)\n",
+  "lead": "        integrate = lambda fw: scipy.integrate.",
+  "original": "        integrate = lambda fw: scipy.integrate.trapz(fw, w)"
+ },
+ "scipy/O/803": {
+  "context": "    :type x1: numpy array\n    :type x2: numpy array\n\n    :rtype: float\n    :returns: grid norm\n\n    \"\"\"\n",
+  "lead": "    grid_norm = si.",
+  "original": "    grid_norm = si.trapz(si.trapz(si.trapz(grid, x=x0, axis=0), x=x1, axis=0),"
+ },
+ "scipy/O/928": {
+  "context": "def FourierSineSeries(y,f,N,a,b):\n        \n    g = np.zeros(len(y))\n    for k in range(0,N):",
+  "lead": "        B_k = 2.0/(b-a) * integrate.",
+  "original": "        B_k = 2.0/(b-a) * integrate.trapz(f(y)*np.sin(k*np.pi*(y-a)/(b-a)),y)"
+ },
+ "scipy/O/925": {
+  "context": "    float\n    variance of the half derivative  (Units: length)\n    \"\"\"\n\n    # handle nans\n    nan_args = np.isnan(slope)\n    r = np.delete(r, nan_args)\n    slope = np.delete(slope, nan_args)",
+  "lead": "    return 0.5 * (r[0] * slope[0] ** 2 + scipy.integrate.",
+  "original": "    return 0.5 * (r[0] * slope[0] ** 2 + scipy.integrate.trapz(slope ** 2, x=r))"
+ },
+ "scipy/O/801": {
+  "context": "\n    \"\"\"\n\n    # normalize 1D grid\n    grid_integral = compute_integral1D(grid, x0)\n    prob_x0 = grid / grid_integral\n\n    # get 1D marginals, expected values and variances",
+  "lead": "    exp_x0 = si.",
+  "original": "    exp_x0 = si.trapz(x0*prob_x0, x=x0)"
+ },
+ "scipy/O/878": {
+  "context": "\n    nncdf = np.linspace(0, 1, len(nn))\n\n    # theoretical nearest neighbor cumulative frequency\n    # distribution (nncdf) of a random point process (Poisson)\n    lamb = nn.size / cloudmask.size\n    nncdf_poisson = 1 - np.exp(-lamb * np.pi * nn_sorted ** 2)\n",
+  "lead": "    return sc.integrate.",
+  "original": "    return sc.integrate.trapz(y=nncdf, x=nncdf_poisson)"
+ },
+ "scipy/O/932": {
+  "context": "    :type funcb: list of arrays of float\n    :param funcb: array of values (observed or calculated) to compare to\n\n    :returns: L2 norm\n    :rtype: array of floats\n    \"\"\"\n    diff = np.array(funca - funcb)\n    diff = diff * diff",
+  "lead": "    return integrate.",
+  "original": "    return integrate.trapz(diff, x)"
+ },
+ "scipy/O/255": {
+  "context": "loni = np.linspace(lon.min(),lon.max(),lon.size)\n\nix,jx,kx = u.shape\n\nui = np.zeros(u.shape)\nvi = np.zeros(v.shape)\n\nfor i in range(kx):",
+  "lead": "    interp_u = sp.interpolate.",
+  "original": "    interp_u = sp.interpolate.interp2d(lon,lat,u[:,:,i],kind='linear')"
+ },
+ "scipy/O/246": {
+  "context": "def pcolormesh_plot_smooth(Fig,Ax,Key,Xdata,Ydata,Zdata,Limits,Tick_details):\n    if not Tick_details:    Tick_details=[0]                                     #if Tick_details were not explicitly provided in PLOT_LIMITS then a default value is assumed \n    Xdata=[(pi/180)*float(i) for i in Xdata]\n    Ydata=[float(i) for i in Ydata]    \n    r, theta = np.meshgrid(Ydata, Xdata)        ",
+  "lead": "    f = scipy.interpolate.",
+  "original": "    f = scipy.interpolate.interp2d(Ydata, Xdata, Zdata, kind='cubic')"
+ },
+ "scipy/O/370": {
+  "context": "def plot_2d_tri_func(X, T, V, fig=None, kind=\"linear\", N=200, colorbar=True):\n    import scipy.interpolate\n\n    x, y = X[:, 0], X[:, 1]\n    fig = fig or plt.figure()\n    # plt.triplot(x, y, triangles=T)",
+  "lead": "    f = sp.interpolate.",
+  "original": "    f = sp.interpolate.interp2d(x, y, V, kind=kind, fill_value=0)"
+ },
+ "scipy/O/325": {
+  "context": "    thetas = np.linspace(0, 2*np.pi, nrays_search)\n    factor = 3.254e13/(im.rf**2 * im.psize**2)  # convert to brightness temperature\n    imarr = im.imvec.reshape(im.ydim, im.xdim)[::-1] * factor  # in brightness temperature K\n    xs = np.arange(im.xdim)*im.psize/ehc.RADPERUAS\n    ys = np.arange(im.ydim)*im.psize/ehc.RADPERUAS\n\n    # TODO: test fiducial images with linear?\n    #iminterp = scipy.interpolate.interp2d(ys, xs, imarr, kind='cubic')",
+  "lead": "    iminterp = scipy.interpolate.",
+  "original": "    iminterp = scipy.interpolate.interp2d(ys, xs, imarr, kind='linear')"
+ },
+ "scipy/O/355": {
+  "context": "            os.mkdir(\"tabulated\")\n        except:\n            pass\n            \n        np.save(\"tabulated/current_density\", self.Jmesh)\n        np.save(\"tabulated/Finv\", self.Finv)\n        np.save(\"tabulated/Rinv\", self.Rinv)\n        np.save(\"tabulated/checkcase\",np.array([1./self.Finv[0], 1./self.Rinv[0], self.Jmesh[0,0]]))",
+  "lead": "        self.finterp = intrp.",
+  "original": "        self.finterp = intrp.interp2d(self.Finv, self.Rinv, np.log(self.Jmesh))"
+ },
+ "scipy/O/302": {
+  "context": "        f_sInds = np.arange(0, fTL.nStars)\n        dV, ang, dt = self.generate_dVMap(fTL, 0, f_sInds, self.equinox[0])\n\n        # pick out unique angle values\n        ang, unq = np.unique(ang, return_index=True)\n        dV = dV[:, unq]\n\n        # create dV 2D interpolant",
+  "lead": "        self.dV_interp = interp.",
+  "original": "        self.dV_interp = interp.interp2d(dt, ang, dV.T, kind=\"linear\")"
+ },
+ "scipy/O/313": {
+  "context": "        u = ds['u'][0, 0, :, :].values\n        v = ds['v'][0, 0, :, :].values\n    # ADD VELOCITY VECTORS\n    # set masked values to 0\n    u[np.isnan(u)]=0\n    v[np.isnan(v)]=0\n    # create interpolant\n    import scipy.interpolate as intp",
+  "lead": "    ui = intp.",
+  "original": "    ui = intp.interp2d(G['lon_u'][0, :], G['lat_u'][:, 0], u)"
+ },
+ "scipy/O/349": {
+  "context": "        yy = np.arange(self.ny, dtype='float64')\n        xx1 = np.arange(nx, dtype='float64') * (self.nx-1) / np.maximum(1, nx-1.0)\n        yy1 = np.arange(ny, dtype='float64') * (self.ny-1) / np.maximum(1, ny-1.0)\n\n        db.set_trace()\n        for tt in range(nt):\n            for kk in range(ndep):\n                nm.temp[tt,:,:,kk] = \\",
+  "lead": "                  (inte.",
+  "original": "                  (inte.interp2d(yy,xx,self.temp[tt,:,:,kk], kind='linear'))(yy1,xx1)"
+ },
+ "scipy/O/305": {
+  "context": "def bicInter(img, amp, mesh):\n\twidth, height = img.shape\n\ty=np.linspace(1, width, width)\n\tx=np.linspace(1, height, height)",
+  "lead": "\timgInter=interpolate.",
+  "original": "\timgInter=interpolate.interp2d(x, y, img, kind='cubic')"
+ },
+ "scipy/O/250": {
+  "context": "    z_list = np.zeros((nlat,nlon))\n    for ilat in range(nlat):\n        for ilon in range(nlon):\n            index = ilat * nlon + ilon\n            z_list[ilat][ilon] = map_vs[index]\n    #\n    x_temp = map_lon[0:nlon]\n    y_temp = [map_lat[i*nlon] for i in range(nlat)]",
+  "lead": "    f = interpolate.",
+  "original": "    f = interpolate.interp2d(x_temp,y_temp,z_list,kind='cubic')"
+ },
+ "scipy/O/341": {
+  "context": "    # set the values of the windows to these values\n    for ii in range(ny):\n        for jj in range(nx):\n            mock_amg.grids[0]._array[ii][jj].u = u_ref[ii][jj]\n            mock_amg.grids[0]._array[ii][jj].v = v_ref[ii][jj]\n\n    # get the expected interpolations\n    xe, ye = np.arange(mock_amg.img_dim[1]), np.arange(mock_amg.img_dim[0])",
+  "lead": "    f_u = interp.",
+  "original": "    f_u = interp.interp2d(coarse_grid.x_vec, coarse_grid.y_vec,"
+ },
+ "scipy/O/338": {
+  "context": "   psi4T_real = np.zeros((len(r),len(t)))\n   psi4T_img  = np.zeros((len(r),len(t)))\n   \n   for i in range(0,len(r)):\n      psi4T_real[i,:] = np.real(psi4[i])\n      psi4T_img [i,:] = np.imag(psi4[i])\n\n   # interpolated psi4 with t and r",
+  "lead": "   fpsi4_real = scipy.interpolate.",
+  "original": "   fpsi4_real = scipy.interpolate.interp2d(t,r,psi4T_real,kind='cubic')"
+ },
+ "scipy/O/283": {
+  "context": "\n        # return only one-thousandths of a pixel precision\n        xoffset = np.round(1000*xoffset)/1000\n        yoffset = np.round(1000*yoffset)/1000\n        xpeak=xpeak+xoffset\n        ypeak=ypeak+yoffset\n\n        # 2D linear interpolation",
+  "lead": "        bilinterp = scipy.interpolate.",
+  "original": "        bilinterp = scipy.interpolate.interp2d(x, x, fextracted, kind='linear')"
+ },
+ "scipy/O/346": {
+  "context": "    def fun_dOCVdSoC_Interped(self,SoC,T):              #input SoC of each ECN element, as vector SoC; output dOCV/dSoC as vector dOCVdSoC;  SoC, T and OCV are from Ei_pair, in the form of 1,2...nECN \n    #=================================scipy interpolation function (faster)\n        n0=np.size(SoC);  dOCVdSoC=np.zeros([n0,1])",
+  "lead": "        f = interpolate.",
+  "original": "        f = interpolate.interp2d(self.LUT_SoC_for_dOCVdSoC, self.LUT_T, self.LUT_dOCVdSoC_PerA.reshape(self.nT+2,self.nSoC+2), kind=self.status_scipy_interpkind)"
+ },
+ "scipy/O/1048": {
+  "context": "\t'''\n\treturn:\n\t\tpseudo-inverse (np.ndarray format)\n\t'''\n\timport scipy.linalg as spla\n\tfrom jizhipy.Basic import Raise\n\timport numpy as np\n\tif (len(array.shape) != 2) : Raise(Exception, 'jizhipy.Pinv(): len(array.shape) = '+str(len(array.shape))+' != 2')",
+  "lead": "\tif (not leastsq) : return spla.",
+  "original": "\tif (not leastsq) : return spla.pinv2(array)"
+ },
+ "scipy/O/396": {
+  "context": "        Y = np.concatenate([obs[1:,:] for obs in trans_obs]).T\n        U = np.concatenate([traj.ctrls[:-1,:] for traj in trajs]).T\n        \n        n = X.shape[0] # state dimension\n        m = U.shape[0] # control dimension    \n        \n        XU = np.concatenate((X, U), axis = 0) # stack X and U together\n        if self.method == \"lstsq\": # Least Squares Solution",
+  "lead": "            AB = np.dot(Y, sla.",
+  "original": "            AB = np.dot(Y, sla.pinv2(XU))"
+ },
+ "scipy/O/389": {
+  "context": "    coeffs = np.ones(order)\n\n    # try to avoid numerical issues\n    cond = math.pow(y.max(), 1. / order)\n    x = np.linspace(0., cond, y.size)\n    base = y.copy()\n\n    vander = np.vander(x, order)",
+  "lead": "    vander_pinv = LA.",
+  "original": "    vander_pinv = LA.pinv2(vander)"
+ },
+ "scipy/O/1061": {
+  "context": "        A=np.einsum('ik,jk->ij', phibasY, wphibasY) # linear system\n        B=np.einsum('ik,jk->ji', Xxi, wphibasY) # right-hand sides\n        if solver in ['lu']:\n            phicoef=np.linalg.solve(A, B) # solving linear system\n        elif solver in ['pinv']:\n            iA=splin.pinv(A)\n            phicoef=iA.dot(B)\n        elif solver in ['pinv2']:",
+  "lead": "            iA=splin.",
+  "original": "            iA=splin.pinv2(A)"
+ },
+ "scipy/O/1013": {
+  "context": "        h -- hessian matrix to use\n\n        Outputs:\n        response -- The response array\n        \"\"\"\n        j,h = np.asarray(j), np.asarray(h)\n        [m,n] = j.shape\n        response = np.zeros((n,m),scipy.float_)",
+  "lead": "        hinv = scipy.linalg.",
+  "original": "        hinv = scipy.linalg.pinv2(h,1e-40)"
+ },
+ "scipy/O/50": {
+  "context": "x = np.arange(0, N + 1)\n\ntheta = np.array([0.3, 0.5, 0.8])\ncolors = ['b', 'r', 'g']\n\ni = 0\nfor th in theta:",
+  "lead": "\tp = scipy.misc.",
+  "original": "\tp = scipy.misc.comb(N, x)*th**x*(1. - th)**(N - x)"
+ },
+ "scipy/O/1124": {
+  "context": "            Number of bins per channel\n        \"\"\"\n        bt = self.get_tb_channels(sat)\n        btflat = [bt[..., i].ravel() for i in range(bt.shape[-1])]\n        bins = [scipy.stats.scoreatpercentile(b[b>0], numpy.linspace(0, 100, p))\n                    for b in btflat]\n        #bins = numpy.linspace(170, 310, 20)\n        chans = range(12) # thermal channels only",
+  "lead": "        tot = int(scipy.misc.",
+  "original": "        tot = int(scipy.misc.comb(12, N))"
+ },
+ "scipy/O/0": {
+  "context": "        recall : float\n        f_measure : float\n        accuracy : float\n    \"\"\"\n    series_groundtruth_valuecounts = series_groundtruth.value_counts()\n    real_pairs = 0\n    for count in series_groundtruth_valuecounts:\n        if count > 1:",
+  "lead": "            real_pairs += scipy.misc.",
+  "original": "            real_pairs += scipy.misc.comb(count, 2)"
+ },
+ "scipy/O/4": {
+  "context": "    def num_related_pairs(self):\n        total = 0\n        for c in self.must_equiv_classes:",
+  "lead": "            total += scipy.misc.",
+  "original": "            total += scipy.misc.comb(len(c), 2)"
+ },
+ "scipy/O/42": {
+  "context": "        assert numpy.all(numpy.in1d(self.gene_ids, other.gene_ids))\n        assert self.total_gene_count == other.total_gene_count\n        assert self.gene_count == self.total_gene_count\n\n        db_name = \"(\" + self.name + \"*\" + other.name + \")\"\n\n        feature_count = self.feature_count + other.feature_count\n        # TODO: scipy.misc appears to be unavailable in version 0.10 ...",
+  "lead": "        combination_count = scipy.misc.",
+  "original": "        combination_count = scipy.misc.comb(feature_count, 2, exact=1)"
+ },
+ "scipy/O/10": {
+  "context": "    \"\"\"\n    if len(A.shape) != 2 or A.shape[0] != A.shape[1]:\n        raise ValueError('expected A to be like a square matrix')\n\n    p = 2*m + 1\n\n    # The c_i are explained in (2.2) and (2.6) of the 2005 expm paper.\n    # They are coefficients of terms of a generating function series expansion.",
+  "lead": "    choose_2p_p = scipy.misc.",
+  "original": "    choose_2p_p = scipy.misc.comb(2*p, p, exact=True)"
+ },
+ "scipy/O/1152": {
+  "context": "def bnfilter(X, n):\n  d1 = np.ndim(X) == 1\n  Y = np.array([X], dtype = float) if d1 else np.array(X, dtype = float)\n  N = len(Y)",
+  "lead": "  c = sp.misc.",
+  "original": "  c = sp.misc.comb(n, np.arange(n))"
+ },
+ "scipy/O/15": {
+  "context": "\n    # Prepare output SocialRelations message\n    socialRelations = SocialRelations()\n    socialRelations.header = trackedPersons.header\n\n    # Generate one SocialRelation per pair of tracks\n    for t1index in xrange(0, trackCount):\n        for t2index in xrange(t1index+1, trackCount):",
+  "lead": "            distanceIndex = scipy.misc.",
+  "original": "            distanceIndex = scipy.misc.comb(trackCount, 2) - scipy.misc.comb(trackCount - t1index, 2) + (t2index - t1index - 1) # see docs on squareform()"
+ },
+ "scipy/O/1097": {
+  "context": "N = 8  # number of individuals in the population\nP = np.zeros((2 * N + 1, 2 * N + 1))\n\n# Populate the matrix\nfor i in range(2 * N + 1):\n    for j in range(2 * N + 1):",
+  "lead": "        P[j, i] = scipy.misc.",
+  "original": "        P[j, i] = scipy.misc.comb(2 * N, j) * (i / (2 * N))**j *\\"
+ },
+ "scipy/O/951": {
+  "context": "if sp_version < (0, 12):\n    raise SkipTest(\"Skipping because SciPy version earlier than 0.12.0 and \"\n                   \"thus does not include the scipy.misc.face() image.\")\n\n###############################################################################\ntry:\n    from scipy import misc",
+  "lead": "    face = misc.",
+  "original": "    face = misc.face(gray=True)"
+ },
+ "scipy/O/970": {
+  "context": "try:\n    from skimage.restoration import denoise_tv_chambolle\nexcept ImportError:\n    # skimage < 0.12\n    from skimage.filters import denoise_tv_chambolle\n",
+  "lead": "f = scipy.misc.",
+  "original": "f = scipy.misc.face(gray=True)"
+ },
+ "scipy/O/959": {
+  "context": "def test_connect_regions():\n    try:\n        face = sp.face(gray=True)\n    except AttributeError:\n        # Newer versions of scipy have face in misc\n        from scipy import misc",
+  "lead": "        face = misc.",
+  "original": "        face = misc.face(gray=True)"
+ },
+ "scipy/O/963": {
+  "context": "    def test_plot_with_kwargs(self):\n        '''1.3 with kwargs'''\n\n        attention_tensor = fake_attention()",
+  "lead": "        image_tensor = tf.constant(scipy.misc.",
+  "original": "        image_tensor = tf.constant(scipy.misc.face())"
+ },
+ "scipy/O/973": {
+  "context": "plt.close(\"all\")\nnp.random.seed(0)\n\n###############################################################################\n# First of all, we create a 2-dimensional input vector containing an image\n# from the ``scipy.misc`` family.",
+  "lead": "x = misc.",
+  "original": "x = misc.face()[::5, ::5, 0]"
+ },
+ "scipy/O/977": {
+  "context": "def test_make_video(setup):\n    import scipy.misc\n    from time import sleep\n",
+  "lead": "    face = scipy.misc.",
+  "original": "    face = scipy.misc.face()"
+ },
+ "scipy/O/982": {
+  "context": "plt.close('all')\nnp.random.seed(0)\n\n###############################################################################\n# First of all, we create a 2-dimensional input vector containing an image\n# from the ``scipy.misc`` family.",
+  "lead": "x = misc.",
+  "original": "x = misc.face()[::5, ::5, 0]"
+ },
+ "scipy/O/957": {
+  "context": "    :param args:\n    :param kwargs:\n    :return:\n    \"\"\"\n    if 'mixing_ratio' in kwargs:\n        intensity_correction = kwargs['mixing_ratio']\n    else:\n        intensity_correction = 1",
+  "lead": "    target = np.asarray(misc.",
+  "original": "    target = np.asarray(misc.face()[:, :, 0], np.float)"
+ },
+ "scipy/O/956": {
+  "context": "    Smoothness is defined as the sum of absolute difference over the area of interest. For most algorithms the area of\n    interest is the whole plane, while for MRAF the area of interest is only the signal region\n\n    :param alg_func:\n    :param args:\n    :param kwargs:\n    :return:\n    \"\"\"",
+  "lead": "    target = np.asarray(misc.",
+  "original": "    target = np.asarray(misc.face()[:, :, 0], np.float)"
+ },
+ "scipy/O/955": {
+  "context": "\n    target_layer_names = ['35']\n    target_index = None\n\n    # Prepare input image\n    if args.img:\n        img = cv2.imread(args.img, 1)\n    else:",
+  "lead": "        img = misc.",
+  "original": "        img = misc.face()"
+ },
+ "scipy/O/964": {
+  "context": "    def test_plot_many(self):\n        '''1.4 plot_many'''\n        # make a fake batch\n        batch_size = 3",
+  "lead": "        image_tensor = tf.constant(scipy.misc.",
+  "original": "        image_tensor = tf.constant(scipy.misc.face())"
+ },
+ "scipy/O/967": {
+  "context": "def synthetic_ingestor():\n    timestamp = time.time()\n    run_bundle = event_model.compose_run()",
+  "lead": "    data = scipy.misc.",
+  "original": "    data = scipy.misc.face(True)"
+ },
+ "scipy/O/976": {
+  "context": "def test_image_cmap(setup):\n    import scipy.misc\n    import numpy as np\n",
+  "lead": "    face_bw = scipy.misc.",
+  "original": "    face_bw = scipy.misc.face().mean(axis=-1)"
+ },
+ "scipy/O/981": {
+  "context": "net,flatten_loc = pl.load_pytorch_model(args_.pytorch_model, paths=paths)\nparams = net.state_dict()\n\n# forward pass to compute pytorch feature sizes\nargs_.image_size = tuple(make_tuple(args_.image_size))\nargs_.full_image_size = tuple(make_tuple(args_.full_image_size))",
+  "lead": "im = scipy.misc.imresize(scipy.misc.",
+  "original": "im = scipy.misc.imresize(scipy.misc.face(), args_.image_size)"
+ },
+ "scipy/O/1795": {
+  "context": "cut = (slice(128, -128), slice(128, -128))\n\nnp.random.seed(7)\n",
+  "lead": "face = sp.misc.",
+  "original": "face = sp.misc.face(gray=True)"
+ },
+ "scipy/O/1259": {
+  "context": "\n    N, d = X.shape\n    bin_t, o = np.mgrid[0:order, 0:order]\n\n    bin_e = np.fix((te - t0) / dt)\n    bin_c = np.fix((order - 1) / 2)\n\n    # local unembed operator",
+  "lead": "    E = (((bin_t - bin_c) * dt) ** o) / scipy.misc.",
+  "original": "    E = (((bin_t - bin_c) * dt) ** o) / scipy.misc.factorial(o)"
+ },
+ "scipy/O/1271": {
+  "context": "\n    # initialize a dummy UTP for Alpha\n    Alpha_k = UTPM(np.zeros((D_prime, 1)))\n\n    Alpha_k.data[:, 0] = UTP_deriv(Gamma_k.data[:, 0], y_k)\n\n    Alpha_k.data[:, 0] = Alpha_k.data[:, 0] * np.power(1 - theta, np.arange(D_prime))\n",
+  "lead": "    Alpha_k = Alpha_k * 1. / scipy.misc.",
+  "original": "    Alpha_k = Alpha_k * 1. / scipy.misc.factorial(y_k) * np.power(s_k * theta, y_k)"
+ },
+ "scipy/O/593": {
+  "context": "    For a rooted tree with n vertices, the maximum symmetry is achieved by the\n    corolla with n vertices (i.e., n-1 leaves on the root).\n\n    If the order of the graph is zero, this method returns 0\n\n    \"\"\"\n    if order == 0:\n        return 0",
+  "lead": "    size_sn = sm.",
+  "original": "    size_sn = sm.factorial(order)"
+ },
+ "scipy/O/1288": {
+  "context": "            * np.array(m <= j, dtype=np.float64)\n            * np.array(sp.mod(j - m, 2) == 0, dtype=np.float64)\n        )\n\n        M, J = np.meshgrid(range(0, m + 1), range(0, m + 1))\n\n        coeffs = (\n            bb(J, M)",
+  "lead": "            / sp.misc.",
+  "original": "            / sp.misc.factorial(J)"
+ },
+ "scipy/O/1239": {
+  "context": "            bind = numpy.zeros((nbands, 2))\n        \n            Xrcos -= numpy.log2(2)\n\n            lutsize = 1024\n            Xcosn = numpy.pi * numpy.array(list(range(-(2*lutsize+1), (lutsize+2)))) / lutsize\n\n            order = nbands -1",
+  "lead": "            const = (2**(2*order))*(scipy.misc.",
+  "original": "            const = (2**(2*order))*(scipy.misc.factorial(order, exact=True)**2)/float(nbands*scipy.misc.factorial(2*order, exact=True))"
+ },
+ "scipy/O/571": {
+  "context": "\t\t\tXrcos = Xrcos - 1\n    \t\t\n\t\t\t# ========================== Orientation residue==========================\n\t\t\thimask = self.pointOp(log_rad, Yrcos, Xrcos)\n\n\t\t\tlutsize = 1024\n\t\t\tXcosn = np.pi * np.array(range(-(2*lutsize+1),(lutsize+2)))/lutsize\n\t\t\torder = self.nbands - 1",
+  "lead": "\t\t\tconst = np.power(2, 2*order) * np.square(sc.",
+  "original": "\t\t\tconst = np.power(2, 2*order) * np.square(sc.factorial(order)) / (self.nbands * sc.factorial(2*order))"
+ },
+ "scipy/O/1248": {
+  "context": "        accel = accel_amd(dV,T)\n        print (\"Time-averaged acceleration factor with Gaussian approximation: \", accel)\n\n    elif args.job == \"amdweight_MC\":\n        n=order\n        MCweight=np.zeros(len(dV))\n        beta_dV=np.multiply(dV,beta)\n        for x in range(0,n+1):",
+  "lead": "          MCweight=np.add(MCweight,(np.divide(np.power(beta_dV, x), float(scipy.misc.",
+  "original": "          MCweight=np.add(MCweight,(np.divide(np.power(beta_dV, x), float(scipy.misc.factorial(x)))))"
+ },
+ "scipy/O/1287": {
+  "context": "    def Gamma_k(u_k, Alpha_PGF, k):\n        # F(.) = offspring_pgf(u_k, theta_offspring[k-1])\n        # G(.) = immigration_pgf(u_k, theta_immigration[k])\n        #         print(offspring_pgf(u_k, theta_offspring[k-1]))\n        res = Alpha_PGF(offspring_pgf(u_k, theta_offspring[k - 1])) * immigration_pgf(u_k, theta_immigration[k])\n        return res\n\n    def Alpha_k(s_k, Gamma_PGF, k):",
+  "lead": "        const = (s_k * rho[k]) ** y[k] / sp.misc.",
+  "original": "        const = (s_k * rho[k]) ** y[k] / sp.misc.factorial(y[k])"
+ },
+ "scipy/O/577": {
+  "context": "            Xrcos = Xrcos - np.log2(2)\n\n            # ==================== Orientation bandpass =======================\n            himask = self.pointOp(log_rad, Yrcos, Xrcos)\n\n            lutsize = 1024\n            Xcosn = np.pi * np.array(range(-(2*lutsize+1),(lutsize+2)))/lutsize\n            order = self.nbands - 1",
+  "lead": "            const = (2**(2*order) * sc.",
+  "original": "            const = (2**(2*order) * sc.factorial(order)**2) / (self.nbands * sc.factorial(2*order))"
+ },
+ "scipy/O/1268": {
+  "context": "\n    # correct for derivative wrt s_k\n    gamma_0_ds_0 = UTPPGF_compose(gamma_0_du_0, u_0_ds_0)\n\n    # truncate s_0_ds_0 to match length of gamma_0_ds_0 (Y - y_0, in this case)\n    s_0_ds_0.data = s_0_ds_0.data[:Y - y_0]\n\n    # compute the return value alpha_k_ds_k",
+  "lead": "    return gamma_0_ds_0 / scipy.misc.",
+  "original": "    return gamma_0_ds_0 / scipy.misc.factorial(y_0) * np.power(s_0_ds_0 * rho_0, y_0)"
+ },
+ "scipy/O/1251": {
+  "context": "        Yrcos = numpy.sqrt(Yrcos)\n        YIrcos = numpy.sqrt(1.0 - Yrcos**2)\n\n        # from reconSFpyrLevs\n        lutsize = 1024\n        Xcosn = numpy.pi * numpy.array(list(range(-(2*lutsize+1), (lutsize+2)))) / lutsize\n        \n        order = nbands -1",
+  "lead": "        const = (2**(2*order))*(scipy.misc.",
+  "original": "        const = (2**(2*order))*(scipy.misc.factorial(order, exact=True)**2)/float(nbands*scipy.misc.factorial(2*order, exact=True))"
+ },
+ "scipy/O/1270": {
+  "context": "\n    # initialize a dummy UTP for Alpha\n    Alpha_k = UTPM(np.zeros((D_prime, 1)))\n\n    Alpha_k = utp_deriv(Gamma_k, y_k)\n\n    Alpha_k.data[:, 0] = Alpha_k.data[:, 0] * np.power(1 - rho_k, np.arange(D_prime))\n",
+  "lead": "    Alpha_k = Alpha_k * 1. / scipy.misc.",
+  "original": "    Alpha_k = Alpha_k * 1. / scipy.misc.factorial(y_k) * np.power(s_k * rho_k, y_k)"
+ },
+ "scipy/O/1244": {
+  "context": "def Bn3(k, p):\n    value = []\n    if p == 0.0:\n        value = (((-1) ** k) + 1) / (1 + k)\n    elif p < 2.0:\n        if k % 2 == 0:\n            for i in range(0, 202, 2):",
+  "lead": "                value.append((p ** i) / (scipy.misc.",
+  "original": "                value.append((p ** i) / (scipy.misc.factorial(i)) / (i + k + 1))"
+ },
+ "scipy/O/1266": {
+  "context": "def approx_characteristic_function(t, n=4, distribution=norm):\n    \"\"\"\n    :type distribution: rv_continuous\n    \"\"\"\n    res = 0\n    for k in range(n + 1):",
+  "lead": "        res += ((1j * t) ** k) * distribution.moment(k) / scipy.misc.",
+  "original": "        res += ((1j * t) ** k) * distribution.moment(k) / scipy.misc.factorial(k)"
+ },
+ "scipy/O/1294": {
+  "context": "        w = 1\n    elif cell.dimension == 1:\n        w = numpy.linalg.norm(b[0]) / (2*numpy.pi)\n    elif cell.dimension == 2:\n        w = numpy.linalg.norm(numpy.cross(b[0], b[1])) / (2*numpy.pi)**2\n    else:\n        w = abs(numpy.linalg.det(b)) / (2*numpy.pi)**3\n    lmax = min(3, numpy.max(cell._bas[:,gto.ANG_OF]))",
+  "lead": "    fac = scipy.misc.",
+  "original": "    fac = scipy.misc.factorial2(lmax*2+1)"
+ },
+ "scipy/O/1292": {
+  "context": "        A[k] = pow(mu_t,k) / math.factorial(k)\n \n    H = np.zeros((d+1,d+1))\n    for i in np.arange(d+1):\n        for j in np.arange(i,d+1):\n            if (i+j) % 2 == 1:\n                H[i,j] = 0\n            else:",
+  "lead": "                H[i,j] = scipy.misc.",
+  "original": "                H[i,j] = scipy.misc.factorial2(i+j-1)"
+ },
+ "scipy/O/1293": {
+  "context": "        w = 1\n    elif cell.dimension == 1:\n        w = numpy.linalg.norm(b[0]) / (2*numpy.pi)\n    elif cell.dimension == 2:\n        w = numpy.linalg.norm(numpy.cross(b[0], b[1])) / (2*numpy.pi)**2\n    else:\n        w = abs(numpy.linalg.det(b)) / (2*numpy.pi)**3\n    lmax = min(3, numpy.max(cell._bas[:,gto.ANG_OF]))",
+  "lead": "    fac = scipy.misc.",
+  "original": "    fac = scipy.misc.factorial2(lmax*2+1)"
+ },
+ "scipy/O/794": {
+  "context": "    n = 0\n    sqrtpi = np.sqrt(np.pi)\n    #kpow = k**0\n    #ksq = k*k\n\n    while (np.abs(kresidual) > tol).any() and n <= maxiter:\n        #kpow *= (ksq)\n        #print kpow==(k**(2*n))",
+  "lead": "        ksum += ((misc.",
+  "original": "        ksum += ((misc.factorial2(2*n - 1)/misc.factorial2(2*n))**2) * k**(2*n)"
+ },
+ "scipy/O/793": {
+  "context": "        for n in range(N+1):\n            j = n+N\n            jm = -n+N\n            if (m==0 and n==0):\n                result[i,j] = np.pi*freq**2/4\n            else:\n                pandq = m%2 + n%2\n                mandn = np.sqrt(m*m+n*n)",
+  "lead": "                val = (sm.",
+  "original": "                val = (sm.factorial2(N)**4 * np.pi**pandq * freq * ss.jn(1,np.pi * freq * mandn)) / ( 2**(pandq+1) * sm.factorial2(N+m) * sm.factorial2(N-m) * sm.factorial2(N+n) *sm.factorial2(N-n) *mandn )"
+ },
+ "scipy/O/1357": {
+  "context": "  def logp(self, x):\n    individual_logps = ((x - self.means)**2).sum(axis=1) * self.over2sigma2 + self.logZ",
+  "lead": "    return scipy.misc.",
+  "original": "    return scipy.misc.logsumexp(individual_logps)"
+ },
+ "scipy/O/1439": {
+  "context": "                              __global cdouble ret_value[1]) {\n        ret_value[0] = logsumexp(values, N);\n        return;\n    }\n    \"\"\"\n\n    for idx in range(N_MATH_TESTS):\n        x = np.random.uniform(1e-4, 1e4, 10).astype(cdouble)",
+  "lead": "        y_expected = scipy.misc.",
+  "original": "        y_expected = scipy.misc.logsumexp(x)"
+ },
+ "scipy/O/1315": {
+  "context": "                        run_length_log_distr)), run_length_log_distr):\n                    if rl_particle < alpha:\n                        #u = u-rl_particle in non-log format is <= 0 iff\n                        #it holds that u<=rl_particle\n                        if u <= rl_particle:\n                            kept_run_lengths[index] = True\n                            run_length_log_distr[index] = alpha\n                            #DEBUG: log sum exp",
+  "lead": "                            u = scipy.misc.",
+  "original": "                            u = scipy.misc.logsumexp("
+ },
+ "scipy/O/172": {
+  "context": "        # blurred = gaussian_filter(self._log_m, 0.2/self.resolution)\n\n        scan_pts = x[:2, None] + z[0:1,:]*np.array([np.cos(z[1,:] + x[2]), np.sin(z[1,:] + x[2])]) + self.map_offset[:, None]\n\n        idx = np.array(scan_pts/self.resolution, dtype=np.int)\n\n        p = 0.0001\n        try:",
+  "lead": "            p = scipy.misc.",
+  "original": "            p = scipy.misc.logsumexp(self._blurred[idx[0,:], idx[1,:]])"
+ },
+ "scipy/O/1354": {
+  "context": "            raise ValueError('expected a vector of %d integers' % self.nstates)\n        n = sum(observation)\n        sum_log_factorials = sum(gammaln(obs+1) if obs > 1 else 0 for obs in observation)\n        accum = 0\n        accum -= self.expected_coverage\n        accum += n * self.per_n\n        accum -= sum_log_factorials\n        log_scaled_likelihoods = [(a+b)*self.log_coeff for a, b in itertools.combinations(observation, 2)]",
+  "lead": "        accum += scipy.misc.",
+  "original": "        accum += scipy.misc.logsumexp(log_scaled_likelihoods)"
+ },
+ "scipy/O/1335": {
+  "context": "\t\tscores = np.zeros((2,1,1))\n\n\t\tfor i in range(2):\n\t\t\tworld = RSA_World(target=i,rationality=0,speaker=0)\n\t\t\tout = self.speaker(state=state,world=world,depth=depth)\n\t\t\tscores[i]=out[utterance]\n\n\t\tscores = scores*state.listener_rationality",
+  "lead": "\t\tworld_posterior = (scores + world_prior) - scipy.misc.",
+  "original": "\t\tworld_posterior = (scores + world_prior) - scipy.misc.logsumexp(scores + world_prior)"
+ },
+ "scipy/O/193": {
+  "context": "    a = np.ones(n_components) / n_components\n    ms = rng.randn(n_components, n_dim)\n    Ss = [np.eye(n_dim) for _ in range(n_components)]\n    iter = 0\n\n    # calculate log p(x,z), log p(x) and total log likelihood\n    logPxz = np.array([scipy.stats.multivariate_normal.logpdf(x, ms[k], Ss[k]) for k in range(n_components)])\n    logPxz += np.log(a)[:, np.newaxis]",
+  "lead": "    logPx = scipy.misc.",
+  "original": "    logPx = scipy.misc.logsumexp(logPxz, axis=0)"
+ },
+ "scipy/O/74": {
+  "context": " def burst(self, value):\n\t\tself._burst = value\n\t\tif self.burst is not None:",
+  "lead": "\t\t\twindowed_samples = self.burst.samples * scipy.signal.",
+  "original": "\t\t\twindowed_samples = self.burst.samples * scipy.signal.hanning(len(self.burst.samples))"
+ },
+ "scipy/O/992": {
+  "context": "    # TODO: docsting\n    window_len = 2 * half_win + 1\n    # extending the data at beginning and at the end\n    # to apply the window at the borders\n    s = np.r_[x[window_len - 1 : 0 : -1], x, x[-1:-window_len:-1]]\n    if window == \"boxcar\":\n        w = scipy.signal.boxcar(window_len).astype(\"complex\")\n    else:",
+  "lead": "        w = scipy.signal.",
+  "original": "        w = scipy.signal.hanning(window_len).astype(\"complex\")"
+ },
+ "scipy/O/103": {
+  "context": "def struct_boundary(SSM):\n    sw = 40 # search width to find boundaries in the SSM\n    M = SSM.shape[0]\n    boundary = np.zeros(M)\n    for i in range(7,M-7):      \n        boundary[i] = np.mean(SSM[max(i-sw,0):i,max(i-sw,0):i])+np.mean(SSM[i+1:min(i+sw,M),i+1:min(i+sw,M)])-\\\n                    np.mean(SSM[max(i-sw,0):i,i+1:min(i+sw,M)])-np.mean(SSM[i+1:min(i+sw,M),max(i-sw,0):i])\n",
+  "lead": "    boundary = np.convolve(boundary, scipy.signal.",
+  "original": "    boundary = np.convolve(boundary, scipy.signal.hanning(sw)/sw, mode='same')"
+ },
+ "scipy/O/97": {
+  "context": "    def compute(self):\n        size = self.get_input(\"Window Size\")\n        out = NDArray()",
+  "lead": "        out.set_array(scipy.signal.",
+  "original": "        out.set_array(scipy.signal.hanning(size))"
+ },
+ "scipy/O/83": {
+  "context": "            #fid = open(getFullExistingFilename(PSFFilename), 'rb')\n            #ps, vox = pickle.load(fid)\n            #fid.close()\n            ps, vox = load_psf(PSFFilename)\n            \n        ps = ps.max(2)\n        ps = ps - ps.min()\n        #ps = ps*(ps > 0)",
+  "lead": "        ps = ps*scipy.signal.",
+  "original": "        ps = ps*scipy.signal.hanning(ps.shape[0])[:,None]*scipy.signal.hanning(ps.shape[1])[None,:]"
+ },
+ "scipy/O/106": {
+  "context": "plt.xlabel('Time (s)')\nplt.ylabel('Signal')\nplt.show()\n\nnfft = N//10",
+  "lead": "win = signal.",
+  "original": "win = signal.hanning(nfft)"
+ },
+ "scipy/O/71": {
+  "context": "    lines.append(\"\")\n    lines.append(\"local M = {}\")\n\n    # Window functions\n    lines.append(\"M.window_rectangular = \" + serialize(scipy.signal.boxcar(128).astype(numpy.float32)))\n    lines.append(\"M.window_rectangular_periodic = \" + serialize(scipy.signal.boxcar(128, False).astype(numpy.float32)))\n    lines.append(\"M.window_hamming = \" + serialize(scipy.signal.hamming(128).astype(numpy.float32)))\n    lines.append(\"M.window_hamming_periodic = \" + serialize(scipy.signal.hamming(128, False).astype(numpy.float32)))",
+  "lead": "    lines.append(\"M.window_hanning = \" + serialize(scipy.signal.",
+  "original": "    lines.append(\"M.window_hanning = \" + serialize(scipy.signal.hanning(128).astype(numpy.float32)))"
+ },
+ "scipy/O/102": {
+  "context": "        for j in range(i+1, min(i+sw, SSM.shape[0]-1)): #max(i-sw,1)\n            if SSM[i,j]>SSM[i,j-1] and SSM[i,j]>=np.amax(SSM)/2.0:\n                trigger = 1\n            elif SSM[i,j]<SSM[i,j-1] and trigger == 1:\n                num_of_peaks = num_of_peaks + 1\n                trigger = 0\n        qfactor[int(i+sw/2)]= np.mean(SSM[i,i+1:min(i+sw, SSM.shape[0]-1)])*(num_of_peaks) # max(i-sw,1)#        \n",
+  "lead": "    qfactor = np.convolve(qfactor, scipy.signal.",
+  "original": "    qfactor = np.convolve(qfactor, scipy.signal.hanning(sw*2)/sw, mode='same')"
+ },
+ "scipy/O/98": {
+  "context": "        fft_len = fft_length\n        stfts = ops.convert_to_tensor(stfts, name='stfts')\n        frame_length = ops.convert_to_tensor(frame_length, name='frame_length')\n        frame_step = ops.convert_to_tensor(frame_step, name='frame_step')\n        fft_length = ops.convert_to_tensor(fft_length, name='fft_length')\n        real_frames = tf.signal.irfft(stfts, [fft_length])\n\n        # Declare the window function.",
+  "lead": "        window = scipy.signal.",
+  "original": "        window = scipy.signal.hanning(fft_len, False)"
+ },
+ "scipy/O/69": {
+  "context": "def smooth_features(features, win_len_smooth):\n    # Apply temporal smoothing",
+  "lead": "    win = scipy.signal.",
+  "original": "    win = scipy.signal.hanning(win_len_smooth + 2, sym=False)"
+ },
+ "scipy/O/91": {
+  "context": "def istft(X,  T, hopsamp=64):\n    x = scipy.zeros(T)\n    weights = scipy.zeros(T)\n    framesamp = X.shape[1]",
+  "lead": "    w = scipy.signal.",
+  "original": "    w = scipy.signal.hanning(framesamp, False)"
+ },
+ "scipy/O/105": {
+  "context": "\n    # y_out=np.zeros(numFrames*hop_length+fftsize-hop_length)\n\n    expected_signal_len = fftsize + hop_length * (numFrames - 1)\n    # print '_spsi: expected_signal_len:', expected_signal_len\n    y_out=np.zeros(expected_signal_len)\n        \n    m_phase=np.zeros(numBins);      ",
+  "lead": "    m_win=scipy.signal.",
+  "original": "    m_win=scipy.signal.hanning(fftsize, sym=True)  # assumption here that hann was used to create the frames of the spectrogram"
+ },
+ "scipy/O/1754": {
+  "context": "    K = Nx/NS\n    print 'K = ', K\n    if NAVG > K:\n        print 'NAVG exceeds number of available subrecords'\n        return 0,0\n    if window.lower() == 'boxcar' or window.lower() == 'rectangle':\n        w = signal.boxcar(NS)\n    elif window.lower() == 'hanning':",
+  "lead": "        w = signal.",
+  "original": "        w = signal.hanning(NS)"
+ },
+ "scipy/O/94": {
+  "context": "def WindowDataSeries(series, window=None):\n\n  \"\"\"\n    Apply window function to data set, defaults to Hanning window.\n  \"\"\"\n\n  # generate default window\n  if window == None:",
+  "lead": "    window = scipy.signal.",
+  "original": "    window = scipy.signal.hanning(len(series))"
+ },
+ "scipy/O/64": {
+  "context": "def test_errprint():\n    with warnings.catch_warnings():\n        warnings.simplefilter('ignore')",
+  "lead": "        flag = sc.",
+  "original": "        flag = sc.errprint(True)"
+ },
+ "scipy/O/67": {
+  "context": "        for j in xrange(min(k, N-k)):\n            val = (val*(N-j))//(j+1)\n        return val\n    else:\n        from scipy import special\n        k,N = sp.asarray(k), sp.asarray(N)\n        lgam = special.gammaln\n        cond = (k <= N) & (N >= 0) & (k >= 0)",
+  "lead": "        sv = special.",
+  "original": "        sv = special.errprint(0)"
+ },
+ "scipy/O/60": {
+  "context": "def with_special_errors(func):\n    \"\"\"\n    Enable special function errors (such as underflow, overflow,\n    loss of precision, etc.)\n    \"\"\"\n    def wrapper(*a, **kw):\n        old_filters = list(getattr(warnings, 'filters', []))",
+  "lead": "        old_errprint = sc.",
+  "original": "        old_errprint = sc.errprint(1)"
+ },
+ "scipy/O/65": {
+  "context": "            return 0\n        val = 1\n        for k in xrange(1,n+1):\n            val *= k\n        return val\n    else:\n        from scipy import special\n        n = asarray(n)",
+  "lead": "        sv = special.",
+  "original": "        sv = special.errprint(0)"
+ },
+ "scipy/O/219": {
+  "context": "def Gam(n,xx):\n    gamma = np.zeros((n),float)\n    for nn in range(0,n):",
+  "lead": "       jn,jpr = scipy.special.",
+  "original": "       jn,jpr = scipy.special.sph_jn(nn,xx)  # Spherical Bessel Functions"
+ },
+ "scipy/O/220": {
+  "context": "def phaseshifts(n,alpha,beta):\n    gamm = Gam(n,alpha)\n    num = np.zeros((n),float); den = np.zeros((n),float)",
+  "lead": "    jnb,jnpr =   scipy.special.",
+  "original": "    jnb,jnpr =   scipy.special.sph_jn(n,beta)"
+ },
+ "scipy/O/1739": {
+  "context": "    \n        Please see Eq.46 on page 26 for the quantity O_{K'K}^I\n    \"\"\"\n    Olap_I = np.zeros((len(Km),len(Km)), dtype=float)\n    for i in range(len(Km)):\n        Olap_I[i,i] = 1 - 4*pi*RMuffinTin**3/(3.*Vol)\n        for j in range(i+1, len(Km)):\n            KKl = sqrt(np.dot(Km[i]-Km[j],Km[i]-Km[j]))",
+  "lead": "            fbessel = special.",
+  "original": "            fbessel = special.sph_jn(1,KKl*RMuffinTin)[0][1]"
+ },
+ "scipy/O/214": {
+  "context": "    def test_riccati_jn(self):\n        with warnings.catch_warnings():\n            warnings.simplefilter(\"ignore\", DeprecationWarning)",
+  "lead": "            jnrl = (special.",
+  "original": "            jnrl = (special.sph_jn(1,.2)[0]*.2,special.sph_jn(1,.2)[0]+special.sph_jn(1,.2)[1]*.2)"
+ },
+ "scipy/O/1623": {
+  "context": "#    pdb.set_trace()\n    \n    B = sp.zeros(lmax+1)\n    C = sp.zeros(lmax)\n    spherical_bessel_kx_l = sp.zeros((len(ks),lmax+1))\n#    special_spherical_bessel_kx_l = sp.zeros((len(ks),lmax+1))\n    \n    for row, k in enumerate(ks):",
+  "lead": "        spherical_bessel_kx_l[row] = sp.special.",
+  "original": "        spherical_bessel_kx_l[row] = sp.special.sph_jn(lmax,k*d_shell)[0]"
+ },
+ "scipy/O/227": {
+  "context": "def wavefunction():             # Compute Psi(<1) & Psi(>1)\n     delta = phaseshifts(n,alpha,beta)\n     BL = np.zeros((n),complex)\n     Rin = np.zeros((n,Nin),float)       # Psi(r<1), nLs\n     Rex = np.zeros((n,nexpts),float)\n     for i in range (0,10):            # BL for matching",
+  "lead": "          jnb,jnpr = scipy.special.",
+  "original": "          jnb,jnpr = scipy.special.sph_jn(n,alpha) # SphBes"
+ },
+ "scipy/O/1622": {
+  "context": "        n  = n\n\n        ##THIS OUR FUNCTION TEMPLATE\n        #Remove a singular point (lim poly --> 0) for sin(poly)/poly\n        #(Just note: In Python, indentation defines the belongings of 'if', 'for', and so on..)\n        input = a * x + b\n        # sph_out and _ are in array types from scipy upto n'th order\n        # where _ is not used for this function.",
+  "lead": "        sph_out, _ = scipy.special.",
+  "original": "        sph_out, _ = scipy.special.sph_jn(n, input)"
+ },
+ "scipy/O/1744": {
+  "context": "    Dc2 = (c/H0)*integrate.quad(one_over_Ez,0,z2)[0]\n\n    C_ls = []\n\n    for i in range(len(l_vals)):\n\n        ans2=0\n        for kk in range(len(k_data)):",
+  "lead": "            val = (2/numpy.pi)*Pk_interp(k_data[kk])*(k_data[kk]**2)*scipy.special.",
+  "original": "            val = (2/numpy.pi)*Pk_interp(k_data[kk])*(k_data[kk]**2)*scipy.special.sph_jn(l_vals[i],k_data[kk]*Dc1)[0][l_vals[i]]*scipy.special.sph_jn(l_vals[i],k_data[kk]*Dc2)[0][l_vals[i]]"
+ },
+ "scipy/O/1742": {
+  "context": "def compute_Tnl(n_matsubara, n_legendre):\n    Tnl = np.zeros((n_matsubara, n_legendre), dtype=complex)\n    for n in xrange(n_matsubara):",
+  "lead": "        sph_jn = scipy.special.",
+  "original": "        sph_jn = scipy.special.sph_jn(n_legendre, (n+0.5)*np.pi)[0]"
+ },
+ "scipy/O/216": {
+  "context": "    def test_sph_jnyn(self):\n        with warnings.catch_warnings():\n            warnings.simplefilter(\"ignore\", DeprecationWarning)",
+  "lead": "            jnyn = r_[special.",
+  "original": "            jnyn = r_[special.sph_jn(1,.2) + special.sph_yn(1,.2)]  # tuple addition"
+ },
+ "scipy/O/234": {
+  "context": "    def test_sph_yn(self):\n        with warnings.catch_warnings():\n            warnings.simplefilter(\"ignore\", DeprecationWarning)\n            sy1 = special.sph_yn(2,.2)[0][2]\n            sy2 = special.sph_yn(0,.2)[0][0]\n            sphpy = (special.sph_yn(1,.2)[0][0]-2*special.sph_yn(2,.2)[0][2])/3  # correct derivative value\n        assert_almost_equal(sy1,-377.52483,5)  # previous values in the system\n        assert_almost_equal(sy2,-4.9003329,5)",
+  "lead": "        sy3 = special.",
+  "original": "        sy3 = special.sph_yn(1,.2)[1][1]"
+ },
+ "scipy/O/1648": {
+  "context": "    EXAMPLES::\n\n        sage: x = PolynomialRing(QQ, 'x').gen()\n        sage: spherical_bessel_Y(2,x)\n        -((3/x^2 - 1)*cos(x) + 3*sin(x)/x)/x\n    \"\"\"\n    if algorithm == \"scipy\":\n        import scipy.special",
+  "lead": "        return CDF(scipy.special.",
+  "original": "        return CDF(scipy.special.sph_yn(int(n),float(var)))"
+ },
+ "scipy/O/230": {
+  "context": "    def test_riccati_yn(self):\n        with warnings.catch_warnings():\n            warnings.simplefilter(\"ignore\", DeprecationWarning)",
+  "lead": "            ynrl = (special.",
+  "original": "            ynrl = (special.sph_yn(1,.2)[0]*.2,special.sph_yn(1,.2)[0]+special.sph_yn(1,.2)[1]*.2)"
+ },
+ "scipy/O/126": {
+  "context": "    def test_betai(self):\n        np.random.seed(12345)\n        for i in range(10):\n            a = np.random.rand() * 5.\n            b = np.random.rand() * 200.\n\n            with warnings.catch_warnings():\n                warnings.filterwarnings('ignore', category=DeprecationWarning)",
+  "lead": "                assert_equal(stats.",
+  "original": "                assert_equal(stats.betai(a, b, 0.), 0.)"
+ },
+ "scipy/O/1747": {
+  "context": "\n    if abs(r) == 1.0:\n\n        prob = 0.0\n\n    else:\n\n        t_squared = r*r * (df / ((1.0 - r) * (1.0 + r)))",
+  "lead": "        prob = spst.",
+  "original": "        prob = spst.betai(0.5*df, 0.5, df / (df + t_squared))"
+ },
+ "scipy/O/1651": {
+  "context": "        Stack Overflow at 2014-7-3 at\n        http://stackoverflow.com/a/24547964/974555 and is licensed under\n        CC BY-SA 3.0.  This notice may not be removed.\n    \"\"\"\n    r = numpy.corrcoef(mat)\n    rf = r[numpy.triu_indices(r.shape[0], 1)]\n    df = mat.shape[1] - 2\n    ts = rf * rf * (df / (1 - rf * rf))",
+  "lead": "    pf = scipy.stats.",
+  "original": "    pf = scipy.stats.betai(0.5 * df, 0.5, df / (df + ts))"
+ },
+ "scipy/O/127": {
+  "context": "    # from stats.stats.ttest_1samp(a, popmean):\n    # Calculates the t-obtained for the independent samples T-test on ONE group\n    # of scores a, given a population mean.\n    #\n    # Returns: t-value, two-tailed prob\n    df = n-1\n    svar = ((n-1)*v) / float(df)    # looks redundant\n    t = (sm-popmean) / np.sqrt(svar*(1.0/n))",
+  "lead": "    prob = stats.",
+  "original": "    prob = stats.betai(0.5*df, 0.5, df/(df+t*t))"
+ },
+ "scipy/O/129": {
+  "context": "#    dim = a.ndim - 1 if dim is None else dim\n    x1, x2 = ma.mean(a, dim), ma.mean(b, dim)\n    v1, v2 = ma.var(a, dim), ma.var(b, dim)\n    n1, n2 = (a.shape[dim], b.shape[dim]) if dim is not None else (a.size, b.size)\n    df = float(n1+n2-2)\n    svar = ((n1-1)*v1+(n2-1)*v2) / df\n    t = (x1-x2)/ma.sqrt(svar*(1.0/n1 + 1.0/n2))\n    if t.ndim == 0:",
+  "lead": "        return (t, scipy.stats.",
+  "original": "        return (t, scipy.stats.betai(0.5*df,0.5,df/(df+t**2)) if t is not ma.masked and df/(df+t**2) <= 1.0 else ma.masked)"
+ },
+ "scipy/O/1652": {
+  "context": "def removed_with_a_replacement(x):\n    a = signal.impulse2(([1.0], [1.0, 2.0]))  # xpd: removed-in-scipy\n    from scipy.signal import step2  # xpd: removed-in-scipy\n    from scipy.signal import lsim2 as simulate  # xpd: removed-in-scipy\n    b = special.btdtr(2.0, 3.0, 0.4)  # xpd: removed-in-scipy\n    from scipy.special import btdtri  # xpd: removed-in-scipy\n    from scipy.special import btdtr as beta_cdf  # xpd: removed-in-scipy\n    c = stats.chisqprob(3.2, 2)  # xpd: removed-in-scipy",
+  "lead": "    d = scipy.stats.",
+  "original": "    d = scipy.stats.betai(2.0, 3.0, 0.4)  # xpd: removed-in-scipy"
+ },
+ "scipy/O/130": {
+  "context": "    ssbn = ma.sum([(ma.sum(a, dim) ** 2) / L for a, L in zip(arrays, lens)], dim)\n#    print ma.sum(alldata, dim) ** 2 / bign, ssbn\n    ssbn -= ma.sum(alldata, dim) ** 2 / bign\n    sswn = sstot - ssbn\n    dfbn = dfnum = float(len(args) - 1.0)\n    dfwn = bign - len(args) # + 1.0\n    F = (ssbn / dfbn) / (sswn / dfwn)\n    if F.ndim == 0 and dfwn.ndim == 0:",
+  "lead": "        return (F,scipy.stats.",
+  "original": "        return (F,scipy.stats.betai(0.5 * dfwn, 0.5 * dfnum, dfwn/float(dfwn+dfnum*F)) if F is not ma.masked and dfwn/float(dfwn+dfnum*F) <= 1.0 \\"
+ },
+ "scipy/O/596": {
+  "context": "\n        if lambda_ == 1 or lambda_ == \"pearson\":\n            # Also test stats.chisquare.\n            stat, p = stats.chisquare(f_obs=f_obs, f_exp=f_exp, ddof=ddof,\n                                      axis=axis)\n            assert_allclose(stat, expected_stat)\n\n        ddof = np.asarray(ddof)",
+  "lead": "        expected_p = stats.",
+  "original": "        expected_p = stats.chisqprob(expected_stat, num_obs - 1 - ddof)"
+ },
+ "scipy/O/1791": {
+  "context": "             'lnprob':lnprob,\n             'aic':aic,\n             'bic':bic,\n             'chi2': chi2,\n             'dof':dof,\n             'chi2per':chi2per}\n        try:\n            import scipy.stats",
+  "lead": "            prob = scipy.stats.",
+  "original": "            prob = scipy.stats.chisqprob(chi2, dof)"
+ },
+ "scipy/O/1669": {
+  "context": "        # expected value is expression everywhere\n        qq['expected freq'] = qq['expressing region']/qq['total region']\n    else:\n        # expected value is expression elsewhere\n        qq['expected freq'] = qq['expressing elsewhere_in_region']/qq['total elsewhere_in_region']\n    qq['expected'] = qq['expected freq'] * qq['total cluster']\n    qq['fold enrichment'] = qq['observed']/qq['expected']\n    qq['chi sq'] = (qq['observed'] - qq['expected'])**2 / qq['expected']",
+  "lead": "    qq['chi sq p'] = scipy.stats.",
+  "original": "    qq['chi sq p'] = scipy.stats.chisqprob(qq['chi sq'].values, df=1 )"
+ },
+ "scipy/O/1671": {
+  "context": "    amp /= normalization\n    error = sp.sqrt(1/normalization)\n\n    u, s, v = np.linalg.svd(covariance)\n    dof = np.sum(s > rank_thresh)\n    resid = data - amp * theory\n    chi2 = sp.dot(covariance_inverse, resid)\n    chi2 = sp.dot(resid, chi2)",
+  "lead": "    pte = sp.stats.",
+  "original": "    pte = sp.stats.chisqprob(chi2, dof - 1)"
+ },
+ "scipy/O/1661": {
+  "context": "    # give the model a chance to have a first look on the data to set the starting values\n    if first_guess:\n        model.first_guess(centers, data)\n        \n    # return model\n    _minimize(model, chi2, verbose)\n\n    model.ndof = len(data)-len(model.params)",
+  "lead": "    model.chi2prob = scipy.stats.",
+  "original": "    model.chi2prob = scipy.stats.chisqprob(model.chi2, model.ndof)"
+ },
+ "scipy/O/614": {
+  "context": "    > p-value corresponding to the computed chi-square\n    '''\n    assert(len(O) == len(E))\n    assert np.all(O > 4), \"less than five occurrences in this class %s\"%np.min(O)\n    assert np.all(E > 4), \"less than five occurrences in this class %s\"%np.min(E)\n    df = len(O) - 1\n    #print(O*np.log(O/E))\n    G = 2*np.sum(O*np.log(O/E))",
+  "lead": "    return G, st.",
+  "original": "    return G, st.chisqprob(G, df)"
+ },
+ "scipy/O/1785": {
+  "context": "    assert complex_ll >= simple_ll, \"log likelihood of complex model smaller than for simple model: %f > %f\" % (complex_ll, simple_ll)\n\n    chi = 2 * (complex_ll - simple_ll)\n    df = complex_np - simple_np\n\n    if df <= 0:\n        raise ValueError, \"difference of degrees of freedom not larger than 0\"\n    ",
+  "lead": "    p = scipy.stats.",
+  "original": "    p = scipy.stats.chisqprob( chi, df )"
+ },
+ "scipy/O/595": {
+  "context": "        log.write(\"  - Filling P value using MLOG10P column...\", verbose=verbose)\n        sumstats[\"P\"] = np.power(10,-sumstats[\"MLOG10P\"])\n        filled_count +=1\n\n    # Z -> P\n    elif \"Z\" in sumstats.columns:\n        log.write(\"  - Filling P value using Z column...\", verbose=verbose)\n        stats.chisqprob = lambda chisq, degree_of_freedom: stats.chi2.sf(chisq, degree_of_freedom)",
+  "lead": "        sumstats[\"P\"] = ss.",
+  "original": "        sumstats[\"P\"] = ss.chisqprob(sumstats[\"Z\"]**2,1)"
+ },
+ "scipy/O/1665": {
+  "context": "        else:\n            npars=self.ngauss*6\n        ndata=self.image.size\n\n        chi2=loglike/(-0.5)\n        dof=ndata-npars\n        chi2per = chi2/dof\n",
+  "lead": "        prob = scipy.stats.",
+  "original": "        prob = scipy.stats.chisqprob(chi2, dof)"
+ },
+ "scipy/O/1788": {
+  "context": "        loglike,s2n,flags=render._render.loglike_subgrid(image, gmix, ivar,\n                                                        int(nsub))\n    else:\n        loglike,s2n,flags=render._render.loglike(image, gmix, ivar)\n    chi2=loglike/(-0.5)\n    dof=image.size-npars\n    chi2per = chi2/dof\n",
+  "lead": "    prob = scipy.stats.",
+  "original": "    prob = scipy.stats.chisqprob(chi2, dof)"
+ },
+ "scipy/O/600": {
+  "context": "        x = [1, 1, 1]\n        y = [2, 2, 2]\n        z = [2, 2]\n        h_uncorr = (12. / 8. / 9.) * (3*2**2 + 3*6**2 + 2*6**2) - 3 * 9  # 5.0\n        corr = 1 - float(3**3 - 3 + 5**3 - 5) / (8**3 - 8)\n        expected = h_uncorr / corr  # 7.0\n        h, p = stats.kruskal(x, y, z)\n        assert_approx_equal(h, expected)",
+  "lead": "        assert_approx_equal(p, stats.",
+  "original": "        assert_approx_equal(p, stats.chisqprob(h, 2))"
+ },
+ "scipy/O/1786": {
+  "context": "        for y in range(ncols):\n            expected = row_sums[x] * col_sums[y] / sample_size\n            # compute difference and apply Yates correction\n            d = abs(matrix[x,y] - expected) - correction\n            chi += (d * d ) / expected\n\n    result = ChiSquaredTest()\n",
+  "lead": "    result.mProbability = scipy.stats.",
+  "original": "    result.mProbability = scipy.stats.chisqprob( chi, df )"
+ },
+ "scipy/O/606": {
+  "context": "    cv = c * np.sqrt(v)\n\n    __, residuals, __, __ = scipy.linalg.lstsq(Xv, cv)\n\n    A = 0  # No variance correction factor; assume unique covariate patterns\n\n    df = len(y_true) - (2 + 1)  # ``p`` = 2 for binary logistic regression\n    z = (chisquare - df) / np.sqrt(A + residuals)",
+  "lead": "    p = scipy.stats.",
+  "original": "    p = scipy.stats.chisqprob(z, df)"
+ },
+ "scipy/O/597": {
+  "context": "    mask = np.array([[0, 0, 0, 0, 1], [1, 1, 0, 0, 0]]).T\n    mobs = np.ma.masked_array(obs, mask)\n    expected_chisq = np.array([24.0, 0.5])\n    expected_g = np.array([2*(2*8*np.log(0.5) + 32*np.log(2.0)),\n                           2*(3*np.log(0.75) + 5*np.log(1.25))])\n\n    chisq, p = stats.chisquare(mobs)\n    mat.assert_array_equal(chisq, expected_chisq)",
+  "lead": "    mat.assert_array_almost_equal(p, stats.",
+  "original": "    mat.assert_array_almost_equal(p, stats.chisqprob(expected_chisq,"
+ },
+ "scipy/O/1668": {
+  "context": "            print('testing', motif)\n            current_features = standardized_features.drop(motif, axis=1, inplace=False)\n            current_training_features = standardized_training_features.drop(motif, axis=1, inplace = False)\n            current_classifier.fit(current_training_features, training_labels)\n            current_probas = current_classifier.predict_proba(current_features)\n            current_log_likelihood = calc_model_log_likelihood(current_probas, labels)\n\n            stat = -2*(current_log_likelihood - overall_log_likelihood)",
+  "lead": "            p = scipy.stats.",
+  "original": "            p = scipy.stats.chisqprob(stat, df=1)"
+ },
+ "scipy/O/108": {
+  "context": "    def test_numeric_types(self):\n        # Check itemfreq works for all dtypes (adapted from np.unique tests)\n        def _check_itemfreq(dt):\n            a = np.array(self.a, dt)\n            with suppress_warnings() as sup:\n                sup.filter(DeprecationWarning)",
+  "lead": "                v = stats.",
+  "original": "                v = stats.itemfreq(a)"
+ },
+ "scipy/O/111": {
+  "context": "def cross_entropy_loss_weighted(output, labels):\n\n    temp = labels.data.cpu().numpy()",
+  "lead": "    freqCount = scipystats.",
+  "original": "    freqCount = scipystats.itemfreq(temp)"
+ },
+ "scipy/O/124": {
+  "context": "    def test_random_state(self):\n        f = stats.norm.pdf\n        v_bound = np.sqrt(f(np.sqrt(2))) * np.sqrt(2)\n        umax, vmin, vmax = np.sqrt(f(0)), -v_bound, v_bound\n        np.random.seed(1234)",
+  "lead": "        r1 = stats.",
+  "original": "        r1 = stats.rvs_ratio_uniforms(f, umax, vmin, vmax, size=(3, 4))"
+ },
+ "scipy/O/123": {
+  "context": "    def test_shape(self):\n        # test shape of return value depending on size parameter\n        f = stats.norm.pdf\n        v_bound = np.sqrt(f(np.sqrt(2))) * np.sqrt(2)\n        umax, vmin, vmax = np.sqrt(f(0)), -v_bound, v_bound\n",
+  "lead": "        r1 = stats.",
+  "original": "        r1 = stats.rvs_ratio_uniforms(f, umax, vmin, vmax, size=3,"
+ },
+ "scipy/O/1741": {
+  "context": "    '''Generate a spectrum of neutrino energies from free muon decay at rest'''\n    E_mu = np.full(10000, u.m_mu)\n    \n    # pick electron energy (in muon rest frame)\n    umax = np.sqrt(u.tau_mu*dGamma_mu_dE_e(0.5*u.m_mu)) \n                                    # sqrt(dGamma/dx) has max. at x=1\n    vmax = 0.5*u.m_mu * np.sqrt(u.tau_mu*dGamma_mu_dE_e(0.5*u.m_mu))\n                                    # y*sqrt(dGamma/dy) has max. a x=1 (within 0<x<1)",
+  "lead": "    E_e  = stats.",
+  "original": "    E_e  = stats.rvs_ratio_uniforms(lambda E_e: u.tau_mu * dGamma_mu_dE_e(E_e),"
+ },
+ "scipy/O/125": {
+  "context": "            x = np.atleast_1d(x)\n            cdf = [quad(gig_pdf, 0, xi, args=(p, b))[0] for xi in x]\n            return np.array(cdf)\n\n        s = kv(p+2, b) / kv(p, b)\n        vmax = np.sqrt(gig_pdf(gig_mode(p + 2, b), p + 2, b) * s)\n        umax = np.sqrt(gig_pdf(gig_mode(p, b), p, b))\n",
+  "lead": "        rvs = stats.",
+  "original": "        rvs = stats.rvs_ratio_uniforms(lambda x: gig_pdf(x, p, b), umax,"
+ },
+ "scipy/O/122": {
+  "context": "    def test_rv_generation(self):\n        # use KS test to check distribution of rvs\n        # normal distribution\n        f = stats.norm.pdf\n        v_bound = np.sqrt(f(np.sqrt(2))) * np.sqrt(2)\n        umax, vmin, vmax = np.sqrt(f(0)), -v_bound, v_bound",
+  "lead": "        rvs = stats.",
+  "original": "        rvs = stats.rvs_ratio_uniforms(f, umax, vmin, vmax, size=2500,"
+ },
+ "scipy/O/1793": {
+  "context": "\n        # generate electron energies in muon rest frame\n        tau_mu_min    = 1. / Gamma_mu_max   # minimal muon lifetime\n        umax          = np.sqrt(tau_mu_min*dGamma_mu_dE_e(0.5*u.m_mu))\n                                # sqrt(dGamma/dx) has max. at x=1\n        vmax          = 0.5*u.m_mu * np.sqrt(tau_mu_min*dGamma_mu_dE_e(0.5*u.m_mu))\n                                # y*sqrt(dGamma/dy) has max. a x=1 (within 0<x<1)\n        try:",
+  "lead": "            E_e0[i_list]  = stats.",
+  "original": "            E_e0[i_list]  = stats.rvs_ratio_uniforms("
+ },
+ "scipy/U/951": {
+  "context": "        Returns\n        -------\n        dalpha_dr : Array\n            Derivative of alpha w.r.t :math:`r`\n        \"\"\"\n        initial_units = self.dalpha_dtheta.units\n\n        # cumulative_trapezoid strips units, integration adds no unit",
+  "lead": "        dalpha_dtheta = integrate.",
+  "original": "        dalpha_dtheta = integrate.cumulative_trapezoid("
+ },
+ "scipy/U/1387": {
+  "context": "    zmax=np.max(z)\n    if zmax < zres:\n        nb=101\n    else:\n        nb=(zmax/zres+1).astype(int)\n    zvals=np.linspace(0.,zmax,nb)\n    ### integrate\n    cumulative=np.zeros(int(nb))",
+  "lead": "    cumulative[1:]=scipy.integrate.",
+  "original": "    cumulative[1:]=scipy.integrate.cumulative_trapezoid(1./e_z(zvals,cosmo)/(1+zvals),zvals)"
+ },
+ "scipy/U/1230": {
+  "context": "            numpy.testing.assert_allclose(dpsnm, 0.0, atol=1e-7)\n\n        # 2. Linear-chirp transfer function tau(wl) = tau0 + D0 * (wl - wl0): verify exact sign & magnitude\n        wls_c = numpy.linspace(1.545e-6, 1.555e-6, 1001)\n        wl0 = 1.55e-6\n        for d0_psnm in (5.0, -3.5):\n            tau_s = 10.0e-12 + (d0_psnm * 1e-12 / 1e-9) * (wls_c - wl0)\n            dphi_dwl = 2.0 * numpy.pi * C.c / wls_c**2 * tau_s",
+  "lead": "            phi_in = scipy.integrate.",
+  "original": "            phi_in = scipy.integrate.cumulative_trapezoid(dphi_dwl, wls_c, initial=0.0)"
+ },
+ "scipy/U/950": {
+  "context": "        Returns\n        -------\n        dalpha_dr : Array\n            Derivative of alpha w.r.t :math:`r`\n        \"\"\"\n        initial_units = self.d2alpha_drdtheta.units\n\n        # cumulative_trapezoid strips units, integration adds no unit",
+  "lead": "        dalpha_dr = integrate.",
+  "original": "        dalpha_dr = integrate.cumulative_trapezoid("
+ },
+ "scipy/U/980": {
+  "context": "        The anistropy integral\n    \"\"\"\n    G = const.G.to_value(u.kpc**3 / u.Msun / u.s**2)\n    inte = cmass * G * nu * g / r**2\n\n    # check if r is equally spaced\n    dr = r[1] - r[0]\n    if np.any(np.abs(np.diff(r) - dr) > 1e-6):",
+  "lead": "        return integrate.",
+  "original": "        return integrate.cumulative_trapezoid("
+ },
+ "scipy/U/1317": {
+  "context": "def _integrate(x: np.ndarray, *args: float) -> np.ndarray:\n    import scipy.integrate\n\n    assert len(args) == len(x)\n    y = np.array(args, dtype=float)",
+  "lead": "    return scipy.integrate.",
+  "original": "    return scipy.integrate.cumulative_trapezoid(y, x=x, initial=0.0)"
+ },
+ "scipy/U/1412": {
+  "context": "def sampling_pdf(n, nSamps, seed4, z_0=1):\n    # z_max maximum z value to evaluate the pdf\n    z_max = 20 * z_0\n    # number of points to evaluate the pdf\n    num_points=1000\n    z_values = np.linspace(0, z_max, num_points)\n    pdf_values = pdf(z_values, n, z_0)",
+  "lead": "    cdf_values = scipy.integrate.",
+  "original": "    cdf_values = scipy.integrate.cumulative_trapezoid(pdf_values, z_values, initial=0) #np.cumsum(pdf_values) * (z_max) / num_points"
+ },
+ "scipy/U/1326": {
+  "context": "            else:\n                # we must integrate and take a subset of x, since the\n                # first value is not defined.\n\n                import scipy.integrate\n\n                pofxvals = self.pofx(self.xinput)\n",
+  "lead": "                pcum = scipy.integrate.",
+  "original": "                pcum = scipy.integrate.cumulative_trapezoid("
+ },
+ "scipy/U/1225": {
+  "context": "  spr = vpr * flux_surf_avg_1_over_R / (2 * np.pi)\n\n  # This I_p_profile by integration results in a minor discrepancy between this\n  # term and the total I_p from IDS. ~0.1% for the standard test case.\n  # rhon[0] * spr[0] * jtor[0] is zero unless the grid starts off-axis, in which\n  # case I_p_axis is the current inside the first grid point assuming constant\n  # jtor there (since spr scales like rho_norm near the axis).\n  I_p_axis = 0.5 * rhon[0] * spr[0] * jtor[0]",
+  "lead": "  I_p_bulk = scipy.integrate.",
+  "original": "  I_p_bulk = scipy.integrate.cumulative_trapezoid("
+ },
+ "scipy/U/1397": {
+  "context": "    \"\"\"\n\n    q = np.asarray(pair.reference.compact_q, dtype=np.float64)\n    if not np.array_equal(q, np.asarray(pair.neighboring.compact_q)):\n        raise ValueError(\"strict composition requires one common Q grid\")\n    if abs(float(q[0]) - float(action_decomposition.outer_q[-1])) > 1.0e-10:\n        raise ValueError(\"V5 terminal cut and V5A reference cut do not agree\")\n",
+  "lead": "    actual_action = scipy.integrate.",
+  "original": "    actual_action = scipy.integrate.cumulative_trapezoid("
+ },
+ "scipy/U/1394": {
+  "context": "fs = 200  # Hz, frecuencia de muestreo (ajusta si corresponde)\nT = 1/fs\ndofs = [dof1, dof2, dof3]\ndisp = []\n\nfor a in dofs:\n    a = detrend(a)\n    a = butter_bandpass_filter(a, lowcut=0.5, highcut=20, fs=fs)",
+  "lead": "    v = scipy.integrate.",
+  "original": "    v = scipy.integrate.cumulative_trapezoid(a, dx=T, initial=0)"
+ },
+ "scipy/U/1231": {
+  "context": "    def get_phase_fun(self, integration_points=500000):\n\n        r = np.linspace(0,self.extent_input, integration_points) #input r coordinates\n        I = self.source_function(r) #incident intensity profile\n        t = np.linspace(0,self.extent_target, integration_points) #target t coordinates\n        E = self.target_function(t) #target intensity profile\n        PI,PE = simpson(r*I, r), simpson(t*E, t) # compute total power\n        E = PI/PE*E  # scale the target profile to conserve energy",
+  "lead": "        int_I = np.array(integrate.",
+  "original": "        int_I = np.array(integrate.cumulative_trapezoid(r*I, r, initial=0) )"
+ },
+ "scipy/U/1334": {
+  "context": "        sigma = 0.6\n    sigma = float(max(0.25, sigma))\n    gd_l = _gd_smooth_loop(gd_l, log2f, lim_arr, curv_lim_arr, sigma)\n    gd_grad = np.nan_to_num(np.gradient(gd_l, log2f), nan=0.0, posinf=0.0, neginf=0.0)\n    gd_grad_l = lim_arr * np.tanh(gd_grad / lim_arr) if soft_limit else np.clip(gd_grad, -lim_arr, lim_arr)\n    dlog2f = np.diff(log2f)\n    gd_new = float(gd_l[0]) + np.concatenate(([0.0], np.cumsum(gd_grad_l[:-1] * dlog2f)))\n    dphi_df = -2.0 * np.pi * (gd_new / 1000.0)",
+  "lead": "    phi_new = float(pp_u[0]) + scipy.integrate.",
+  "original": "    phi_new = float(pp_u[0]) + scipy.integrate.cumulative_trapezoid(dphi_df, ff, initial=0.0)"
+ },
+ "scipy/U/1378": {
+  "context": "    x_smooth = compute_sg_derivative(x, window, degree, deriv=0)\n    y_smooth = compute_sg_derivative(y, window, degree, deriv=0)\n    x_dot = compute_sg_derivative(x, window, degree, deriv=1, delta=1.0)\n    y_dot = compute_sg_derivative(y, window, degree, deriv=1, delta=1.0)\n    x_ddot = compute_sg_derivative(x, window, degree, deriv=2, delta=1.0)\n    y_ddot = compute_sg_derivative(y, window, degree, deriv=2, delta=1.0)\n\n    speed = np.hypot(x_dot, y_dot)",
+  "lead": "    arc_length = scipy.integrate.",
+  "original": "    arc_length = scipy.integrate.cumulative_trapezoid(speed, dx=1.0, initial=0.0)"
+ },
+ "scipy/U/1117": {
+  "context": "        >>> s\n        <BaseSignal, title: , dimensions: (|1024, 64, 64)>\n        >>> s.integrate_simpson(0)\n        <Signal2D, title: , dimensions: (|64, 64)>\n\n        \"\"\"\n        axis = self.axes_manager[axis]\n        s = out or self._deepcopy_with_new_data(None)",
+  "lead": "        data = integrate.",
+  "original": "        data = integrate.simpson(y=self.data, x=axis.axis, axis=axis.index_in_array)"
+ },
+ "scipy/U/1502": {
+  "context": "def Compute_transmitted_probability(density_array, x_array, x_right):\n    mask = x_array > x_right\n",
+  "lead": "    return scipy.integrate.",
+  "original": "    return scipy.integrate.simpson(density_array[mask], x=x_array[mask])"
+ },
+ "scipy/U/1506": {
+  "context": "    \n    # Calculate the total integral over the entire domain using Simpson's rule\n    r_values = np.linspace(0, r_max, 1000)\n    theta_values = np.linspace(0, 2 * np.pi, 1000)\n    R, Theta = np.meshgrid(r_values, theta_values)\n    F = integrand(R, Theta)\n    \n    # Perform the double integral using Simpson's rule",
+  "lead": "    total_signal = scipy.integrate.",
+  "original": "    total_signal = scipy.integrate.simpson(scipy.integrate.simpson(F, theta_values, axis=0), r_values)"
+ },
+ "scipy/U/1584": {
+  "context": "    :param rsr:\n    :return:\n    \"\"\"\n    eff_bw_array = np.zeros(rsr.shape[1])\n    eff_wl_array = eff_bw_array.copy()\n    max_wl_array = eff_wl_array.copy()\n\n    for band in range(rsr.shape[1]):",
+  "lead": "        eff_bw_array[band] = scipy.integrate.",
+  "original": "        eff_bw_array[band] = scipy.integrate.simpson(rsr[:, band], x=wavelength)"
+ },
+ "scipy/U/1498": {
+  "context": "    y = df_range[df.columns[1]].to_numpy()\n    \n    min_y = y.min()\n    if min_as_baseline and (baseline == 0 or baseline > min_y):\n        baseline = min_y\n\n    y = y - baseline\n",
+  "lead": "    area = scipy.integrate.",
+  "original": "    area = scipy.integrate.simpson(y, x=x)"
+ },
+ "scipy/U/1516": {
+  "context": "            pio.write_html(fig, file=folder + \"BS_\" + title + \"_Spectra.html\", auto_open=True)\n        elif mode == \"inline\":\n            plotly.offline.iplot(fig)\n\n\n    if peaks:\n        IAF = ffreqs[fpower.argmax(axis=1)]\n        modules = [fpower[spectrum, fpower.argmax(axis=1)[spectrum]] for spectrum in range(len(fpower))]",
+  "lead": "        band_modules = [scipy.integrate.",
+  "original": "        band_modules = [scipy.integrate.simpson(fpower[spectrum, (IAF[spectrum] - 2 < ffreqs) & (ffreqs < IAF[spectrum] + 2)]) for spectrum in range(len(fpower))]  # Alpha band integral"
+ },
+ "scipy/U/1111": {
+  "context": "    def integrate_profile_y(self):\n        \"\"\"\n        Integrate profile_y values using scipy.integrate.simpson() function.\n        \"\"\"",
+  "lead": "        self.profile_integ = integrate.",
+  "original": "        self.profile_integ = integrate.simpson("
+ },
+ "scipy/U/1579": {
+  "context": "\n        if delta_check == 0:\n            val_list[i] = (\n                param[varied_parameter_ind],  # E value\n                v0,  # Equilibrium value\n                np.max(point[i].profile[0]),  # Max Amplitude\n                np.min(point[i].profile[0]),  # Min Amplitude\n                point[i].period,  # Period",
+  "lead": "                np.sqrt(point[i].period * scipy.integrate.",
+  "original": "                np.sqrt(point[i].period * scipy.integrate.simpson((point[i].profile[0] - np.mean(point[i].profile[0]))**2, x=point[i].mesh)),  # L2 Norm"
+ },
+ "scipy/U/1246": {
+  "context": "\n    elastic_registration.fit_transform(fdata1)\n\n    warping_deriv = elastic_registration.warping_.derivative()\n    derivative_warping = warping_deriv(eval_points_normalized)[0, ..., 0]\n\n    derivative_warping = np.sqrt(derivative_warping, out=derivative_warping)\n",
+  "lead": "    d = scipy.integrate.",
+  "original": "    d = scipy.integrate.simpson(derivative_warping, x=eval_points_normalized)"
+ },
+ "scipy/U/1603": {
+  "context": "        # DU = 384400000.0000000\n        # TU = 2.360584684800000E+06/(2*np.pi)\n\n        # Below is one method to calculate dV\n        Thrust_Mag = (np.array([[np.sqrt(TrajI[i,7]**2 + TrajI[i,8]**2 + TrajI[i,9]**2)] for i in range(max(np.shape(TrajI)))])) # in DU/TU**2\n        # dV = sum(np.array([[(Thrust_Mag[i]+Thrust_Mag[i-1])/2*(TrajI[i,6]-TrajI[i-1,6])] for i in range(1,max(np.shape(TrajI)))])) # in DU/TU\n        # dV = dV*DU/TU\n        # Here, I use Simpson's rule to approximate the integral over time (agrees to exact to <0.1% on all cases thus far)",
+  "lead": "        dV = scipy.integrate.",
+  "original": "        dV = scipy.integrate.simpson(Thrust_Mag, x=np.reshape(TrajI[:,6],(len(Thrust_Mag),1)), axis=0)[-1] # DU/TU *"
+ },
+ "scipy/U/1446": {
+  "context": "def rsam_wideband_energy_ratio(arr_rsam, arr_wideband, axis=-1):",
+  "lead": "    energy_rsam_band = scipy.integrate.",
+  "original": "    energy_rsam_band = scipy.integrate.simpson(arr_rsam**2, axis=axis)"
+ },
+ "scipy/U/1576": {
+  "context": "        P_linear = self.Pk_array[zeta]\n        rk = np.outer(rad, k)\n        rest = P_linear * k ** 3\n        w = self.W(rk)\n        dw = self.dw_dlnkr(rk)\n        inte = w * dw * rest\n        lnk = np.log(k)\n        s = self.sigma(rad, red, zeta)",
+  "lead": "        return scipy.integrate.",
+  "original": "        return scipy.integrate.simpson(inte, x=lnk, axis=-1) / ("
+ },
+ "scipy/U/1698": {
+  "context": "        sinfac = math.sin(2*math.pi*freq*timeLim[i])\n        cosfac = math.cos(2*math.pi*freq*timeLim[i])\n        int1[i] = sinfac*(I[i] - Iinf)\n        int2[i] = cosfac*(I[i] - Iinf)\t\n        int3[i] = sinfac*(I[i] + errI[i] - Iinf - errI[-1])\n        int4[i] = cosfac*(I[i] + errI[i] - Iinf - errI[-1])\t\n\n    #now compute the conductance and capacitance:",
+  "lead": "    cond = (Iinf - I[0] + 2*math.pi*freq*scipy.integrate.",
+  "original": "    cond = (Iinf - I[0] + 2*math.pi*freq*scipy.integrate.trapezoid(int1, timeLim))/VStep"
+ },
+ "scipy/U/1700": {
+  "context": "        sinfac = math.sin(2*math.pi*freq*timeLim[i])\n        cosfac = math.cos(2*math.pi*freq*timeLim[i])\n        int1[i] = sinfac*(I[i] - Iinf)\n        int2[i] = cosfac*(I[i] - Iinf)\t\n        int3[i] = sinfac*(I[i] + errI[i] - Iinf - errI[imax])\n        int4[i] = cosfac*(I[i] + errI[i] - Iinf - errI[imax])\t\n\n    #now compute the conductance and capacitance:",
+  "lead": "    cond = (Iinf - I[0] + 2*math.pi*freq*scipy.integrate.",
+  "original": "    cond = (Iinf - I[0] + 2*math.pi*freq*scipy.integrate.trapezoid(int1, timeLim))"
+ },
+ "scipy/U/1663": {
+  "context": "        specvol_est = gsw.density.specvol(absolute_salinity,T_Cr,levels) - specvol_standard\n\n    if ecco_stationary:\n        return specvol_est\n\n    # integrate\n    if integration_mode == 'trapezoidal':\n        levels = numpy.array([10000*x for x in levels]) # must integrate in Pa",
+  "lead": "        steric_hgt_anom_est = scipy.integrate.",
+  "original": "        steric_hgt_anom_est = scipy.integrate.trapezoid(specvol_est/g, x=levels)"
+ },
+ "scipy/U/1258": {
+  "context": "cb = scipy.special.cbrt([27, 64])\nassert((cb == numpy.array([3., 4.])).all())\n\ncom = scipy.special.comb(5, 2, exact = False, repetition=True)\nassert(com == 15.0)\n",
+  "lead": "t = scipy.integrate.",
+  "original": "t = scipy.integrate.trapezoid([5,8,10])"
+ },
+ "scipy/U/1163": {
+  "context": "            idx == pytest.approx(25, abs=2)\n            for idx in np.unravel_index(joint.argmax(), joint.shape)\n        ]\n    )\n\n    # Assert the marginal distribution of each dimension is normalized\n    marginal_x = ops.marginal_from_joint(joint, parameter=\"x\")\n    marginal_y = ops.marginal_from_joint(joint, parameter=\"y\")",
+  "lead": "    assert scipy.integrate.",
+  "original": "    assert scipy.integrate.trapezoid(marginal_x[\"y\"], marginal_x[\"x\"]) == pytest.approx("
+ },
+ "scipy/U/1671": {
+  "context": "                dmo_match_mass = dmo_mass.value[match_dmo_hydro != -1]\n                hydro_match_mass = hydro_mass.value[match_dmo_hydro][match_dmo_hydro != -1]\n                \n                # Ratio\n                ratio = numpy.divide(hydro_match_mass, dmo_match_mass, out=numpy.zeros_like(dmo_match_mass), where=dmo_match_mass != 0)\n                \n                histogram, mass_edge, ratio_edge = numpy.histogram2d(dmo_match_mass, ratio, bins=[mass_edge, ratio_edge], density=False)\n                ",
+  "lead": "                prior = scipy.integrate.",
+  "original": "                prior = scipy.integrate.trapezoid(x = ratio_grid, y = numpy.nan_to_num(histogram, nan=0.0), axis=1)"
+ },
+ "scipy/U/1682": {
+  "context": "        if isinstance(self.alpha_e1[-1], float):\n            for nn in range(self.Nv_e1 + 1):\n                for mm in range(self.Nv_e2):\n                    if (mm % 2 == 0) and (nn % 2 == 1) and self.v_a == -self.v_b:\n                        self.J_int[nn, mm] = 0\n                    elif (mm % 2 == 1) and (nn % 2 == 0) and self.v_a == -self.v_b:\n                        self.J_int[nn, mm] = 0\n                    else:",
+  "lead": "                        self.J_int[nn, mm] = scipy.integrate.",
+  "original": "                        self.J_int[nn, mm] = scipy.integrate.trapezoid("
+ },
+ "scipy/U/1264": {
+  "context": "    Parameters\n    ----------\n    generic_motor : rocketpy.GenericMotor\n        The GenericMotor object to be used in the tests.\n    \"\"\"\n    expected_thrust = np.array(\n        [(t, thrust_source(t)) for t in np.linspace(*BURN_TIME, 50)]\n    )",
+  "lead": "    expected_total_impulse = scipy.integrate.",
+  "original": "    expected_total_impulse = scipy.integrate.trapezoid("
+ },
+ "scipy/U/1175": {
+  "context": "\n        # for every sound in the SoundPack\n        for sound in self.sounds:\n\n            integral = []\n            # for every frequency bin in the sound\n            for f_bin in bin_strings:\n                log_envelope, log_time = sound.bins[f_bin].normalize().log_envelope()",
+  "lead": "                integral.append(scipy.integrate.",
+  "original": "                integral.append(scipy.integrate.trapezoid(log_envelope, log_time))"
+ },
+ "scipy/U/1170": {
+  "context": "    def test_norm(self) -> None:\n        \"\"\"\n        Tests whether distribution function is normalized, and integrates to 1.\n        \"\"\"\n        # setting up integration from 0 to 10*vTh\n        xData1D = np.arange(0, 10.01, 0.01) * self.vTh\n        yData1D = Maxwellian_speed_1D(v=xData1D, T=self.T, particle=self.particle)\n        # integrating, this should be close to 1",
+  "lead": "        integ = spint.",
+  "original": "        integ = spint.trapezoid(y=yData1D, x=xData1D)"
+ },
+ "scipy/U/1623": {
+  "context": "    Returns:\n    total_heat : np.ndarray\n        Total heat content at each time step.\n    \"\"\"\n    Nx, Nt = U.shape\n    x = np.linspace(0, L, Nx)    \n    total_heat = np.zeros(Nt)\n    for i in range(Nt):",
+  "lead": "        total_heat[i] = scipy.integrate.",
+  "original": "        total_heat[i] = scipy.integrate.trapezoid(U[:, i], x)"
+ },
+ "scipy/U/1624": {
+  "context": "    \n    # Create spatial grid\n    x = np.linspace(0, L, Nx)\n    \n    # Generate Gaussian-like distribution\n    u_unnormalized = np.exp(-np.abs(x - center * L)**shape / (2 * width**shape))\n    \n    # Calculate current integral using trapezoidal rule",
+  "lead": "    current_integral = scipy.integrate.",
+  "original": "    current_integral = scipy.integrate.trapezoid(u_unnormalized, x)"
+ },
+ "scipy/U/1168": {
+  "context": "        # Init output arrays\n        shape = list(values.shape[1:])\n        shape.insert(0, values.shape[0] - 1)\n        values_int = np.zeros(shape, dtype=values.dtype)\n        ax_int = np.zeros(shape[0])\n\n        # Trapezoidal integration on each segment and calculate position of each segment middle\n        for ii in range(shape[0]):",
+  "lead": "            values_int[ii, ...] = scp_int.",
+  "original": "            values_int[ii, ...] = scp_int.trapezoid("
+ },
+ "scipy/U/1184": {
+  "context": "    sigma2_nu = sigma2_nu[None, :]\n    rminR2 = r**2 - R**2\n    beta = beta[None, :]\n\n    with np.errstate(divide='ignore', invalid='ignore'):\n        inte = (1 - beta * R**2 / r**2) * sigma2_nu * r\n        inte = np.where(rminR2 > 0,  inte / np.sqrt(rminR2), 0)\n",
+  "lead": "    sigma2p_Sigma = 2 * integrate.",
+  "original": "    sigma2p_Sigma = 2 * integrate.trapezoid(inte, axis=1, dx=dr)"
+ },
+ "scipy/U/1843": {
+  "context": "    a_conv = []\n    adash_conv = []\n    alpha_conv = []\n    for it in range(imax):\n        prev_a = a; prev_a_dash = a_dash\n         \n        phi = np.arctan2(R/(r*J) * (1 - a * F) / (1 + a_dash), 1)\n        alpha = (phi - np.pi/2 + twist)",
+  "lead": "        Cl = interp.",
+  "original": "        Cl = interp.bisplev(np.array([Re]),np.array([alpha])* 180 / np.pi,Cl_tck)"
+ },
+ "scipy/U/1708": {
+  "context": "for i in range(len(lat)):\n    temp, Geoy[i] = Base(0, lat[i])\n    \n\n##population density interpolation\nTract_pop[-4] = Tract_pop[-5]\nTract_density2 = Tract_pop/(Tract_area*1.6**2) #Since Tractdensity equals 0 at that location\ntck = scipy.interpolate.bisplrep(Tractx, Tracty, np.log(Tract_density2), s = 110)",
+  "lead": "density_new = np.exp(scipy.interpolate.",
+  "original": "density_new = np.exp(scipy.interpolate.bisplev(Geox, Geoy, tck))"
+ },
+ "scipy/U/836": {
+  "context": "    yknots, xknots = etc\n\n    tck = spi.bisplrep(xknots.flatten(), yknots.flatten(), ipparams, kx=3, ky=3)\n    #print(tck)\n    #tck = [yknots, xknots, ipparams, 3, 3]\n    #func = spi.interp2d(xknots, yknots, ipparams, kind='cubic'\n    output = np.ones(y.size)\n    for i in range(y.size):",
+  "lead": "        output[i] = spi.",
+  "original": "        output[i] = spi.bisplev(x[i], y[i], tck, dx=0, dy=0)"
+ },
+ "scipy/U/1787": {
+  "context": "    theta_data = np.arcsin(pts[:, 0]/np.sin(phi_data))\n    pts_angle = np.concatenate(\n        (theta_data.reshape(-1, 1), phi_data.reshape(-1, 1)), axis=1)\n    phi_grid = phi_data.reshape(8, 8)\n    theta_grid = theta_data.reshape(8, 8)\n    f_grid = f.reshape(8, 8)\n    f_grid = (f_grid - vmin)/(vmax - vmin)\n    tck = interpolate.bisplrep(theta_grid, phi_grid, f_grid)",
+  "lead": "    fnew = interpolate.",
+  "original": "    fnew = interpolate.bisplev(theta[:, 0], phi[0, :], tck)"
+ },
+ "scipy/U/1842": {
+  "context": "    adash_conv = []\n    alpha_conv = []\n\n    for it in range(imax):\n        prev_a = a; prev_a_dash = a_dash\n        phi = np.arctan2(R/(r*J) * (1 - a * F) / (1 + a_dash), 1)\n        alpha = (phi - np.pi/2 + twist)\n",
+  "lead": "        Cl = interp.",
+  "original": "        Cl = interp.bisplev(np.array([Re]),np.array([alpha])* 180/np.pi,Cl_tck)"
+ },
+ "scipy/U/941": {
+  "context": "    for j in range(l+1):\n        # iterate through rows\n        for i in range(past):\n            Z_0_pm1_l[i*(m+r):i*(m+r)+m,j]=U[:,i+j]\n            Z_0_pm1_l[i*(m+r)+m:i*(m+r)+m+r,j]=Y[:,i+j]\n        Y_p_p_l[:,j]=Y[:,j+past]\n        # numpy.linalg.lstsq\n        #M_pm1=scipy.linalg.lstsq(Z_0_pm1_l.T,Y_p_p_l.T)",
+  "lead": "        M_pm1=np.matmul(Y_p_p_l,linalg.",
+  "original": "        M_pm1=np.matmul(Y_p_p_l,linalg.pinv(Z_0_pm1_l))"
+ },
+ "scipy/U/931": {
+  "context": "        S = _np.einsum('ijk,ljk->ilk', Z, Z) # sigma \\cdot sigma^T\n        for i in range(n):\n            dPsiY[i, :] += 0.5*_np.sum( ddPsiX[i, :, :, :] * S, axis=(0,1) )\n    \n    C_0 = PsiX @ PsiX.T\n    C_1 = PsiX @ dPsiY.T\n    if operator == 'P': C_1 = C_1.T\n",
+  "lead": "    A = _sp.linalg.",
+  "original": "    A = _sp.linalg.pinv(C_0) @ C_1"
+ },
+ "scipy/U/913": {
+  "context": "    Y = A X + B\n\n    \"\"\"\n    #X = np.array([[0,0,0],[0,0,-0.25],[0,0,0.25],[0.0625,0,0],[0,0.0625,0],[0.0625,0,0.25]]).T\n    X = np.array([[0, 0, 0], [0, 0, -l / 2], [0, 0, l / 2],\n                  [r, 0, 0], [0, r, 0], [r, 0, l / 2]]).T\n    B = Y[:, 0][:, np.newaxis]\n    Yc = Y - B",
+  "lead": "    pX = la.",
+  "original": "    pX = la.pinv(X)"
+ },
+ "scipy/U/933": {
+  "context": "    Sparse indentification of nonlinear dynamics for the data given by X and Y.\n\n    :param psi:        set of basis functions, see d3s.observables\n    :param eps:        cutoff threshold\n    :param iterations: number of sparsification steps\n    :return:           coefficient matrix Xi\n    '''\n    PsiX = psi(X)",
+  "lead": "    Xi = Y @ _sp.linalg.",
+  "original": "    Xi = Y @ _sp.linalg.pinv(PsiX) # least-squares initial guess"
+ },
+ "scipy/U/864": {
+  "context": "def savitzky_golay_filter(X, order, degree):\n    # Calculate vandermonde matrix.\n    rng = np.arange(-order, order + 1, dtype='float64')\n    s = np.vander(rng)[:, ::-1]\n    S = s[:, :degree + 1]\n    r, = scipy.linalg.qr(S, mode='r')[:degree + 1]",
+  "lead": "    inv_r = scipy.linalg.",
+  "original": "    inv_r = scipy.linalg.pinv(r)"
+ },
+ "scipy/U/943": {
+  "context": "\n    Returns\n    -------\n    se : numpy.ndarray (dtype=numpy.complex)\n        Self-energy\n    \"\"\"\n\n    for _ in range(num_iter):",
+  "lead": "        se = h_r.dot(linalg.",
+  "original": "        se = h_r.dot(linalg.pinv(E * np.identity(h_0.shape[0]) - h_0 - se)).dot(h_l)"
+ },
+ "scipy/U/1290": {
+  "context": "    we compare Graph-Net's performance\n    with the analytical solution for Tikhonov Regularization.\n    \"\"\"\n    X, y, w, mask, mask_, X_ = _make_data()\n\n    # XXX A small dataset here (this test is very lengthy)\n    G = get_gradient_matrix(w.size, mask)\n    optimal_model = np.dot(",
+  "lead": "        sp.linalg.",
+  "original": "        sp.linalg.pinv(np.dot(X.T, X) + y.size * np.dot(G.T, G)),"
+ },
+ "scipy/U/874": {
+  "context": "        vertices_indices = []   # Indices of vertices\n        for i in range(N_simplex):\n            unit_vector = unit_vectors[i]\n\n            # If there are more than two vertices: project along the normal direction\n            if i >= 2:\n                A = (np.array(vertices[1:]) - np.array(vertices[0])).T\n                # unit_vector_projected = A.dot(np.linalg.inv(A.T.dot(A))).dot(A.T).dot(unit_vector)",
+  "lead": "                unit_vector_projected = A.dot(scipy.linalg.",
+  "original": "                unit_vector_projected = A.dot(scipy.linalg.pinv(A)).dot(unit_vector)"
+ },
+ "scipy/U/882": {
+  "context": "\n    ifg = np.zeros(y.shape, np.float32)\n    if smoothing_facor > 0:\n        ifg = np.concatenate([y, ifg], dtype=np.float32).flatten()\n        G = np.concatenate([R, Alpha], dtype=np.float32)\n    else:\n        ifg[:] = y[:]\n    W = np.eye((ifg.shape[0]), dtype=np.float32)",
+  "lead": "    inv_Q = linalg.",
+  "original": "    inv_Q = linalg.pinv(np.linalg.multi_dot([G.T, W, G])).astype(np.float32)"
+ },
+ "scipy/U/883": {
+  "context": "    '''\n    P, N = X.shape\n    w = np.zeros((P + 1, 1))\n    # YOUR CODE HERE\n    # begin answer\n    X = np.concatenate((np.ones((1, N)), X), axis = 0)\n    regular = np.identity(P + 1)\n    regular[0][0] = 0",
+  "lead": "    w = np.matmul(np.matmul(scipy.linalg.",
+  "original": "    w = np.matmul(np.matmul(scipy.linalg.pinv(np.matmul(X, X.T) + lmbda * regular), X), y.T)"
+ },
+ "scipy/U/922": {
+  "context": "        :return: dict, a dictionary that records the Gram matrix transformed gate set\n        \"\"\"\n        # Load the experimentally accessible gate set and the Gram matrix\n        gateset_exp = deepcopy(self._gateset_exp)\n        g = gateset_exp[GateSet.NULL_GATE_NAME]\n\n        gateset_gram: Dict[str, np.ndarray] = dict()\n        # Construct the Gram matrix transformed quantum state and measurement",
+  "lead": "        gateset_gram.update({\"rho\": la.",
+  "original": "        gateset_gram.update({\"rho\": la.pinv(g) @ gateset_exp[\"rho\"]})"
+ },
+ "scipy/U/872": {
+  "context": "def pinv(x):\n    #return np.linalg.pinv(x, max(x.shape) * np.spacing(np.linalg.norm(x)))\n    #return scipy.linalg.pinv(x, max(x.shape) * np.spacing(np.linalg.norm(x)))",
+  "lead": "    return scipy.linalg.",
+  "original": "    return scipy.linalg.pinv(x, 1e-6)"
+ },
+ "scipy/U/938": {
+  "context": "    def _predict(cls, model, xs_2d):\n        pop_mu = model['mu'].astype(float)\n        pop_cov = model['cov'].astype(float)\n        feats = xs_2d\n        sample_mu = np.mean(feats, axis=0)\n        sample_cov = np.cov(feats.T)\n        X = sample_mu - pop_mu\n        covmat = ((pop_cov+sample_cov)/2.0)",
+  "lead": "        pinvmat = scipy.linalg.",
+  "original": "        pinvmat = scipy.linalg.pinv(covmat)"
+ },
+ "scipy/U/944": {
+  "context": "def ens_update0(ens, obs_ens, observations, perturbs, obs_err_cov):\n    \"\"\"Compute the ensemble analysis (conditioning/Bayes) update.\"\"\"\n    X, _        = center(ens)\n    Y, _        = center(obs_ens)\n    perturbs, _ = center(perturbs, rescale=True)\n    obs_cov     = obs_err_cov*(len(Y)-1) + Y.T@Y\n    obs_pert    = perturbs @ sqrt(obs_err_cov)  # TODO: sqrtm if R non-diag\n    innovations = observations - (obs_ens + obs_pert)",
+  "lead": "    KG          = sla.",
+  "original": "    KG          = sla.pinv(obs_cov) @ Y.T @ X"
+ },
+ "scipy/U/855": {
+  "context": "            corrected_output = np.clip(corrected_output, self.y_lim[0], self.y_lim[1]) \n            self.Y = np.concatenate((self.Y, corrected_output), axis=0)\n            self.update_K_inv(x)\n            self.X = np.concatenate((self.X, x), axis=0)\n        else:\n            # known region - correct existing data\n            corrected_output = np.array(epsilon_mu).reshape(1, -1)\n            k_star_ = self.kernel_(self.X, x)",
+  "lead": "            A_inv_ = np.clip(scipy.linalg.",
+  "original": "            A_inv_ = np.clip(scipy.linalg.pinv(np.matmul(np.transpose(k_star_), self.K_inv)), -1, 1)"
+ },
+ "scipy/U/69": {
+  "context": "    k : int\n\n    Returns\n    -------\n    int\n         Binomial coefficient.\n    \"\"\"\n",
+  "lead": "    return sc_sp.",
+  "original": "    return sc_sp.comb(n, k, exact=True, repetition=False)"
+ },
+ "scipy/U/149": {
+  "context": "        assert nb_lags > 0\n\n        self.nb_states = nb_states\n        self.obs_dim = obs_dim\n        self.act_dim = act_dim\n        self.nb_lags = nb_lags\n\n        self.degree = degree",
+  "lead": "        self.feat_dim = int(sc.special.",
+  "original": "        self.feat_dim = int(sc.special.comb(self.degree + self.obs_dim, self.degree)) - 1"
+ },
+ "scipy/U/4": {
+  "context": "    def _munp(self, n, c):\n        k = np.arange(0, n+1)\n        vals = 1.0/c**n * np.sum(",
+  "lead": "            sc.",
+  "original": "            sc.comb(n, k) * (-1)**k * sc.gamma(c*k + 1),"
+ },
+ "scipy/U/41": {
+  "context": "            z_ = torch.ones(num_samples, M)\n            z_[1::2] = torch.zeros(num_samples // 2, M)  # case k = 0\n            i = 2\n            k = 1\n            P = num_samples * 9 / 10\n            while i < P and k <= min(args_K, M - 1):\n\n                # All coalitions of order k can be sampled",
+  "lead": "                if i + 2 * scipy.special.",
+  "original": "                if i + 2 * scipy.special.comb(M, k) <= P:"
+ },
+ "scipy/U/63": {
+  "context": "    epsilon: The privacy parameter epsilon.\n    number_candidates: The number of candidates to be sampled.\n\n  Returns:\n    z: The candidate sampled at the decoder.\n  \"\"\"\n  d = int(np.ceil(k / (np.exp(epsilon) + 1)))\n  c1 = np.exp(epsilon) / (",
+  "lead": "      sc.",
+  "original": "      sc.comb(k - 1, d - 1) * np.exp(epsilon) + sc.comb(k - 1, d))"
+ },
+ "scipy/U/37": {
+  "context": "    if n_cells > n_cells_max:\n        cells_choice = np.random.choice(n_cells, n_cells_max, replace=False)\n        n_cells = n_cells_max\n    else:\n        cells_choice = np.arange(n_cells)\n    \n    for k in K:\n        for dist in dists:",
+  "lead": "            d = np.zeros(int(scipy.special.",
+  "original": "            d = np.zeros(int(scipy.special.comb(n_cells, 2)))"
+ },
+ "scipy/U/204": {
+  "context": "\n    :References:\n\n    1. Traag, V. A., Aldecoa, R., & Delvenne, J. C. (2015). `Detecting communities using asymptotical surprise. <https://link.aps.org/doi/10.1103/PhysRevE.92.022816/>`_ Physical Review E, 92(2), 022816.\n    \"\"\"\n    graph = convert_graph_formats(graph, nx.Graph)\n    m = graph.number_of_edges()\n",
+  "lead": "    binom = scipy.special.",
+  "original": "    binom = scipy.special.comb(m, 2, exact=True)"
+ },
+ "scipy/U/87": {
+  "context": "    -------\n    lpf : kontrol.TransferFunction\n        The low-pass filter\n    hpf : kontrol.TransferFunction\n        The high-pass filter\n    \"\"\"\n    nl = order_low_pass\n    nh = order_high_pass",
+  "lead": "    den = (scipy.special.",
+  "original": "    den = (scipy.special.comb(nl+nh-1, np.arange(0, nl+nh))"
+ },
+ "scipy/U/27": {
+  "context": "def combins(n, k, m):\n    s = []\n    for i in range(1, n + 1):",
+  "lead": "        c = scipy.special.",
+  "original": "        c = scipy.special.comb(n - i, k)"
+ },
+ "scipy/U/80": {
+  "context": "def compute_rep(args):\n    \"\"\"\n    Compute path representation as function of k\n    \"\"\"\n    rep_ar = np.zeros((args.depth,))\n    alpha = args.alpha\n    for i, k in enumerate(range(args.depth)):",
+  "lead": "        m_choose_k = scipy.special.",
+  "original": "        m_choose_k = scipy.special.comb(args.depth, k)"
+ },
+ "scipy/U/177": {
+  "context": "\n    plt.axes([0.12, 0.32, 0.85, 0.63], frameon=True)\n    plt.rc('pdf', fonttype=42)  # IMPORTANT to get rid of Type 3\n\n    colors, linestyles = get_colorful_styles()\n    f, ax1 = plt.subplots()\n\n    def hypergeom_calc(x, frac, total):",
+  "lead": "        top = scipy.special.",
+  "original": "        top = scipy.special.comb(total - int(total * frac), x)"
+ },
+ "scipy/U/125": {
+  "context": "def smoothstep(x, NN=1, xmin=0., xmax=1.):\n    N = math.ceil(NN)\n    x = np.clip((x - xmin) / (xmax - xmin), 0, 1)\n    result = 0\n    for n in range(0, N+1):",
+  "lead": "         result += scipy.special.",
+  "original": "         result += scipy.special.comb(N+n, n) * scipy.special.comb(2*N+1, N-n) * (-x)**n"
+ },
+ "scipy/U/56": {
+  "context": "    if nmom <= 0 or nmom > 5:\n        raise ValueError(\"Invalid number of sample L-moments\")\n\n    if n < nmom:\n        raise ValueError(\"Insufficient length of data for specified nmoments\")\n\n    # First L-moment\n",
+  "lead": "    l1 = np.sum(x) / scipy.special.",
+  "original": "    l1 = np.sum(x) / scipy.special.comb(n, 1, exact=True)"
+ },
+ "scipy/U/77": {
+  "context": "    der= p_de + p_dc\n    anc= p_ae + p_ac\n\n    total=der+anc\n\n    prob_ar= der / total\n\n",
+  "lead": "    idDiff=scp.",
+  "original": "    idDiff=scp.comb(der,1) * scp.comb(anc,1)/ scp.comb(total, 2)"
+ },
+ "scipy/U/1220": {
+  "context": "    def raccoon(\n        self,\n    ) -> SpatialData:\n        \"\"\"Raccoon dataset.\"\"\"\n        import scipy.datasets\n        from skimage.segmentation import slic\n",
+  "lead": "        im_data = scipy.datasets.",
+  "original": "        im_data = scipy.datasets.face()"
+ },
+ "scipy/U/1847": {
+  "context": "def test_inverse_wp():\n    \"\"\"Packet test for forward transfrom check with inverse transfrom.\"\"\"",
+  "lead": "    face = th.Tensor(scipy.datasets.",
+  "original": "    face = th.Tensor(scipy.datasets.face())"
+ },
+ "scipy/U/1189": {
+  "context": "def test_conv_2d(wavelet: str, level: int, size: tuple, mode: str, dtype: jnp.dtype):\n    \"\"\"Runs tests of the two-dimensional fwt code.\"\"\"\n    if dtype == jnp.float32:\n        atol = 1e-3\n    else:\n        atol = 1e-8\n\n    wavelet = pywt.Wavelet(wavelet)",
+  "lead": "    face = jnp.transpose(scipy.datasets.",
+  "original": "    face = jnp.transpose(scipy.datasets.face(), [2, 0, 1]).astype(dtype)"
+ },
+ "scipy/U/1193": {
+  "context": "def test_matrix_analysis_fwt_2d_haar(size: Tuple[int, int], level: int) -> None:\n    \"\"\"Test the fwt-2d matrix-haar transform, should be equal to the pywt.\"\"\"\n    face = np.mean(",
+  "lead": "        scipy.datasets.",
+  "original": "        scipy.datasets.face()[256 : (256 + size[0]), 256 : (256 + size[1])], -1"
+ },
+ "scipy/U/1302": {
+  "context": "def compress(image: Optional[np.ndarray] = None) -> np.ndarray:\n    if image is None:",
+  "lead": "        image = scipy.datasets.",
+  "original": "        image = scipy.datasets.face()"
+ },
+ "scipy/U/1194": {
+  "context": "def test_boundary_matrix_fwt_2d(\n    wavelet_str: str, size: Tuple[int, int], level: int, separable: bool\n) -> None:\n    \"\"\"Ensure the boundary matrix fwt is invertable.\"\"\"\n    face = np.mean(",
+  "lead": "        scipy.datasets.",
+  "original": "        scipy.datasets.face()[256 : (256 + size[0]), 256 : (256 + size[1])], -1"
+ },
+ "scipy/U/1186": {
+  "context": "\n        from tqdm import tqdm\n        import matplotlib.image as mpimg\n        from skimage.measure import block_reduce\n        from skimage.transform import resize\n\n\n        import scipy",
+  "lead": "        x = scipy.datasets.",
+  "original": "        x = scipy.datasets.face().transpose((2, 0, 1))[np.newaxis, 0:c, :, :]"
+ },
+ "scipy/U/1301": {
+  "context": "def main(\n    input_path: Annotated[str, typer.Argument()] = \"None\",\n    mse: float = typer.Option(None),\n):\n    try:\n        img = iio.imread(input_path)\n    except:\n        print(\"Invalid or no input path, here's a raccoon instead\")",
+  "lead": "        img = scipy.datasets.",
+  "original": "        img = scipy.datasets.face()"
+ },
+ "scipy/U/1297": {
+  "context": "dir_path = f\"{os.getcwd()}/plots\"\nif not os.path.exists(dir_path):\n    os.makedirs(dir_path)\n\nnp.random.seed(0)\n\ncmap = plt.colormaps[\"gray\"]\n",
+  "lead": "raccoon = scipy.datasets.",
+  "original": "raccoon = scipy.datasets.face(gray=True)"
+ },
+ "scipy/U/1198": {
+  "context": "plt.close(\"all\")\nnp.random.seed(0)\n\n###############################################################################\n# Let's start by creating a 2-dimensional input vector containing an image\n# from the ``scipy.datasets`` family and downsample it by a factor of 4 in\n# both directions.",
+  "lead": "x = datasets.",
+  "original": "x = datasets.face()[::2, ::2, 0].astype(np.float64)"
+ },
+ "scipy/U/1214": {
+  "context": "        import matplotlib.image as mpimg\n        from skimage.measure import block_reduce\n        from skimage.transform import resize\n\n        # x = mpimg.imread('../group/testimage.jpeg').transpose((2, 0, 1))[np.newaxis, 0:c, :, :]\n        import scipy\n\n        try:",
+  "lead": "            x = scipy.datasets.",
+  "original": "            x = scipy.datasets.face().transpose((2, 0, 1))[np.newaxis, 0:c, :, :]"
+ },
+ "scipy/U/1299": {
+  "context": "def run_script():\n    # create folder for example images\n    os.makedirs(\"example_images\", exist_ok=True)\n\n    # take example image and transform to gray-levels and desired size   ",
+  "lead": "    test = scipy.datasets.",
+  "original": "    test = scipy.datasets.face()"
+ },
+ "scipy/U/1854": {
+  "context": "def test_deterministic_behavior():\n    \"\"\"Test that all functions return identical data on multiple calls.\"\"\"\n    # Test ascent\n    ascent1 = scipy.datasets.ascent()\n    ascent2 = scipy.datasets.ascent()\n    assert np.array_equal(ascent1, ascent2), \"ascent() is not deterministic\"\n    \n    # Test face (color)",
+  "lead": "    face1 = scipy.datasets.",
+  "original": "    face1 = scipy.datasets.face(gray=False)"
+ },
+ "scipy/U/1852": {
+  "context": "def test_face_gray_parameter_integer_values(gray_value):\n    \"\"\"Test face() with arbitrary integer values for gray parameter.\"\"\"\n    # Should work without crashing and return consistent shape",
+  "lead": "    result = scipy.datasets.",
+  "original": "    result = scipy.datasets.face(gray=gray_value)"
+ },
+ "scipy/U/1850": {
+  "context": "def test_face_immutability():\n    \"\"\"Test that face() returns a copy, not a mutable reference.\"\"\"",
+  "lead": "    img1 = scipy.datasets.",
+  "original": "    img1 = scipy.datasets.face(gray=False)"
+ },
+ "scipy/U/1025": {
+  "context": "    def log_poisson(self, param, x, standardize=False):\n        with np.errstate(divide=\"ignore\"):",
+  "lead": "            ll = np.log(np.exp(-param) * param**x / scipy.special.",
+  "original": "            ll = np.log(np.exp(-param) * param**x / scipy.special.factorial(x))"
+ },
+ "scipy/U/1018": {
+  "context": "def spherical_harmonic_matrix(l,theta,phi):\n    #-- calculate legendre polynomials\n    nth = len(theta)\n    Pl = legendre(l,np.cos(theta)).transpose()\n    #-- calculate degree dependent factors C and F\n    m = np.arange(0,l+1)#-- spherical harmonic orders up to degree l\n    C = np.sqrt((2.0*l + 1.0)/(4.0*np.pi))",
+  "lead": "    F=np.sqrt(scipy.special.",
+  "original": "    F=np.sqrt(scipy.special.factorial(1+l-m-1)/scipy.special.factorial(1+l+m-1))"
+ },
+ "scipy/U/1012": {
+  "context": "    def test_factorialx_array_dimension(self, dim, dtype, exact):\n        n = np.array(5, dtype=dtype, ndmin=dim)\n        exp = {1: 120, 2: 15, 3: 10}",
+  "lead": "        assert_allclose(special.",
+  "original": "        assert_allclose(special.factorial(n, exact=exact),"
+ },
+ "scipy/U/995": {
+  "context": "        probability_measure = False\n\n        ab = hermite_recurrence(\n            degree+1, rho, probability=probability_measure)\n        x, w = np.polynomial.hermite.hermgauss(degree+1)\n\n        p = evaluate_orthonormal_polynomial_1d(x, degree, ab)\n        p_exact = np.asarray([1+0.*x, 2*x, 4.*x**2-2]).T/np.sqrt(",
+  "lead": "            sp.",
+  "original": "            sp.factorial(np.arange(degree+1))*np.sqrt(np.pi)*2**np.arange("
+ },
+ "scipy/U/1061": {
+  "context": "        Tensor: Legendre Polynomial of order n.\n    \"\"\"\n    if np.abs(m) > l:\n        raise ValueError(\"Error: Legendre polynomial must have -l<= m <= l\")\n    if l < 0:\n        raise ValueError(\"Error: Legendre polynomial must have l>=0\")\n    if m < 0:\n        m = -m",
+  "lead": "        neg_m = float(np.power(-1, m) * sp.special.",
+  "original": "        neg_m = float(np.power(-1, m) * sp.special.factorial(l - m) / sp.special.factorial(l + m))"
+ },
+ "scipy/U/985": {
+  "context": "    def test_mixed_nan_inputs(self):\n        x = np.array([np.nan, 1, 2, 3, np.nan])\n        with suppress_warnings() as sup:\n            sup.filter(DeprecationWarning, \"Using factorial\\\\(\\\\) with floats is deprecated\")",
+  "lead": "            result = special.",
+  "original": "            result = special.factorial(x, exact=True)"
+ },
+ "scipy/U/1047": {
+  "context": "\n        Returns:\n            :obj:`numpy.ndarray`: Taylor expansion coefficients.\n\n        \"\"\"\n        return np.asarray(\n            [\n                smi.derivative(self.beta, w0, dx=self.dw, n=n, order=2 * n + 1)",
+  "lead": "                / ssp.",
+  "original": "                / ssp.factorial(n)"
+ },
+ "scipy/U/1056": {
+  "context": "        self._pre_factor_sin = []\n        self._pre_factor_cos = []\n        self._powers_sin = []\n        self._powers_cos = []\n\n        for k in range(int(np.floor(n / 2)) + 1):\n            if 2 * k < n + 1:\n                fac_sin = float(sp.special.factorial(n + 2 * k) / np.power(2, 2 * k) / sp.special.factorial(",
+  "lead": "                    2 * k) / sp.special.",
+  "original": "                    2 * k) / sp.special.factorial(n - 2 * k) * np.power(-1, k))"
+ },
+ "scipy/U/1057": {
+  "context": "        n (int): Positive integer for :math:`n` in :math:`P_n(x)`.\n\n    Returns:\n        Tensor: Legendre Polynomial of order :math:`n`.\n    \"\"\"\n    out_sum = ops.zeros_like(x)\n    prefactors = [\n        float((-1) ** k * sp.special.factorial(2 * n - 2 * k) / sp.special.factorial(n - k) / sp.special.factorial(",
+  "lead": "            n - 2 * k) / sp.special.",
+  "original": "            n - 2 * k) / sp.special.factorial(k) / 2 ** n) for k in range(0, int(np.floor(n / 2)) + 1)]"
+ },
+ "scipy/U/1015": {
+  "context": "def jl_smx(l,x,d):\n    '''\n    Spherical Bessel function of the first kind and derivatives,\n    small argument (x<<1) only, 0 <= d <= 3\n    '''",
+  "lead": "    c1 =  (2**l)*scsp.",
+  "original": "    c1 =  (2**l)*scsp.factorial(l)/scsp.factorial(2*l+1)"
+ },
+ "scipy/U/990": {
+  "context": "def delta_methfessel_paxton(x: NDArray, n: int) -> NDArray:\n    \"\"\"\n    D_n (x) = exp -x^2 * sum_i=0^n A_i H_2i(x)\n    where H is a Hermite polynomial and\n    A_i = (-1)^i / ( i! 4^i sqrt(pi) ).\n    \"\"\"\n    ii = np.arange(0, n + 1)",
+  "lead": "    A = (-1) ** ii / (scipy.special.",
+  "original": "    A = (-1) ** ii / (scipy.special.factorial(ii) * 4**ii * np.sqrt(np.pi))"
+ },
+ "scipy/U/1876": {
+  "context": "    def test_factorialx_scalar_return_type(self, exact, extend):\n        kw = {\"exact\": exact, \"extend\": extend}\n        assert np.isscalar(special.factorial(1, **kw))",
+  "lead": "        assert np.isscalar(special.",
+  "original": "        assert np.isscalar(special.factorial2(1, **kw))"
+ },
+ "scipy/U/1155": {
+  "context": "    # print('using double precision and exact factorial2')\n    fact_type = np.int\n    print('using exact factorial2')\n\n    sn = np.arange(L0+1, dtype=dtype)\n    sign = -1.0 * np.ones(sn[3::2].shape[0]).astype(dtype)\n    sign[1::2] = 1.0\n    # factorials",
+  "lead": "    nf = np.array([scipy.special.",
+  "original": "    nf = np.array([scipy.special.factorial2(f, exact=True)"
+ },
+ "scipy/U/1886": {
+  "context": "        kw = {\"exact\": exact, \"extend\": extend}\n        # np.array(x, ndim=0) will not be 0-dim. unless x is too\n        content = content if (dim > 0 or len(content) != 1) else content[0]\n        n = np.array(content, ndmin=dim, dtype=dtype)\n\n        result = None\n        if extend == \"complex\" and exact:\n            with pytest.raises(ValueError, match=\"Incompatible options:.*\"):",
+  "lead": "                special.",
+  "original": "                special.factorial2(n, **kw)"
+ },
+ "scipy/U/1879": {
+  "context": "        exp_2 = {-1.1:  1.0725776858167496309,\n                 -2.2: -3.9777171783768419874,\n                 -3.3: -0.99588841846200555977}\n        exp_k = {-1.1:  0.73565345382163025659,\n                 -2.2:  1.1749163167190809498,\n                 -3.3: -2.4780584257450583713}\n        rtol = 3e-15\n        assert_allclose(special.factorial(n, **kw), exp_1[n], rtol=rtol)",
+  "lead": "        assert_allclose(special.",
+  "original": "        assert_allclose(special.factorial2(n, **kw), exp_2[n], rtol=rtol)"
+ },
+ "scipy/U/1156": {
+  "context": "def estimate_g_cutoff(precision: float, coeffs: torch.Tensor, alphas: torch.Tensor) -> float:\n    # g-point cut off estimation based on cubic lattice\n    # based on _estimate_ke_cutoff from pyscf\n    # https://github.com/pyscf/pyscf/blob/c9aa2be600d75a97410c3203abf35046af8ca615/pyscf/pbc/gto/cell.py#L498\n\n    langmom = 1\n    log_k0 = 3 + torch.log(alphas) / 2",
+  "lead": "    l2fac2 = scipy.special.",
+  "original": "    l2fac2 = scipy.special.factorial2(langmom * 2 + 1)"
+ },
+ "scipy/U/1147": {
+  "context": "    def test_factorial2_int_reference(self, n):\n        # Compare all with correct value\n\n        # Cannot use np.product due to overflow\n        correct = functools.reduce(operator.mul, list(range(n, 0, -2)), 1)\n",
+  "lead": "        assert_array_equal(correct, special.",
+  "original": "        assert_array_equal(correct, special.factorial2(n, True))"
+ },
+ "scipy/U/1880": {
+  "context": "        kw = {\"extend\": \"complex\"}\n        def _check(n):\n            complexify = _is_subdtype(type(n), \"c\")\n            # like for gamma, we expect complex nans for complex inputs\n            complex_nan = np.complex128(\"nan+nanj\")\n            exp = np.complex128(\"nan+nanj\") if complexify else np.float64(\"nan\")\n            # poles are at negative integers that are multiples of k\n            assert_really_equal(special.factorial(n, **kw), exp)",
+  "lead": "            assert_really_equal(special.",
+  "original": "            assert_really_equal(special.factorial2(n * 2, **kw), exp)"
+ },
+ "scipy/U/1153": {
+  "context": "        for n in range(N+1):\n            j = n+N\n            jm = -n+N\n            if (m==0 and n==0):\n                result[i,j] = np.pi*freq**2/4\n            else:\n                pandq = m%2 + n%2\n                mandn = np.sqrt(m*m+n*n)",
+  "lead": "                val = (ss.",
+  "original": "                val = (ss.factorial2(N)**4 * np.pi**pandq * freq * ss.jn(1,np.pi * freq * mandn)) / ( 2**(pandq+1) * ss.factorial2(N+m) * ss.factorial2(N-m) * ss.factorial2(N+n) *ss.factorial2(N-n) *mandn )"
+ },
+ "scipy/U/1883": {
+  "context": "    def test_factorialx_uint(self, exact, extend, dtype):\n        # ensure that uint types work correctly as inputs\n        kw = {\"exact\": exact, \"extend\": extend}\n        assert_func = assert_array_equal if exact else assert_allclose\n        def _check(n):\n            n_ref = n.astype(np.int64) if isinstance(n, np.ndarray) else np.int64(n)\n            assert_func(special.factorial(n, **kw), special.factorial(n_ref, **kw))",
+  "lead": "            assert_func(special.",
+  "original": "            assert_func(special.factorial2(n, **kw), special.factorial2(n_ref, **kw))"
+ },
+ "scipy/U/1887": {
+  "context": "    def test_factorial2_scalar_corner_cases(self, n, exact, extend):\n        kw = {\"exact\": exact, \"extend\": extend}\n        if extend == \"complex\" and exact:\n            with pytest.raises(ValueError, match=\"Incompatible options:.*\"):",
+  "lead": "                special.",
+  "original": "                special.factorial2(n, **kw)"
+ },
+ "scipy/U/1144": {
+  "context": "    \"\"\"\n\n    # Compute normalization coefficient\n    N = (2 * aa / mpmath.pi) ** (3.0 / 4.0)\n    N *= (4 * aa) ** ((ax + ay + az) / 2)\n    N /= mpmath.sqrt(\n        special.factorial2(2 * ax - 1)\n        * special.factorial2(2 * ay - 1)",
+  "lead": "        * special.",
+  "original": "        * special.factorial2(2 * az - 1)"
+ },
+ "scipy/U/1882": {
+  "context": "            else:\n                return _nest_me([x], k-1)\n\n        n = _nest_me([5], k=level-1)  # nested list\n        exp_nucleus = {1: 120, 2: 15, 3: 10}\n        assert_func = assert_array_equal if exact else assert_allclose\n        assert_func(special.factorial(n, exact=exact),\n                    np.array(exp_nucleus[1], ndmin=level))",
+  "lead": "        assert_func(special.",
+  "original": "        assert_func(special.factorial2(n, exact=exact),"
+ },
+ "scipy/U/1146": {
+  "context": "    def test_factorial2_accuracy(self, n):\n        # Compare exact=True vs False, i.e. that the accuracy of the\n        # approximation is better than the specified tolerance.\n\n        rtol = 2e-14 if sys.platform == 'win32' else 1e-15\n        # need to cast exact result to float due to numpy/numpy#21220\n        assert_allclose(float(special.factorial2(n, exact=True)),",
+  "lead": "                        special.",
+  "original": "                        special.factorial2(n, exact=False), rtol=rtol)"
+ },
+ "scipy/U/1873": {
+  "context": "    ----------\n    n\n        Values to calculate n!! for. If n==-1, the return value is 1.\n        For n < -1, the return value is 0.\n\n    \"\"\"\n    # Handle integer inputs\n    if isinstance(n, (int, np.integer)):",
+  "lead": "        return 1 if n == -1 else scipy.special.",
+  "original": "        return 1 if n == -1 else scipy.special.factorial2(n, exact=True)"
+ },
+ "scipy/U/597": {
+  "context": "    def turner_hyperparameter_optimization(self, step_size):\n        \"\"\"Called by HyperparameterOpimizer at each iteration of the \n        optimization routine.\n        \n        NOTE: Should be checked w.r.t. step-size computation, probably one can\n        do better here!\"\"\"\n        \n        \"\"\"STEP 1: Get the new gradient value\"\"\"",
+  "lead": "        sign, gradient = scipy.special.",
+  "original": "        sign, gradient = scipy.special.logsumexp("
+ },
+ "scipy/U/540": {
+  "context": "\n            logl = 0.\n            for i in range(len(maxMTOV)):\n                mass = maxMTOV[i]\n                error = maxMTOV_error[i]\n                logl += scipy.stats.norm.logsf(mMax, loc=mass, scale=error)\n            logweight.append(logl)\n        ",
+  "lead": "        logweight -= scipy.special.",
+  "original": "        logweight -= scipy.special.logsumexp(logweight)"
+ },
+ "scipy/U/633": {
+  "context": "      ensemble_error.extend([\n          log_likelihood_fn([x, y])[1] for _ in range(n_samples)])\n\n  results = {}\n  ensemble_logprobs = np.array(ensemble_logprobs)\n  results['log_likelihood'] = np.mean(ensemble_logprobs)\n  results['mse'] = np.mean(np.square(ensemble_error))\n  probabilistic_log_likelihood = np.mean(",
+  "lead": "      scipy.special.",
+  "original": "      scipy.special.logsumexp("
+ },
+ "scipy/U/444": {
+  "context": "  print('total_reads', T, sep='\\t')\n  print('omega', omega, sep='\\t')\n  print('phi', phi, sep='\\t')\n  limit = 20\n\n  result_betabinom = logpx_betabinom(x, T, omega, phi)\n  figs = []\n  figs.append(px.line(x=x[:limit], y=np.exp(result_betabinom[:limit]), title='Beta binomial'))",
+  "lead": "  print(np.exp(scipy.special.",
+  "original": "  print(np.exp(scipy.special.logsumexp(result_betabinom)), np.exp(result_betabinom[:limit]))"
+ },
+ "scipy/U/480": {
+  "context": "def log_partition_ratio(\n    x: np.ndarray,\n    Phi_D_src: np.ndarray,\n    n_src: int,\n):\n    \"\"\"\n    Calculate the log-partition ratio in the KLIEP problem.\n    \"\"\"",
+  "lead": "    return np.log(n_src) - scipy.special.",
+  "original": "    return np.log(n_src) - scipy.special.logsumexp(Phi_D_src.dot(x))"
+ },
+ "scipy/U/425": {
+  "context": "    # optimizing log lik + log prior\n    def pac_loss_fn(theta):\n        theta = np.reshape(theta, [features_np_all.shape[-1] + 1, nclasses])\n\n        w = theta[:features_np_all.shape[-1], :]\n        b = theta[features_np_all.shape[-1]:, :]\n        logits = np.matmul(features_np_all, w) + b\n",
+  "lead": "        log_qz = logits - scipy.special.",
+  "original": "        log_qz = logits - scipy.special.logsumexp(logits, axis=-1, keepdims=True)"
+ },
+ "scipy/U/729": {
+  "context": "    forward_pass(pi0, Ps, ll, alphas)\n    normalizer = logsumexp(alphas[-1])\n\n    betas = np.zeros((T, K))\n    backward_pass(Ps, ll, betas)\n\n    # Compute E[z_t] for t = 1, ..., T\n    expected_states = alphas + betas",
+  "lead": "    expected_states -= scsp.",
+  "original": "    expected_states -= scsp.logsumexp(expected_states, axis=1, keepdims=True)"
+ },
+ "scipy/U/539": {
+  "context": "\n            logl = 0.\n            for i in range(len(pulsar_masses)):\n                mass = pulsar_masses[i]\n                error = pulsar_masses_error[i]\n                logl += scipy.stats.norm.logcdf(mMax, loc=mass, scale=error)\n            logweight.append(logl)\n",
+  "lead": "        logweight -= scipy.special.",
+  "original": "        logweight -= scipy.special.logsumexp(logweight)"
+ },
+ "scipy/U/523": {
+  "context": "    def test_logx(self):\n        \"\"\"Check logx estimator.\"\"\"\n        self.assertAlmostEqual(e.logz(self.ns_run),",
+  "lead": "                               scipy.special.",
+  "original": "                               scipy.special.logsumexp(self.logw), places=12)"
+ },
+ "scipy/U/750": {
+  "context": "    def _retraction(self, X, G):\n        X = np.maximum(X, self.epsilon)",
+  "lead": "        norm = scipy.special.",
+  "original": "        norm = scipy.special.logsumexp(G / X, b=X, axis=0)"
+ },
+ "scipy/U/454": {
+  "context": "        :Note: The loglikelihood value is the logarithm of the `unnormalized` likelihood if the\n            input is a demonstration. Otherwise, it is the exact loglikelihood.\n        \"\"\"\n        if isinstance(data, Demonstration):\n            return self.params['beta_D'] * self.reward(data)\n        \n        elif isinstance(data, Preference):\n            rewards = self.params['beta'] * self.reward(data.query.slate)",
+  "lead": "            return rewards[data.response] - ssp.",
+  "original": "            return rewards[data.response] - ssp.logsumexp(rewards)"
+ },
+ "scipy/U/239": {
+  "context": "    def audio_to_melspectrum(cls, audio, sampling_rate):\n        assert sampling_rate == 16000, \"Only 16 KHz audio supported\"\n        preemph = 0.97\n        preemphased = np.concatenate([audio[:1], audio[1:] - preemph * audio[:-1].astype(np.float32)])\n\n        win_length = round(sampling_rate * 0.02)\n        spec = np.abs(librosa.stft(preemphased, n_fft=512, hop_length=round(sampling_rate * 0.01),",
+  "lead": "            win_length=win_length, center=True, window=scipy.signal.windows.",
+  "original": "            win_length=win_length, center=True, window=scipy.signal.windows.hann(win_length), pad_mode='reflect'))"
+ },
+ "scipy/U/243": {
+  "context": "def plot_fft(audio, fs, title=\"output spectrum\"):\n    _, ax = plt.subplots(1, 1, figsize=(10, 4))\n    N = len(audio)",
+  "lead": "    w = scipy.signal.windows.",
+  "original": "    w = scipy.signal.windows.hann((N))"
+ },
+ "scipy/U/251": {
+  "context": "    \"\"\"\n    #\n    ntr, ns = wav.shape\n    h = h or neuropixel.trace_header(version=1)\n    nwinx = int(np.ceil((ntr + npad * 2 - ovx) / (nswx - ovx)))\n    fscale = scipy.fft.rfftfreq(ns, d=1 / fs)\n    imax = np.searchsorted(fscale, fmax)\n    WAV = scipy.fft.rfft(wav[:, :])",
+  "lead": "    padgain = scipy.signal.windows.",
+  "original": "    padgain = scipy.signal.windows.hann(npad * 2)[:npad]"
+ },
+ "scipy/U/249": {
+  "context": "\n    # Bandpass filter?\n    if bandpass:\n        sig = applyBandpassFilter(sig, rate, fmin, fmax)\n\n    # Compute spectrogram\n    f, t, spec = scipy.signal.spectrogram(sig,\n                                          fs=rate,",
+  "lead": "                                          window=scipy.signal.windows.",
+  "original": "                                          window=scipy.signal.windows.hann(win_len),"
+ },
+ "scipy/U/1858": {
+  "context": "def decompose_audio_chunk(temp_audio_chunk : AudioChunk, audio_trim_size : int) -> AudioChunk:\n\taudio_frame_size = 7680\n\taudio_frame_overlap = 6656\n\taudio_frame_total = 3072\n\taudio_bin_total = 256\n\taudio_channel_total = 4",
+  "lead": "\twindow = scipy.signal.windows.",
+  "original": "\twindow = scipy.signal.windows.hann(audio_frame_size)"
+ },
+ "scipy/U/230": {
+  "context": "    atten: float = 60,\n) -> npt.NDArray[np.float64]:\n    if window is None:\n        h_window = np.ones(order + 1)\n    elif isinstance(window, str):\n        if window == \"hamming\":\n            h_window = scipy.signal.windows.hamming(order + 1)\n        elif window == \"hann\":",
+  "lead": "            h_window = scipy.signal.windows.",
+  "original": "            h_window = scipy.signal.windows.hann(order + 1)"
+ },
+ "scipy/U/242": {
+  "context": "            self.fft_input = pyfftw.empty_aligned(num_bins, dtype='complex128')\n            self.fft_output = pyfftw.empty_aligned(num_bins, dtype='complex128')\n            self.fftw = pyfftw.FFTW(self.fft_input, self.fft_output)\n\n        num_samples = num_bins * decimate\n\n        if self.last_window_size != num_bins:\n            print(f\"creating new window function: n={num_bins}\")",
+  "lead": "            self.window = scipy.signal.windows.",
+  "original": "            self.window = scipy.signal.windows.hann(num_bins, sym=False)"
+ },
+ "scipy/U/248": {
+  "context": "    elif offramp_samples_len > len(samples):\n        raise ValueError(\"Offramp is longer than stimulus\")\n\n    # ONRAMP\n    if ramp_type == \"linear\":\n        onramp_amps = np.linspace(0, 1, onramp_samples_len)\n\n    elif ramp_type == \"raised-cosine\":",
+  "lead": "        hann_complete = scipy.signal.windows.",
+  "original": "        hann_complete = scipy.signal.windows.hann(onramp_samples_len * 2)"
+ },
+ "scipy/U/237": {
+  "context": "def plot_hann_window(window_size=1024, ax=None):\n    show_needed = ax is None\n    if show_needed:\n        fig, ax = plt.subplots(figsize=(15, 5))\n",
+  "lead": "    hann_weights = scipy.signal.windows.",
+  "original": "    hann_weights = scipy.signal.windows.hann(window_size, sym=False)"
+ },
+ "scipy/U/1871": {
+  "context": "def stft_manual(audio):\n\t\"\"\"What C++ has to implement.  selftest asserts this equals scipy.signal.stft.\"\"\"",
+  "lead": "\twindow = scipy.signal.windows.",
+  "original": "\twindow = scipy.signal.windows.hann(MEL_BIN_TOTAL, sym=False)"
+ },
+ "scipy/U/216": {
+  "context": "def printCsArrays(count: int):\n    printCsArray(\"bartlett\", scipy.signal.windows.bartlett(count))\n    printCsArray(\"blackman\", scipy.signal.windows.blackman(count))\n    printCsArray(\"cosine\", scipy.signal.windows.cosine(count))\n    printCsArray(\"flattop\", scipy.signal.windows.flattop(count))\n    printCsArray(\"hamming\",  scipy.signal.windows.hamming(count))",
+  "lead": "    printCsArray(\"hanning\",  scipy.signal.windows.",
+  "original": "    printCsArray(\"hanning\",  scipy.signal.windows.hann(count))"
+ },
+ "scipy/U/250": {
+  "context": "        else:\n            self.N_fft = self.N_win\n        self.N_hop = int(self.N_fft * float(self.cfg[\"hopfrac\"]))\n        \n        \"\"\"load onnx model\"\"\"\n        modelfile = dirname(__file__)+\"/\" + modelfile\n        self.ort = ort.InferenceSession(modelfile)\n        self.dtype = np.float32",
+  "lead": "        self.win = np.sqrt(scipy.signal.windows.",
+  "original": "        self.win = np.sqrt(scipy.signal.windows.hann(self.N_win, sym=False))"
+ },
+ "scipy/U/1868": {
+  "context": "    \"\"\"\n    window_len = 2 * half_win + 1\n    # extending the data at beginning and at the end\n    # to apply the window at the borders\n    s = np.r_[x[window_len - 1:0:-1], x, x[-1:-window_len:-1]]\n    if window == \"boxcar\":\n        w = scipy.signal.windows.boxcar(window_len).astype('complex')\n    else:",
+  "lead": "        w = scipy.signal.windows.",
+  "original": "        w = scipy.signal.windows.hann(window_len).astype('complex')"
+ },
+ "scipy/U/245": {
+  "context": "    stem_index_list : list\n        List of stem indices in the order they appear in C\n\n    \"\"\"\n    H = []\n    stem_index_list = []\n\n    # MATLAB equivalent to @hanning(win_len)",
+  "lead": "    win = scipy.signal.windows.",
+  "original": "    win = scipy.signal.windows.hann(win_len + 2)[1:-1]"
+ },
+ "scipy/U/238": {
+  "context": "plt.loglog(series_signal.frequency_array, np.abs(fd_data_signal) / np.sqrt(series_signal.frequency_array))\n# plt.loglog(freqs_white_noise, np.abs(fd_data_white_noise)/np.sqrt(freqs_white_noise))\nplt.loglog(freqs_signal_periodogram, powers_signal_periodogram)\nplt.show()\n\nif duration_white_noise == duration_signal:\n    td_data_signal_windowed = td_data_signal\nelse:",
+  "lead": "    td_data_signal_windowed = td_data_signal * scipy.signal.windows.",
+  "original": "    td_data_signal_windowed = td_data_signal * scipy.signal.windows.hann(len(td_data_signal))"
+ },
+ "scipy/U/1760": {
+  "context": "def test_simple_CDClassifier_same_res():\n    # We know sometimes hoeffding tree raises numpy errors in\n    # its naive bayes calculation.\n    np.seterr(all='ignore')",
+  "lead": "    scipy.special.",
+  "original": "    scipy.special.seterr(all='ignore')"
+ },
+ "scipy/U/1762": {
+  "context": "    def OmegaFctPhi(self, p, Om0):\n        with errstate(invalid='ignore'): \n               \n            def phi(Om):\n                return self.Phi(Om) - p\n            e = scipy.special.geterr()",
+  "lead": "            scipy.special.",
+  "original": "            scipy.special.seterr(all = 'ignore')"
+ },
+ "scipy/U/209": {
+  "context": "                assert_(newerr[category] == action)\n                geterr_olderr.pop(category)\n                newerr.pop(category)\n                assert_(geterr_olderr == newerr)\n                _check_action(_sf_error_test_function,\n                              (_sf_error_code_map[category],),\n                               action)\n    finally:",
+  "lead": "        sc.",
+  "original": "        sc.seterr(**entry_err)"
+ },
+ "scipy/U/211": {
+  "context": "def set_floating_point_fatality():\n    \"\"\"Decide what to do when this thread encounters a floating point error in scipy/numpy.\"\"\"\n    warnings.simplefilter('error')  # Raise exception on scipy/numpy RuntimeWarning",
+  "lead": "    scipy.special.",
+  "original": "    scipy.special.seterr(all='raise')"
+ },
+ "scipy/U/1761": {
+  "context": "    shap.SingleTree = SingleTree\n    shap_tree = HoeffdingTreeSHAPClassifier()\n    original_tree = HoeffdingTreeClassifier()\n    stream = SineGenerator()\n    X,y = stream.next_sample()\n    shap_tree.partial_fit(X, y, classes = [0, 1])\n    original_tree.partial_fit(X, y, classes = [0, 1])\n    np.seterr(all='ignore')",
+  "lead": "    scipy.special.",
+  "original": "    scipy.special.seterr(all='ignore')"
+ },
+ "scipy/U/1855": {
+  "context": "        Om = None\n        continuer = True\n        i = len(c)-1\n        while continuer:\n            if i < 0:\n                continuer = False\n            else:\n                e = scipy.special.geterr()",
+  "lead": "                scipy.special.",
+  "original": "                scipy.special.seterr(all = 'ignore')"
+ },
+ "scipy/U/1856": {
+  "context": "        \n        Om = []\n        continuer = True\n        i = len(self.cassures)-1\n        \n        for cass in self.cassures:\n            if cass > 0:\n                e = scipy.special.geterr()",
+  "lead": "                scipy.special.",
+  "original": "                scipy.special.seterr(all = 'ignore')"
+ },
+ "scipy/U/770": {
+  "context": "            out = (mpmath.besselj(n + mpmath.mpf(1)/2, arg) /\n                   mpmath.sqrt(2*arg/mpmath.pi))\n            if arg.imag == 0:\n                return out.real\n            else:\n                return out\n\n        assert_mpmath_equal(",
+  "lead": "            lambda n, z: sc.",
+  "original": "            lambda n, z: sc.spherical_jn(int(n.real), z),"
+ },
+ "scipy/U/803": {
+  "context": "\n    if filterLen is None:\n        filterLen = numFreq+1\n    if smplShift is None:\n        smplShift = numFreq/2\n\n    k = k[:, None, None]\n    distMat = distfuncs.cdist(posMic, posMic)[None, :, :]",
+  "lead": "    K = special.",
+  "original": "    K = special.spherical_jn(0, k * distMat)"
+ },
+ "scipy/U/768": {
+  "context": "    def test_riccati_jn(self):\n        N, x = 2, 0.2\n        S = np.empty((N, N))\n        for n in range(N):",
+  "lead": "            j = special.",
+  "original": "            j = special.spherical_jn(n, x)"
+ },
+ "scipy/U/797": {
+  "context": "    gza = np.where(np.logical_not(np.logical_or(np.logical_or(lca, hca), zca)))\n    la, za = np.broadcast_arrays(l, z)\n\n    jla = np.empty_like(la).astype(np.float64)\n\n    jla[zza] = 0.0\n    jla[lza] = _jl_approx_lowz(la[lza], za[lza])\n    jla[hza] = _jl_approx_highz(la[hza], za[hza])",
+  "lead": "    jla[gza] = ss.",
+  "original": "    jla[gza] = ss.spherical_jn(la[gza], za[gza])"
+ },
+ "scipy/U/774": {
+  "context": "def radialfft_simpson(r, f, l, qmesh, volume):\n  fq = np.zeros_like(qmesh)\n  fact = 4.0*np.pi / np.sqrt(volume)\n  \n  f[r > 10.0] = 0.0\n  for iq in range(len(qmesh)):\n    q = qmesh[iq]",
+  "lead": "    bess = scipy.special.",
+  "original": "    bess = scipy.special.spherical_jn(l, r*q)"
+ },
+ "scipy/U/784": {
+  "context": "\t\"\"\" Calculate needed constants for the wave function \"\"\"\n\tglobal k_e, k_b, td\n\n\tk_e = np.sqrt(E/h2m + 0j)  # + Oj added to allow square root calculation for negative numbers\n\tk_b = np.sqrt((E - V_barrier) / h2m + 0j)\n\n\tx_e = barrier_end\n\t",
+  "lead": "\ttd = (k_e*sp.",
+  "original": "\ttd = (k_e*sp.spherical_jn(l,k_b*x_e)*sp.spherical_jn(l+1,k_e*x_e)-k_b*sp.spherical_jn(l,k_e*x_e)*sp.spherical_jn(l+1,k_b*x_e)) \\"
+ },
+ "scipy/U/804": {
+  "context": "        smplShift = int(numFreq/2)\n\n    thetaSrc = angSrc[0]\n    phiSrc = angSrc[1]\n\n    k = k[:, None, None]\n    rDiffMat = (np.tile(posMic[:, None, :], (1, numMic, 1)) - np.tile(posMic[None, :, :], (numMic, 1, 1)))[None, :, :, :]\n    distMat = np.sqrt((1j*betaSrc*np.sin(thetaSrc)*np.cos(phiSrc) - k*rDiffMat[:, :, :, 0])**2 + (1j*betaSrc*np.sin(thetaSrc)*np.sin(phiSrc) - k*rDiffMat[:, :, :, 1])**2 + (1j*betaSrc*np.cos(thetaSrc) - k*rDiffMat[:, :, :, 2])**2)",
+  "lead": "    K = special.",
+  "original": "    K = special.spherical_jn(0, distMat)"
+ },
+ "scipy/U/807": {
+  "context": "        elif self.corr_direct_nonorm is not None:\n            _slab_npoints_max = 1000 * 1000\n            nslabs = min(max(len(self.k) * len(self.sep_direct) // _slab_npoints_max, 1), len(self.k))\n            power_nonorm = []\n            for ill, ell in enumerate(self.ells):\n                tmp = []\n                for islab in range(nslabs):\n                    sl = slice(islab * len(self.k) // nslabs, (islab + 1) * len(self.k) // nslabs)",
+  "lead": "                    tmp.append((-1j)**ell * np.sum(self.corr_direct_nonorm[ill] * special.",
+  "original": "                    tmp.append((-1j)**ell * np.sum(self.corr_direct_nonorm[ill] * special.spherical_jn(ell, self.k[sl, None] * self.sep_direct, derivative=False), axis=-1))"
+ },
+ "scipy/U/773": {
+  "context": "    *return*:\n\n        - executable function of float (position)\n    \n    ***\n    '''\n    \n    def lambda_gen():",
+  "lead": "        return lambda r: (-1.0j)**lp*r**3*sc.",
+  "original": "        return lambda r: (-1.0j)**lp*r**3*sc.spherical_jn(lp,r*kn)*func(r)"
+ },
+ "scipy/U/800": {
+  "context": "    )\n    shape = NumCpp.Shape(shapeInput[0].item(), shapeInput[1].item())\n    cArray = NumCpp.NdArray(shape)\n    order = np.random.randint(0, 10)\n    data = np.random.rand(shape.rows, shape.cols)\n    cArray.setArray(data)\n    assert np.array_equal(\n        roundArray(NumCpp.spherical_bessel_jn_Array(order, cArray), NUM_DECIMALS_ROUND),",
+  "lead": "        roundArray(sp.",
+  "original": "        roundArray(sp.spherical_jn(order, data), NUM_DECIMALS_ROUND),"
+ },
+ "scipy/U/798": {
+  "context": "def _get_tnl(l, w):\n    r\"\"\"Fourier integral of the l-th Legendre polynomial:\n\n        T_l(w) = \\int_{-1}^1 dx \\exp(iwx) P_l(x)\n    \"\"\"\n    i_pow_l = _imag_power(l)\n    return 2 * numpy.where(\n        w >= 0,",
+  "lead": "        i_pow_l * scipy.special.",
+  "original": "        i_pow_l * scipy.special.spherical_jn(l, w),"
+ },
+ "scipy/U/806": {
+  "context": "    \"\"\"\n    mcPointGen, mcVolume = mcBlockRect([dimsEval[0], dimsEval[1]], np.random.RandomState(2))\n    func = weightKernel(k, posMic)\n    integralVal = mcIntegrate(func, mcPointGen, mcNumPoints, mcVolume)\n\n    # Uniform kernel\n    numMic = posMic.shape[0]\n    distMat = distfuncs.cdist(posMic, posMic)[None, :, :]",
+  "lead": "    K = special.",
+  "original": "    K = special.spherical_jn(0, k[:,None,None] * distMat)"
+ },
+ "scipy/U/810": {
+  "context": "def pressure_release_sphere_simple(f,a,c):\n    #External fluid\n    k0 = k(c,f) #Wavenumber surrounding fluid\n    ka = k0 * a #Wavenumber surrounding fluid * radius\n    \n    n = np.arange(0,round(ka+20,0)).astype(int)",
+  "lead": "    A_fun = lambda x: - ss.",
+  "original": "    A_fun = lambda x: - ss.spherical_jn(x,ka) / sphericalHankel(x,ka)"
+ },
+ "scipy/U/780": {
+  "context": "        J = _np.zeros(kr.shape, dtype=_np.complex_)\n\n        kr_non_zero = kr != 0\n        J[kr_non_zero] = _np.lib.scimath.sqrt(_np.pi / 2 / kr[kr_non_zero]) * besselj(\n            n[kr_non_zero] + 0.5, kr[kr_non_zero]\n        )\n        J[_np.logical_and(kr == 0, n == 0)] = 1\n    else:",
+  "lead": "        J = scy.",
+  "original": "        J = scy.spherical_jn(n.astype(_np.int_), kr)"
+ },
+ "scipy/U/766": {
+  "context": "            arg = mpmath.mpmathify(z)\n            out = (mpmath.besselj(n + mpmath.mpf(1)/2, arg) /\n                   mpmath.sqrt(2*arg/mpmath.pi))\n            if arg.imag == 0:\n                return out.real\n            else:\n                return out\n",
+  "lead": "        assert_mpmath_equal(lambda n, z: sc.",
+  "original": "        assert_mpmath_equal(lambda n, z: sc.spherical_jn(int(n), z),"
+ },
+ "scipy/U/817": {
+  "context": "            out = (mpmath.bessely(n + mpmath.mpf(1)/2, arg) /\n                   mpmath.sqrt(2*arg/mpmath.pi))\n            if arg.imag == 0:\n                return out.real\n            else:\n                return out\n\n        assert_mpmath_equal(",
+  "lead": "            lambda n, z: sc.",
+  "original": "            lambda n, z: sc.spherical_yn(int(n), z),"
+ },
+ "scipy/U/1891": {
+  "context": "    hn2 : array_like\n\n\n    References\n    ----------\n    http://mathworld.wolfram.com/SphericalHankelFunctionoftheSecondKind.html\n    \"\"\"\n    with np.errstate(invalid='ignore'):",
+  "lead": "        yi = 1j * scyspecial.",
+  "original": "        yi = 1j * scyspecial.spherical_yn(n, z, derivative)"
+ },
+ "scipy/U/821": {
+  "context": "        Yv = _np.full(kr.shape, _np.nan, dtype=_np.complex_)\n\n        kr_non_zero = kr != 0\n        Yv[kr_non_zero] = _np.lib.scimath.sqrt(_np.pi / 2 / kr[kr_non_zero]) * neumann(\n            n[kr_non_zero] + 0.5, kr[kr_non_zero]\n        )\n        Yv[kr < 0] = -Yv[kr < 0]\n    else:",
+  "lead": "        Yv = scy.",
+  "original": "        Yv = scy.spherical_yn(n.astype(_np.int_), kr)"
+ },
+ "scipy/U/818": {
+  "context": "            out = (mpmath.bessely(n + mpmath.mpf(1)/2, arg) /\n                   mpmath.sqrt(2*arg/mpmath.pi))\n            if arg.imag == 0:\n                return out.real\n            else:\n                return out\n\n        assert_mpmath_equal(",
+  "lead": "            lambda n, z: sc.",
+  "original": "            lambda n, z: sc.spherical_yn(int(n.real), z),"
+ },
+ "scipy/U/830": {
+  "context": "    )\n    shape = NumCpp.Shape(shapeInput[0].item(), shapeInput[1].item())\n    cArray = NumCpp.NdArray(shape)\n    order = np.random.randint(0, 10)\n    data = np.random.rand(shape.rows, shape.cols)\n    cArray.setArray(data)\n    assert np.array_equal(\n        roundArray(NumCpp.spherical_bessel_yn_Array(order, cArray), NUM_DECIMALS_ROUND),",
+  "lead": "        roundArray(sp.",
+  "original": "        roundArray(sp.spherical_yn(order, data), NUM_DECIMALS_ROUND),"
+ },
+ "scipy/U/816": {
+  "context": "    def test_riccati_yn(self):\n        N, x = 2, 0.2\n        C = np.empty((N, N))\n        for n in range(N):",
+  "lead": "            y = special.",
+  "original": "            y = special.spherical_yn(n, x)"
+ },
+ "scipy/U/820": {
+  "context": "def nl(l,x,d):\n    '''\n    Spherical Bessel function of the second kind\n    '''",
+  "lead": "    return scsp.",
+  "original": "    return scsp.spherical_yn(l,x,derivative=d)"
+ },
+ "scipy/U/822": {
+  "context": "    -------\n    Yv' : complex float\n        Derivative of spherical Neumann (Bessel second kind)\n    \"\"\"\n    n, kr = scalar_broadcast_match(n, kr)\n    if _np.any(n < 0) | _np.any(_np.mod(n, 1) != 0) | _np.any(_np.mod(kr, 1) != 0):\n        return spneumann(n, kr) * n / kr - spneumann(n + 1, kr)\n    else:",
+  "lead": "        return scy.",
+  "original": "        return scy.spherical_yn("
+ },
+ "scipy/U/346": {
+  "context": "def _betai(a, b, x):\n    x = np.asarray(x)\n    x = np.where(x < 1.0, x, 1.0)  # if x > 1 then return 1.0",
+  "lead": "    return special.",
+  "original": "    return special.betainc(a, b, x)"
+ },
+ "scipy/U/359": {
+  "context": "       Bayesian Optimization of Non-stationary Functions\" ICML (2014)\n    \"\"\"\n    X = scipy.asarray(X)\n    \n    a = args[2 * d]\n    b = args[2 * d + 1]\n    \n    if n == 0:",
+  "lead": "        return scipy.special.",
+  "original": "        return scipy.special.betainc(a, b, X)"
+ },
+ "scipy/U/357": {
+  "context": "\n  for sidx in range(S):\n    logP = [-np.log(V1.omega_v[sidx]), -np.log(V2.omega_v[sidx])]\n    for V in (V1, V2):\n      A, B = V.var_reads[sidx] + 1, V.ref_reads[sidx] + 1\n      logP.append(util.log_N_choose_K(V.total_reads[sidx], V.var_reads[sidx]))\n      # `betainc` (the beta distribution CDF) can sometimes return exactly\n      # zero, depending on the parameters.",
+  "lead": "      logP.append(np.log(np.maximum(_EPSILON, scipy.special.",
+  "original": "      logP.append(np.log(np.maximum(_EPSILON, scipy.special.betainc(A, B, V.omega_v[sidx]))))"
+ },
+ "scipy/U/391": {
+  "context": "def cdf(pX, pR, pP):\n    \"\"\"\n    Cumulative density function of a continuous generalization of NB distribution\n    \"\"\"\n    # if pX == 0:\n    # return 0",
+  "lead": "    return special.",
+  "original": "    return special.betainc(pR, pX + 1, pP)"
+ },
+ "scipy/U/378": {
+  "context": "  def testBetainc(self, sigma, rtol, atol):\n    # This operation is only supported for float32 and float64.\n    for dtype in self.numeric_types & {np.float32, np.float64}:\n      # Randomly generate a, b, x in the numerical domain of betainc.\n      # Compare against the implementation in SciPy.\n      a = np.abs(np.random.randn(10, 10) * sigma).astype(dtype)  # in (0, infty)\n      b = np.abs(np.random.randn(10, 10) * sigma).astype(dtype)  # in (0, infty)\n      x = np.random.rand(10, 10).astype(dtype)  # in (0, 1)",
+  "lead": "      expected = sps.",
+  "original": "      expected = sps.betainc(a, b, x, dtype=dtype)"
+ },
+ "scipy/U/350": {
+  "context": "def betai(a, b, x):\n    x = np.asanyarray(x)\n    x = ma.where(x < 1.0, x, 1.0)  # if x > 1 then return 1.0",
+  "lead": "    return special.",
+  "original": "    return special.betainc(a, b, x)"
+ },
+ "scipy/U/376": {
+  "context": "def integral_func(phi, th1, n):\n    \"\"\" Used in computing the continuous hypersphere cap intersection below. \"\"\"",
+  "lead": "    return np.sin(phi)**(n-2) * scipy.special.",
+  "original": "    return np.sin(phi)**(n-2) * scipy.special.betainc( (n-2)/2 , 1/2, 1-( (np.tan(th1))/(np.tan(phi)) )**2 )"
+ },
+ "scipy/U/373": {
+  "context": "  \"\"\"Get the parameter m (eq (15) in the paper) in the privunit mechanism.\"\"\"\n  alpha = (d - 1) / 2\n  tau = (1 + gamma) / 2\n  if d > 1000:\n    # For large d, Stirling's formula is used to approximate eq (15).\n    m = (d - 2) / (d - 1) * (1 - gamma**2)**alpha / (\n        2 * np.sqrt(np.pi * (d - 3) / 2)) * (\n            p / (1 - sc.betainc(alpha, alpha, tau)) -",
+  "lead": "            (1 - p) / sc.",
+  "original": "            (1 - p) / sc.betainc(alpha, alpha, tau))"
+ },
+ "scipy/U/368": {
+  "context": "    bt = np.sum(biggest_eta < threshold, axis=1)\n    frac = bt/K\n    assert len(frac) == num_trees\n    below_thresh_empirical[K_map[K],S_map[S]] = np.mean(frac)\n    below_thresh_lol[(K,S)] = frac\n\n  for K in K_vals:\n    for S in S_vals:",
+  "lead": "      prob = scipy.special.",
+  "original": "      prob = scipy.special.betainc(alpha, (K-1)*alpha, threshold)**S"
+ },
+ "scipy/U/393": {
+  "context": "        u = r / R\n        k = np.sqrt(1 - 1.0 / u**2) / (1.0 - 2 * beta) + np.sqrt(\n            np.pi\n        ) / 2 * special.gamma(beta - 1.0 / 2) / special.gamma(beta) * (\n            3.0 / 2 - beta\n        ) * u ** (\n            2 * beta - 1.0\n        ) * (",
+  "lead": "            1 - special.",
+  "original": "            1 - special.betainc(beta + 1.0 / 2, 1.0 / 2, 1.0 / u**2)"
+ },
+ "scipy/U/354": {
+  "context": "    def _logcdf(self, x, n, p):\n        k = floor(x)\n        cdf = self._cdf(k, n, p)\n        cond = cdf > 0.5\n\n        def f1(k, n, p):",
+  "lead": "            return np.log1p(-special.",
+  "original": "            return np.log1p(-special.betainc(k + 1, n, 1 - p))"
+ },
+ "scipy/U/352": {
+  "context": "    def MakeCdf(self, steps=101):\n        \"\"\"Returns the CDF of this distribution.\"\"\"\n        xs = [i / (steps - 1.0) for i in range(steps)]",
+  "lead": "        ps = special.",
+  "original": "        ps = special.betainc(self.alpha, self.beta, xs)"
+ },
+ "scipy/U/365": {
+  "context": "    def test_betainc_domain_errors(self, func, args):\n        with special.errstate(domain='raise'):\n            with pytest.raises(special.SpecialFunctionError, match='domain'):",
+  "lead": "                special.",
+  "original": "                special.betainc(*args)"
+ },
+ "scipy/U/383": {
+  "context": "    V1.total_reads[sidx],\n    V1.omega_v[sidx]*phi1\n  )\n  lower = _make_lower(phi1, midx)\n  upper = _make_upper(phi1, midx)\n\n  A = V2.var_reads[sidx] + 1\n  B = V2.ref_reads[sidx] + 1",
+  "lead": "  betainc_upper = scipy.special.",
+  "original": "  betainc_upper = scipy.special.betainc(A, B, V2.omega_v[sidx] * upper)"
+ },
+ "scipy/U/370": {
+  "context": "    kinetic energy of a d-dimensional HMC.\n    Make exp(-d/2) quantile to be at u=0.1, and 95% quantile at u=0.5. \"\"\"\n\n    u50 = (u10 + 1) / 2.\n\n    def minfunc(params):\n        \"\"\" minimization function \"\"\"\n        alpha, beta = params",
+  "lead": "        q10 = scipy.special.",
+  "original": "        q10 = scipy.special.betainc(alpha, beta, u10)"
+ },
+ "scipy/U/1088": {
+  "context": "\n    \"\"\"\n    if not one_sided:\n        confidence_level = 0.5*(confidence_level + 1.)\n    ts_min = 0 # TS = Test Statistic\n    ts_max = 5\n    ts_steps = 1000\n    x = np.linspace(ts_min, ts_max, int(ts_steps))",
+  "lead": "    y = (0.5 * scipy.stats.chi2.",
+  "original": "    y = (0.5 * scipy.stats.chi2.sf(x, degrees_of_freedom) - (1. - confidence_level))**2"
+ },
+ "scipy/U/1086": {
+  "context": "              Equation 5.2.\n        \"\"\"\n        threshold = np.asarray(threshold)\n        N_nc = np.asarray(N_nc)\n        sigma2 = np.asarray(sigma2)\n\n        if not complex:\n            nu = N_nc  # Degrees of freedom",
+  "lead": "            p_fa = scipy.stats.chi2.",
+  "original": "            p_fa = scipy.stats.chi2.sf(threshold / sigma2, nu)"
+ },
+ "scipy/U/1071": {
+  "context": "        k = self.table.shape[0]\n        upp_idx = np.triu_indices(k, 1)\n\n        tril = self.table.T[upp_idx]   # lower triangle in column order\n        triu = self.table[upp_idx]     # upper triangle in row order\n\n        statistic = ((tril - triu)**2 / (tril + triu + 1e-20)).sum()\n        df = k * (k-1) / 2.",
+  "lead": "        pvalue = stats.chi2.",
+  "original": "        pvalue = stats.chi2.sf(statistic, df)"
+ },
+ "scipy/U/1092": {
+  "context": "        n_j = n1[j] + n2[j]\n        a = d_j * n1[j]\n        b = n_j * (n_j - 1)\n        c = 1/(n_j * b)  # NB: using only one fixed-point division /\n        detot += d1[j] - a * b * c\n        vtot += a * n2[j] * (n_j - d_j) * c\n        await mpc.throttler(0.01, name=f'logrank_test@j={j}')\n    chi = await mpc.output(detot**2 / vtot)",
+  "lead": "    p = scipy.stats.chi2.",
+  "original": "    p = scipy.stats.chi2.sf(chi, 1)"
+ },
+ "scipy/U/1076": {
+  "context": "\n    difByChr_half, difByChr_dup = getDifByChr(chrm, ref)\n    regions_half = local_max_subarray(difByChr_half, len(difByChr_half.index), 500000)\n\n    regions_dup = local_max_subarray(difByChr_dup, len(difByChr_dup.index), 500000)\n\n    for i in range(0, len(regions_half)):\n        likelihood = regions_half[i][0]",
+  "lead": "        likelihood_chi_square = scipy.stats.chi2.",
+  "original": "        likelihood_chi_square = scipy.stats.chi2.sf(2*likelihood, 1)"
+ },
+ "scipy/U/1864": {
+  "context": "\n        correctly_classified_objects += sum(c) ** 2 * binary_combin_totals[i]\n\n    denominator = (\n        num_models * correctly_classified_all_models - correctly_classified_objects\n    )\n\n    q = degrees_of_freedom * numerator / denominator",
+  "lead": "    p_value = scipy.stats.chi2.",
+  "original": "    p_value = scipy.stats.chi2.sf(q, degrees_of_freedom)"
+ },
+ "scipy/U/1074": {
+  "context": "    def p(self):\n        # Get the number of PCs (difference in number of parameters).",
+  "lead": "        return scipy.stats.chi2.",
+  "original": "        return scipy.stats.chi2.sf("
+ },
+ "scipy/U/1090": {
+  "context": "    p_values = []\n\n    null_ll = compute_multi(ones, y, U, sigma_det, sigma_inverse)\n\n    for i in range(X.shape[1]):\n        X_temp = np.hstack((X[:,i].reshape(-1, 1), ones))\n        snp_ll = compute_multi(X_temp, y, U, sigma_det, sigma_inverse)\n        # print(snp_ll)",
+  "lead": "        pvalue = scipy.stats.chi2.",
+  "original": "        pvalue = scipy.stats.chi2.sf(2*(snp_ll-null_ll),1.0)"
+ },
+ "scipy/U/1103": {
+  "context": "        np_test.assert_almost_equal(p, 0.546, decimal=3)\n    \n        # Statistics for the biological sciences, pg 111\n        chisq, p = chisquare_2(f_obs_1=numpy.array([60, 32, 28]), \n                               f_obs_2=numpy.array([28, 17, 45]))\n        np_test.assert_almost_equal(chisq, 16.23, decimal=2)\n        np_test.assert_equal(p<0.005, True)\n        np_test.assert_almost_equal(p, 0.0003, decimal=4)",
+  "lead": "        desired = scipy.stats.chi2.",
+  "original": "        desired = scipy.stats.chi2.sf(chisq, 2)"
+ },
+ "scipy/U/1078": {
+  "context": "    def test_chi2cdf(self):\n        xlist = numpy.linspace(0, 100, 500)\n        slist = numpy.arange(1, 41, 1.5)\n        for s, x in product(slist, xlist):",
+  "lead": "            self.assertAlmostEqual(scipy.stats.chi2.",
+  "original": "            self.assertAlmostEqual(scipy.stats.chi2.sf(x, s), chi2sf(x, s))"
+ },
+ "scipy/U/1860": {
+  "context": "\n    # Compute statistics\n    out = {\n        \"Markovity_t\": 2 * np.sum(fm[valid] * np.log(num[valid] / den[valid])),\n        \"Markovity_df\": (k - 1.0) * (k - 1.0),\n    }\n\n    # Chi2 test",
+  "lead": "    out[\"Markovity_p\"] = scipy.stats.chi2.",
+  "original": "    out[\"Markovity_p\"] = scipy.stats.chi2.sf("
+ },
+ "scipy/U/1105": {
+  "context": "        est_restricted = sm.GLM(y_restricted, X_restricted, family=family).fit(\n            use_t=use_t\n        )\n\n        # Check convergence\n        if est.converged & est_restricted.converged:\n            lrdf = est_restricted.df_resid - est.df_resid\n            lrstat = -2 * (est_restricted.llf - est.llf)",
+  "lead": "            lr_pvalue = scipy.stats.chi2.",
+  "original": "            lr_pvalue = scipy.stats.chi2.sf(lrstat, lrdf)"
+ },
+ "scipy/U/1096": {
+  "context": "        # calculating standard error \n        self.std_err  = np.sqrt(self.inv_Hessian.diagonal())/self.std_scale   \n\n        # Confidence Intervals \n        alpha = scipy.stats.norm.ppf((1. + alpha) / 2.)\n        lower_ci = np.round( W_flat - alpha * self.std_err, precision)\n        upper_ci = np.round( W_flat + alpha * self.std_err, precision)\n        z = np.round(W_flat / self.std_err , precision)",
+  "lead": "        p_values = np.round(scipy.stats.chi2.",
+  "original": "        p_values = np.round(scipy.stats.chi2.sf( np.square(z), 1), precision)"
+ },
+ "scipy/U/1898": {
+  "context": "    k = data[within].nunique()\n    dof = k - 1\n    # n = grp.count().unique()[0]\n\n    # Q statistic and p-value\n    q = (dof * (k * np.sum(grp.sum() ** 2) - grp.sum().sum() ** 2)) / (\n        k * grp.sum().sum() - np.sum(grp_s.sum() ** 2)\n    )",
+  "lead": "    p_unc = scipy.stats.chi2.",
+  "original": "    p_unc = scipy.stats.chi2.sf(q, dof)"
+ },
+ "scipy/U/1861": {
+  "context": "    for i, j in np.ndindex(fm.shape):\n        if i != j:\n            f = fm[i, j] * fm[j, i]\n            if f > 0:\n                t += fm[i, j] * np.log((2.0 * fm[i, j]) / (fm[i, j] + fm[j, i]))\n\n    # Run test\n    out = {\"Symmetry_t\": t * 2.0, \"Symmetry_df\": len(fm) * (len(fm) - 1) / 2}",
+  "lead": "    out[\"Symmetry_p\"] = scipy.stats.chi2.",
+  "original": "    out[\"Symmetry_p\"] = scipy.stats.chi2.sf(out[\"Symmetry_t\"], out[\"Symmetry_df\"], loc=0, scale=1)"
+ },
+ "scipy/U/280": {
+  "context": "        en_min = np.floor(np.min(energies))\n        en_max = np.ceil(np.max(energies))\n        bin_edges = np.arange(en_min, en_max+en_width, en_width)\n        nbins = len(bin_edges) - 1  # number of bins\n\n        print(f\"AtomicEnergy Range: {en_min} _ {en_max}\")\n        print(f\"number of bins: {nbins}\")\n",
+  "lead": "        _, bin_edges, binnumber = sp.stats.",
+  "original": "        _, bin_edges, binnumber = sp.stats.binned_statistic("
+ },
+ "scipy/U/264": {
+  "context": "def bin_vals(x, y, log=True):\n    stat = \"median\" if log else \"mean\"",
+  "lead": "    hist, edges, _ = stats.",
+  "original": "    hist, edges, _ = stats.binned_statistic(x, y, statistic=stat, bins=100)"
+ },
+ "scipy/U/304": {
+  "context": "            weights = np.array(weights)\n\n        if weights is None:\n            weights = np.ones_like(data)\n\n        if len(data) != len(weights):\n            raise ValueError(\n                \"Shape of data array does not match weight array.\")",
+  "lead": "        self._bin_counts += scipy.stats.",
+  "original": "        self._bin_counts += scipy.stats.binned_statistic("
+ },
+ "scipy/U/273": {
+  "context": "def _bin_size_factor(adata):\n\t\"\"\"\n\t\tOrganize the size factors into different groups\n\t\"\"\"\n\tsize_factor = adata.obs['memento_size_factor'].values",
+  "lead": "\tbinned_stat = stats.",
+  "original": "\tbinned_stat = stats.binned_statistic(size_factor, size_factor, bins=adata.uns['memento']['num_bins'], statistic='mean')"
+ },
+ "scipy/U/269": {
+  "context": "random.shuffle(op)\ntrain = op[:int(0.9*len(op))]\nval = op[int(0.9*len(op)):]\nprint(len(train), len(val))",
+  "lead": "statistic, bins, binnumber = st.",
+  "original": "statistic, bins, binnumber = st.binned_statistic(all_scores, all_scores, statistic = 'count', bins = 10)"
+ },
+ "scipy/U/324": {
+  "context": "    blue = img[:, :, 0]\n    # finding samples, there should be at least 500 values to\n    # compute clear sky line\n    good_histo_values = np.where((blue < rmax) & (blue > rmin0), blue, 0)\n    if np.count_nonzero(good_histo_values) > 500:\n        # starts binning where we have good data\n        rmin = np.min(good_histo_values[good_histo_values != 0])\n        # computes the histogram for a single blue image",
+  "lead": "        (means, edges, numbers) = stats.",
+  "original": "        (means, edges, numbers) = stats.binned_statistic(blue.flatten(),"
+ },
+ "scipy/U/283": {
+  "context": "        data = sg.experiment(cat_type=cat_type, nTrials=int(nTrials), meas_SD=SD, unif_range=cat_param)\n    else:\n        data = sg.experiment(cat_type=cat_type, nTrials=int(nTrials), meas_SD=SD, norm_mean=1, norm_SD=cat_param)\n\n    if data['correctness'].all():\n        slope=np.nan\n    else:\n        false_index = ~data['correctness']",
+  "lead": "        means, edges = sps.",
+  "original": "        means, edges = sps.binned_statistic(abs(data['s'][false_index]), data['conf'][false_index], statistic=np.mean, bins=nBins)[:2]"
+ },
+ "scipy/U/329": {
+  "context": "    data_mean = x.mean()\n    data_std = x.std()\n    bin_range = (data_mean - 3*data_std, data_mean + 3*data_std)\n\n    # gives better bin edges. If a defined sequence is passed it will use that.\n    bin_edges = np.histogram_bin_edges(x, bins=bin_edges, range=bin_range)\n\n    # calculate mean",
+  "lead": "    bin_result = sps.",
+  "original": "    bin_result = sps.binned_statistic(x, y,"
+ },
+ "scipy/U/290": {
+  "context": "        \"\"\"\n            Get the optimal bin number and create those bins,\n            then aggregate the labels accordingly and populate\n            self.mu\n            \"\"\"\n        self.bins = self.optimal_binning(x, y)\n\n        pdf = lambda a: np.sum(a) / np.sum(y)",
+  "lead": "        self.mu = stats.",
+  "original": "        self.mu = stats.binned_statistic(x, statistic=pdf, values=y, bins=self.bins)[0]"
+ },
+ "scipy/U/296": {
+  "context": "    # merge bins with no difference in value\n    quantiles = np.unique(quantiles)\n\n    if len(quantiles) <= 1:\n        # pathological case: the means are all identical. just return raw dispersion.\n        return mat_disp\n\n    # calc median dispersion per bin",
+  "lead": "    (disp_meds, _, disp_bins) = scipy.stats.",
+  "original": "    (disp_meds, _, disp_bins) = scipy.stats.binned_statistic("
+ },
+ "scipy/U/302": {
+  "context": "\n    values, lbl = enki_utils.parse_metric(tbl, metric)\n\n    good1 = np.isfinite(xvalues.values)\n    good2 = np.isfinite(values.values)\n    good = good1 & good2\n\n    # Do it",
+  "lead": "    eval_stats, x_edge, ibins = scipy.stats.",
+  "original": "    eval_stats, x_edge, ibins = scipy.stats.binned_statistic("
+ },
+ "scipy/U/317": {
+  "context": "    kfreq2D = np.meshgrid(kfreq_y, kfreq_x)\n    knrm = np.sqrt(kfreq2D[0] ** 2 + kfreq2D[1] ** 2)\n\n    knrm = knrm.flatten()\n\n    kbins = np.arange(0.5, depth.shape[0] // 2 + 1, 1.)\n    kvals = 0.5 * (kbins[1:] + kbins[:-1])\n",
+  "lead": "    Abins, _, _ = stats.",
+  "original": "    Abins, _, _ = stats.binned_statistic(knrm, psd, statistic=\"mean\", bins=kbins)"
+ },
+ "scipy/U/330": {
+  "context": "\n    \"\"\"\n    if mask is None:\n        mask = np.ones(image.shape, dtype=int).astype(bool)\n    if bins is None:\n        res = np.hypot(*pixel_sizes)\n        bins = np.arange(np.min(r_array) - res * 0.5, np.max(r_array) + res * 0.5, res)\n",
+  "lead": "    int_stat, bin_edge, bin_num = sts.",
+  "original": "    int_stat, bin_edge, bin_num = sts.binned_statistic(r_array[mask], image[mask], statistic=statistic, bins=bins)"
+ },
+ "scipy/U/336": {
+  "context": "    def test_consistency(self):\n        f = stats.norm.pdf\n        v = np.sqrt(f(np.sqrt(2))) * np.sqrt(2)\n        umax = np.sqrt(f(0))",
+  "lead": "        gen = stats.sampling.",
+  "original": "        gen = stats.sampling.RatioUniforms(f, umax=umax, vmin=-v, vmax=v,"
+ }
+}
